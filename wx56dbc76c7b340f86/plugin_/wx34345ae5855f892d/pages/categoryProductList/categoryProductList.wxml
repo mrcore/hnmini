@@ -1,0 +1,16 @@
+<view class="page pb-default">
+    <navbar backgroundColor="var(--weui-BG-0)" bind:onTapHomeBtn="onTapHomeBtn" bindback="onTapNavBack" loading="{{navbar.loading}}" title="{{navbar.title}}" type="{{showHomeIcon?'home':'back'}}"></navbar>
+    <view class="page-loading__wrp" wx:if="{{isLoading&&!products.length}}">
+        <view class="page-loading__icon"></view>
+    </view>
+    <view wx:else>
+        <productList bindbottom="onReachBottom" pageName="category" positionId="7" products="{{products}}" wx:if="{{!initError}}"></productList>
+        <retry bindretry="onTapRetry" wx:else></retry>
+        <view class="weui-loading__wrp" wx:if="{{isLoadingNext}}">
+            <view class="weui-loading"></view>
+        </view>
+    </view>
+    <view class="wrap-backtop" style="opacity:{{showTopComp?100:0}}">
+        <backToTop></backToTop>
+    </view>
+</view>

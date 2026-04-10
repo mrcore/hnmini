@@ -1,0 +1,298 @@
+<import src="./expressTemplate.wxml"></import>
+<view class="page {{showBottomBar?'pb-bar':'pb-default'}}">
+    <navbar backgroundColor="#FFF" bind:onTapHomeBtn="onTapHomeBtn" delta="{{navbar.delta}}" left="{{navbar.left}}" title="{{navbar.title}}" type="{{showHomeIcon?'home':'back'}}"></navbar>
+    <view class="page__hd">
+        <view class="order-status__wrp">
+            <view class="order-status__main">{{orderDetail.originalStatusText||orderDetail.statusText}}</view>
+            <view class="order-status-cancel-reason" wx:if="{{orderDetail.isBlacklistCancel}}">本单因你被商家禁止购买而取消</view>
+            <view class="order-waitingaccept-expire" wx:if="{{orderDetail.timeRemaining}}">
+                <image class="waitingaccept-expire-icon" src="./images/icon_outlined_time.svg"></image> {{timeRemainingText}} 后商家未接单则自动退款 </view>
+        </view>
+    </view>
+    <view class="page__extra" wx:if="{{!groupInfo.expired&&fromPayOrder&&!realAppid}}">
+        <view class="page-area__title">
+            <view class="shop-group-title">{{groupInfo.title}}</view>
+            <view class="shop-group-desc">购物咨询 · 上新通知 · 优惠折扣 · 限时抢购</view>
+        </view>
+        <view class="page-area__wrp">
+            <view class="weui-flex group__cell">
+                <view class="group_head_img">
+                    <image class="group_icon" src="https://res.wx.qq.com/op_res/lHj8ZeFnbFB08DvWcPmqYh6BhhPmCXbQrE8MNteDtM1EXhMz0wrW6OWGQToHCWZIQSvv28gxdyUyWCLI4jIzkg"></image>
+                    <image class="shop_head_img" src="{{groupInfo.headImg}}"></image>
+                </view>
+                <view class="weui-flex__item">
+                    <view class="group-tips_main">{{groupInfo.name}}</view>
+                    <view class="global-tips_desc">{{groupInfo.desc}}</view>
+                </view>
+            </view>
+            <view class="group__cell__btn">
+                <view bindtap="onTapJoinGroup" class="weui-btn weui-btn_mini weui-btn_primary">加入群聊</view>
+            </view>
+        </view>
+    </view>
+    <view class="page__bd">
+        <block wx:if="{{orderDetail.isGroupBuyOrder&&orderDetail.orderGroupbuyInfo.groupbuyOrderStatus!==2}}">
+            <view class="page-area__title">拼团信息</view>
+            <view class="page-area__wrp weui-cells">
+                <view class="group-purchase__item weui-flex align-center page-area__cell">
+                    <view class="weui-flex__item weui-flex align-center">
+                        <image class="user-avatar" src="{{headimg}}" wx:for="{{orderDetail.orderGroupbuyInfo.headimgUrl}}" wx:for-item="headimg"></image>
+                        <view class="group-purchase__tips">
+                            <view wx:if="{{orderDetail.orderGroupbuyInfo.groupbuyOrderStatus===1}}">差{{orderDetail.orderGroupbuyInfo.leftUserCount}}人成团</view>
+                            <view wx:elif="{{orderDetail.orderGroupbuyInfo.groupbuyOrderStatus===2}}"> 拼团成功 </view>
+                            <view wx:elif="{{orderDetail.orderGroupbuyInfo.groupbuyOrderStatus===3}}"> 暂未开团 </view>
+                            <view wx:elif="{{orderDetail.orderGroupbuyInfo.groupbuyOrderStatus===4}}"> 暂未参团 </view>
+                            <view wx:elif="{{orderDetail.orderGroupbuyInfo.groupbuyOrderStatus===5}}"> 超时未支付 </view>
+                            <view wx:elif="{{orderDetail.orderGroupbuyInfo.groupbuyOrderStatus===7}}"> 未及时支付 </view>
+                            <view wx:else>拼团未成功</view>
+                        </view>
+                    </view>
+                    <view bind:tap="onTapInviteGroupBuyUser" class="weui-btn weui-btn_mini weui-btn_primary" wx:if="{{status===15&&orderDetail.orderGroupbuyInfo.groupbuyOrderStatus===1}}"> 去邀请 </view>
+                </view>
+            </view>
+        </block>
+        <template is="expressTemplate" data="{{instantFastMailInfo:instantFastMailInfo,orderDetail:orderDetail,retailerAddressInfo:retailerAddressInfo,isLoadingExpressInfo:isLoadingExpressInfo,loadExpressInfoError:loadExpressInfoError,expressInfoSummary:expressInfoSummary,expressType:expressType,hasExpressInfo:hasExpressInfo,expressMiniprogramAppid:expressMiniprogramAppid,realAppid:realAppid}}" wx:if="{{!orderDetail.isCouponCodeOrder}}"></template>
+        <block wx:if="{{orderDetail.isGroupBuyOrder&&orderDetail.orderGroupbuyInfo.groupbuyOrderStatus===2}}">
+            <view class="page-area__title">拼团信息</view>
+            <view class="page-area__wrp weui-cells">
+                <view class="group-purchase__item weui-flex align-center page-area__cell">
+                    <view class="weui-flex__item weui-flex align-center">
+                        <image class="user-avatar" src="{{headimg}}" wx:for="{{orderDetail.orderGroupbuyInfo.headimgUrl}}" wx:for-item="headimg"></image>
+                        <view class="group-purchase__tips">
+                            <view wx:if="{{orderDetail.orderGroupbuyInfo.groupbuyOrderStatus===1}}"> 差{{orderDetail.orderGroupbuyInfo.leftUserCount}}人成团 </view>
+                            <view wx:elif="{{orderDetail.orderGroupbuyInfo.groupbuyOrderStatus===2}}"> 拼团成功 </view>
+                            <view wx:elif="{{orderDetail.orderGroupbuyInfo.groupbuyOrderStatus===3}}"> 暂未开团 </view>
+                            <view wx:elif="{{orderDetail.orderGroupbuyInfo.groupbuyOrderStatus===4}}"> 暂未参团 </view>
+                            <view wx:elif="{{orderDetail.orderGroupbuyInfo.groupbuyOrderStatus===5||orderDetail.orderGroupbuyInfo.groupbuyOrderStatus===7}}"> 超时未支付 </view>
+                            <view wx:else>拼团未成功</view>
+                        </view>
+                    </view>
+                    <view bind:tap="onTapInviteGroupBuyUser" class="weui-btn weui-btn_mini weui-btn_primary" wx:if="{{status===15&&orderDetail.orderGroupbuyInfo.groupbuyOrderStatus===1}}"> 去邀请 </view>
+                </view>
+            </view>
+        </block>
+        <block wx:if="{{orderDetail.orderInfo&&orderDetail.orderInfo.orderCouponcodeInfo&&orderDetail.orderInfo.orderCouponcodeInfo.couponcodeId}}">
+            <view class="page-area__title">券码信息</view>
+            <view class="page-area__wrp weui-cells">
+                <view bind:tap="onTapShowCouponCode" class="weui-cell weui-cell__iconDesc page-area__cell {{orderDetail.showVerifyCodeBtn?'weui-cell_access':''}}" hoverClass="none">
+                    <view class="weui-cell__bd weui-flex">
+                        <view class="weui-cell__icon weui-icon-outlined-qrcode"></view>
+                        <view class="weui-flex__item">
+                            <view class="weui-cell__info">
+                                <view class="weui-cell__info-main weui-flex">
+                                    <view class="weui-flex__item">
+                                        <text class="text">券码</text>
+                                        <text class="text {{!orderDetail.showVerifyCodeBtn?'text-line':''}}">{{orderDetail.orderInfo.orderCouponcodeInfo.couponcodeId}}</text>
+                                    </view>
+                                    <view class="placeholder" wx:if="{{!orderDetail.showVerifyCodeBtn}}">已失效</view>
+                                </view>
+                                <view class="weui-cell__info-extra"> 有效期至 {{orderDetail.orderInfo.orderCouponcodeInfo.expiredTimeStr}}{{orderDetail.orderInfo.orderCouponcodeInfo.verifyTypeDesc}} </view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="weui-cell__ft"></view>
+                </view>
+                <view bind:tap="onClickStoreInfo" class="weui-cell weui-cell__iconDesc page-area__cell weui-cell_access" hoverClass="none" wx:if="{{orderDetail.orderInfo.orderCouponcodeInfo.offlineStoreInfo}}">
+                    <view class="weui-cell__bd weui-flex">
+                        <view class="weui-cell__icon weui-icon-outlined-store"></view>
+                        <view class="weui-flex__item">
+                            <view class="weui-cell__info">
+                                <view class="weui-cell__info-main" wx:if="{{orderDetail.orderInfo.orderCouponcodeInfo.offlineStoreInfo.name}}">适用门店：{{orderDetail.orderInfo.orderCouponcodeInfo.offlineStoreInfo.name}}</view>
+                                <view class="weui-cell__info-main" wx:if="{{!orderDetail.orderInfo.orderCouponcodeInfo.offlineStoreInfo.name}}">门店地址</view>
+                                <view class="weui-cell__info-extra" wx:if="{{orderDetail.orderInfo.orderCouponcodeInfo.storeDetailAddr}}">{{orderDetail.orderInfo.orderCouponcodeInfo.storeDetailAddr}}</view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="weui-cell__ft"></view>
+                </view>
+            </view>
+        </block>
+        <view class="page-area__title ">商品信息</view>
+        <view class="page-area__wrp">
+            <view class="order_item__app_info app-info" wx:if="{{realAppid}}">
+                <view bindtap="onTapOrderStore" class="order_item__app_logo">
+                    <image class="weui-media-box__thumb" mode="aspectFill" src="{{storeInfo.wxaIconUrl}}"></image>
+                </view>
+                <view class="order_item__app_detail_wrp">
+                    <view bindtap="onTapOrderStore" class="order_item__app_detail">
+                        <view class="order_item__app__hd">
+                            <view class="order_item__app_name line-clamp1  {{storeInfo.storeName?'small':''}}"> {{storeInfo.wxaName}} </view>
+                            <view class="order_item__arrow"></view>
+                        </view>
+                        <view class="order_item__store_name line-clamp1" wx:if="{{storeInfo.storeName}}"> {{storeInfo.storeName}} </view>
+                    </view>
+                </view>
+            </view>
+            <view class="order-product__list">
+                <view class="order-product__item" wx:for="{{orderDetail.productList}}" wx:key="skuId">
+                    <view bindtap="onTapProduct" class="weui-flex" data-id="{{item.productId}}" data-idx="{{index}}">
+                        <view class="order-product__hd">
+                            <view class="order-product__thumb">
+                                <pictureDisplay positionId="11" productId="{{item.productId}}" src="{{item.extInfo.thumbImg}}" width="{{64}}"></pictureDisplay>
+                            </view>
+                        </view>
+                        <view class="order-product__bd weui-flex__item">
+                            <view class="product-info__main">
+                                <text class="group-purchase__icon" wx:if="{{item.groupbuyId}}">拼</text> {{item.extInfo.title||item.name}} </view>
+                            <view class="product-info__extra">{{item.saleParamText}}</view>
+                        </view>
+                        <view class="order-product__ft">
+                            <view class="price-value_std">¥{{item.oriProductPriceText}}</view>
+                            <view class="product-info__sub">x{{item.productCnt}}</view>
+                        </view>
+                    </view>
+                    <view class="order-product__status">
+                        <view bindtap="onTapRefundStatus" class="global-link" data-id="{{item.afterSaleInfo.orderId}}" wx:if="{{item.afterSaleInfo&&!item.afterSaleInfo.showReRefund}}"> {{item.afterSaleInfo.complaintOrderId?item.afterSaleInfo.newStatusTxt:item.afterSaleInfo.statusText||item.afterSaleInfo.statusTextInList}} </view>
+                        <view bindtap="onTapRefundBtn" class="global-link" data-cnt="{{item.productCnt}}" data-pid="{{item.productId}}" data-sid="{{item.skuId}}" wx:elif="{{item.canRefund}}"> 申请退款 </view>
+                    </view>
+                </view>
+                <view class="order-info__group order-info__base" wx:if="{{insuranceData.type===1||insuranceData.type===2}}">
+                    <view class="order-info__meta weui-flex">
+                        <view class="global-tips_desc">
+                            <text>运费险</text>
+                            <navigator class="weui-icon-outlined-help" hoverClass="none" url="{{'plugin-private://wx34345ae5855f892d/pages/insuranceQa/insuranceQa?sourcePage=orderDetail&type='+insuranceData.type}}"></navigator>
+                        </view>
+                        <view class="weui-flex__item align-right">
+                            <view wx:if="{{insuranceData.type===2}}">卖家赠送</view>
+                            <view class="price-value_std" wx:if="{{insuranceData.type===1}}"> ¥{{insuranceData.feeText}} </view>
+                            <view bindtap="onTapInsuranceStatus" class="global-link"> {{insuranceData.statusStr}} </view>
+                        </view>
+                    </view>
+                </view>
+                <view class="order-info__meta weui-flex">
+                    <view class="weui-flex__item">
+                        <view class="global-tips_desc">商品总价</view>
+                    </view>
+                    <text class="price-value_std">¥{{orderDetail.priceText.productPriceText}}</text>
+                </view>
+                <view class="order-info__meta weui-flex" wx:if="{{orderDetail.lunchboxFee}}">
+                    <view class="weui-flex__item">
+                        <view class="global-tips_desc">包装费</view>
+                    </view>
+                    <text class="price-value_std">¥{{orderDetail.lunchboxFeeText}}</text>
+                </view>
+                <view class="order-info__meta weui-flex" wx:if="{{orderDetail.otherFee}}">
+                    <view class="weui-flex__item">
+                        <view class="global-tips_desc">其他费用</view>
+                    </view>
+                    <text class="price-value_std">¥{{orderDetail.otherFeeText}}</text>
+                </view>
+                <view class="order-info__meta weui-flex" wx:if="{{!orderDetail.isCouponCodeOrder&&orderDetail.shippingMethod!==2}}">
+                    <view class="weui-flex__item">
+                        <view class="global-tips_desc">订单运费</view>
+                    </view>
+                    <text class="price-value_std">¥{{orderDetail.priceText.freightText}}</text>
+                </view>
+                <view class="order-info__meta weui-flex" wx:if="{{orderDetail.orderInfo.priceInfo.isDiscounted&&orderDetail.orderInfo.priceInfo.discountedPrice}}">
+                    <view class="weui-flex__item">
+                        <view class="global-tips_desc">订单优惠</view>
+                    </view>
+                    <text class="price-value_std">-¥{{orderDetail.priceText.discountedPriceText}}</text>
+                </view>
+                <view class="order-info__meta weui-flex" wx:if="{{!!orderDetail.priceText.changeDownPrice}}">
+                    <view class="weui-flex__item">
+                        <view class="global-tips_desc">商家改价</view>
+                    </view>
+                    <text class="price-value_std">-¥{{orderDetail.priceText.changeDownPrice}}</text>
+                </view>
+                <view class="order-info__meta weui-flex">
+                    <view class="weui-flex__item"></view>
+                    <text class="">共{{orderDetail.totalCnt}}件，实付款</text>
+                    <text class="price-value_std price-value_large price-value_primary">￥{{orderDetail.priceText.orderPriceText}}</text>
+                </view>
+            </view>
+            <view class="weui-panel weui-panel_access order_operation">
+                <view class="order_operation_list">
+                    <view bindtap="onTapContact" class="order_operation_item">
+                        <view class="weui-icon-message"></view> 联系商家 </view>
+                    <view bindtap="onTapPhone" class="order_operation_item left_line" wx:if="{{orderDetail.businessPhoneNumber}}">
+                        <view class="call_phone"></view> 拨打电话 </view>
+                </view>
+            </view>
+            <view class="order-info__base">
+                <view class="order-info__meta weui-flex">
+                    <view class="meta-info__label global-tips_desc">订单编号</view>
+                    <view class="weui-flex__item">
+                        <text class="selectable-text" userSelect="{{true}}">{{baseInfo.orderId}}</text>
+                    </view>
+                </view>
+                <view class="order-info__meta weui-flex" wx:if="{{!!orderDetail.orderInfo.customerNotes}}">
+                    <view class="meta-info__label global-tips_desc">用户备注</view>
+                    <view class="weui-flex__item">{{orderDetail.orderInfo.customerNotes}}</view>
+                </view>
+                <view class="order-info__meta weui-flex">
+                    <view class="meta-info__label global-tips_desc">下单时间</view>
+                    <view class="weui-flex__item">{{orderDetail.createTimeText}}</view>
+                </view>
+                <view class="order-info__meta weui-flex" wx:if="{{orderDetail.payInfo.hasPayInfo&&orderDetail.payInfo.payMethod}}">
+                    <view class="meta-info__label global-tips_desc">支付方式</view>
+                    <view class="weui-flex__item">{{orderDetail.payInfo.payMethod}}</view>
+                </view>
+                <view class="order-info__meta weui-flex" wx:if="{{orderDetail.payInfo.hasPayInfo&&orderDetail.payInfo.payTimeText}}">
+                    <view class="meta-info__label global-tips_desc">支付时间</view>
+                    <view class="weui-flex__item">{{orderDetail.payInfo.payTimeText}}</view>
+                </view>
+                <view class="order-info__meta weui-flex" wx:if="{{orderDetail.wechatPayNo}}">
+                    <view class="meta-info__label global-tips_desc">交易单号</view>
+                    <view class="weui-flex__item">
+                        <text class="order_info__content" selectable="true">{{orderDetail.wechatPayNo}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="page__extra" wx:if="{{!groupInfo.expired&&!fromPayOrder&&!realAppid}}">
+        <view class="page-area__title">
+            <view class="shop-group-title">{{groupInfo.title}}</view>
+            <view class="shop-group-desc">购物咨询 · 上新通知 · 优惠折扣 · 限时抢购</view>
+        </view>
+        <view class="page-area__wrp">
+            <view class="weui-flex group__cell">
+                <view class="group_head_img">
+                    <image class="group_icon" src="https://res.wx.qq.com/op_res/lHj8ZeFnbFB08DvWcPmqYh6BhhPmCXbQrE8MNteDtM1EXhMz0wrW6OWGQToHCWZIQSvv28gxdyUyWCLI4jIzkg"></image>
+                    <image class="shop_head_img" src="{{groupInfo.headImg}}"></image>
+                </view>
+                <view class="weui-flex__item">
+                    <view class="group-tips_main">{{groupInfo.name}}</view>
+                    <view class="global-tips_desc">{{groupInfo.desc}}</view>
+                </view>
+            </view>
+            <view class="group__cell__btn">
+                <view bindtap="onTapJoinGroup" class="weui-btn weui-btn_mini weui-btn_primary">加入群聊</view>
+            </view>
+        </view>
+    </view>
+    <actionSheet actions="{{actionSheet.actions}}" open="{{actionSheet.open}}" title="{{actionSheet.title}}"></actionSheet>
+    <view class="page-ft_fixed the-end" wx:if="{{showBottomBar}}">
+        <view class="page-ft__content">
+            <view class="weui-flex__item">
+                <view class="actionsheet-pop actionsheet-pop_down-left" wx:if="{{actionSheet.actions.length||orderDetail.canDelete}}">
+                    <view bindtap="onTapPopTarget" class="actionsheet-pop__target">
+                        <view class="weui-icon-outlined-more"></view>
+                    </view>
+                    <view class="actionsheet-pop__list" wx:if="{{showPopList}}">
+                        <view bindtap="onTapActionSheet" class="actionsheet-pop__item" data-action="{{item}}" wx:for="{{actionSheet.actions}}" wx:key="text"> {{item.text}} </view>
+                    </view>
+                </view>
+            </view>
+            <view bindtap="onTapBtnCancel" class="weui-btn weui-btn_default" wx:if="{{orderDetail.allowOperateBtns.cancel}}"> 取消订单 </view>
+            <view bindtap="onTapBtnPay" class="weui-btn weui-btn_primary" wx:if="{{orderDetail.allowOperateBtns.pay}}"> 付款 </view>
+            <view bindtap="onTapBtnExpress" class="weui-btn weui-btn_default" wx:if="{{orderDetail.allowOperateBtns.express}}"> 查看物流 </view>
+            <view bindtap="onTapShowCouponCode" class="weui-btn weui-btn_primary" wx:if="{{orderDetail.showVerifyCodeBtn}}">查看券码</view>
+            <view bindtap="onTapBtnReceive" class="weui-btn weui-btn_primary" wx:if="{{orderDetail.allowOperateBtns.receive&&!orderDetail.productInAfterSale}}"> {{orderDetail.shippingMethod===2?'确认提货':'确认收货'}} </view>
+        </view>
+    </view>
+    <cancelDialog bindupdate="cancelOrder" dialogOpen="{{cancelReasonDialogOpen}}"></cancelDialog>
+    <dialog buttons="{{dialog.buttons}}" content="{{dialog.content}}" open="{{dialog.open}}" title="{{dialog.title}}"></dialog>
+    <selectcellDialog bindupdate="selectRefundType" dialogOpen="{{refundTypeDialog.open}}" list="{{refundTypeDialog.list}}" title="{{refundTypeDialog.title}}" type="hiddenCheck"></selectcellDialog>
+    <selectcellDialog bindupdate="selectProductStatus" dialogOpen="{{productStatusDialog.open}}" list="{{productStatusDialog.list}}" needGoBack="{{true}}" title="{{productStatusDialog.title}}" type="hiddenCheck"></selectcellDialog>
+    <openStoreDialog bindcloseAuth="onCloseAuthorize" bindsetsuccess="onAuthorizeSuccess" dialogOpen="{{showOpenStoreDialog}}"></openStoreDialog>
+    <recommendSucessDialog bindcloseAuth="onCloseAuthorize" bindsetsuccess="onAuthorizeSuccess" dialogOpen="{{showRecommendDialog}}"></recommendSucessDialog>
+    <halfScreenDialog needScroll="{{false}}" open="{{showKfQrcode}}">
+        <view class="kf-dialog__content" slot="content">
+            <view class="kf-dialog__word">商家为你的微信好友，可轻触下方二维码长按识别后向好友咨询商品或获取售后服务。</view>
+            <image bind:tap="previewKfQrcode" class="kf-dialog__qrcode" src="{{orderDetail.kfWechatQrcodeMedia||''}}"></image>
+            <view class="kf-dialog__name">商家：{{orderDetail.wxaName}}</view>
+        </view>
+    </halfScreenDialog>
+</view>

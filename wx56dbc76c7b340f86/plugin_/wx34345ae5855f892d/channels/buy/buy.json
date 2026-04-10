@@ -1,0 +1,17 @@
+{
+  "navigationBarTitleText": "",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#FFFFFF",
+  "backgroundColorBottom": "#FFFFFF",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "halfScreenDialog": "../../components/halfScreenDialog/halfScreenDialog",
+    "countCtrl": "../../components/countCtrl/countCtrl",
+    "retry": "../../components/retry/retry",
+    "coupon": "../coupons/coupons",
+    "chooseTimeDialog": "../../components/chooseTimeDialog/chooseTimeDialog",
+    "pickUpAddressFinderDialog": "../../components/pickUpAddressFinderDialog/pickUpAddressFinderDialog",
+    "chooseDateDialog": "../../components/chooseDateDialog/chooseDateDialog"
+  }
+}

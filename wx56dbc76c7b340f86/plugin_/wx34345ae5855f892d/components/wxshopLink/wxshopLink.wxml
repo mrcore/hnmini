@@ -1,0 +1,10 @@
+<view catchtap="gotoWeixinShop" class="wexin_shop_link" style="width: {{width}}" wx:if="{{show}}">
+    <view class="left">
+        <image class="image" src="{{imageUrl}}"></image>
+        <view class="info" style="{{desc?'':'display: flex; align-items:center'}}">
+            <view class="title"> {{title}} </view>
+            <view class="desc" wx:if="{{desc}}"> {{desc}} </view>
+        </view>
+    </view>
+    <image class="arrow" src="https://res.wx.qq.com/shop/public/2024-09-29/c46c9775-9250-4785-9416-c68122413922.png"></image>
+</view>

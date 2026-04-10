@@ -1,0 +1,12 @@
+{
+  "navigationBarBackgroundColor": "#EDEDED",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "分类",
+  "navigationStyle": "custom",
+  "backgroundColorTop": "#EDEDED",
+  "backgroundColorBottom": "#EDEDED",
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar",
+    "retry": "../../components/retry/retry"
+  }
+}

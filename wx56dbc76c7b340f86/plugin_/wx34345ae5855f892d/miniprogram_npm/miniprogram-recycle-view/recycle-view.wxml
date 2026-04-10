@@ -1,0 +1,18 @@
+<view bindtouchstart="_beginToScroll" class="wrap" id="content" style="height:{{useInPage?totalHeight+(hasBeforeSlotHeight?beforeSlotHeight:0)+(hasAfterSlotHeight?afterSlotHeight:0):height}}px;width:{{width}}px;transform:translateZ(0);-webkit-transform:translateZ(0);">
+    <scroll-view scrollAnchoring bindscroll="_scrollViewDidScroll" bindscrolltolower="_scrollToLower" bindscrolltoupper="_scrollToUpper" class="content" enableBackToTop="{{enableBackToTop}}" lowerThreshold="{{lowerThreshold}}" scrollIntoView="{{innerScrollIntoView}}" scrollTop="{{innerScrollTop}}" scrollWithAnimation="{{scrollWithAnimation}}" scrollX="{{false}}" scrollY="{{useInPage?false:scrollY}}" style="height:100%;position: relative;" throttle="{{throttle}}" upperThreshold="{{upperThreshold}}">
+        <view style="position: absolute;z-index:1;width:100%;left: 0;top: 0;opacity: 0;visibility: hidden;">
+            <slot name="itemsize"></slot>
+        </view>
+        <view class="slot-before" style="height:{{hasBeforeSlotHeight?beforeSlotHeight+'px':'auto'}}">
+            <slot name="before"></slot>
+        </view>
+        <view style="position:relative;width:100%;z-index:10;background: url(\"{{placeholderImageStr}}\") repeat;height:{{totalHeight}}px;">
+            <view style="position: absolute;left:0;width:100%;top:{{innerBeforeHeight}}px;">
+                <slot></slot>
+            </view>
+        </view>
+        <view class="slot-after" style="height:{{hasAfterSlotHeight?afterSlotHeight+'px':'auto'}}">
+            <slot name="after"></slot>
+        </view>
+    </scroll-view>
+</view>

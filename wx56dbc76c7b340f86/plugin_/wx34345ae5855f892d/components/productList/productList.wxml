@@ -1,0 +1,60 @@
+<view class="{{extClass}}" wx:if="{{!loading}}">
+    <view class="colunm-layout" id="listWrapperBox" wx:if="{{products.length}}">
+        <view class="colunm-layout__col" wx:for="{{2}}" wx:for-index="colIndex" wx:key="index">
+            <navigator class="product-item" url="{{product.url}}" wx:if="{{itemIndex%2==colIndex}}" wx:for="{{products}}" wx:for-index="itemIndex" wx:for-item="product" wx:key="index">
+                <view bindtap="onTapProduct" data-id="{{product.productId}}" id="listItem{{product.productId}}">
+                    <view class="product-item__hd">
+                        <view class="tips-box" wx:if="{{justSeeProdctId===product.productId}}">
+                            <view class="tips">刚刚看过</view>
+                        </view>
+                        <pictureDisplay class="product-item__thumb" className="product-item__thumb" positionId="{{positionId}}" productId="{{product.productId}}" src="{{product.img}}" width="{{172}}"></pictureDisplay>
+                        <view class="flash-sale flash-sale__bg weui-flex" wx:if="{{product.isLimitedDiscountProduct&&product.limitedDiscountProductView.showLimitedDiscountStyle}}">
+                            <block wx:if="{{product.limitedDiscountProductView.isDuringValidTime}}">
+                                <view class="weui-flex__item">限时抢购</view>
+                                <view class="">{{product.limitedDiscountProductView.limitedDiscountTaskView.countDownText}}</view>
+                            </block>
+                            <block wx:if="{{product.limitedDiscountProductView.isDuringWarmUpTime}}">
+                                <view class="weui-flex__item price-value_regular notice_value">￥{{product.limitedDiscountProductView.limitedDiscountTaskView.salePriceText}}</view>
+                                <view class="">{{product.limitedDiscountProductView.limitedDiscountTaskView.countDownText}}限时开抢</view>
+                            </block>
+                        </view>
+                        <view class="group-purchase" wx:if="{{product.isGroupBuyProduct}}">
+                            <view class="product-price_inner">
+                                <view class="group-purchase__hd weui-flex align-center">
+                                    <view class="weui-flex__item group-purchase__main">
+                                        <view class="">拼团购</view>
+                                    </view>
+                                    <view class="group-purchase__extra align-right">
+                                        <view class="">{{product.groupBuyProductView.countDownText}}</view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="product-item__bd">
+                        <view class="product-item__title">{{product.title}}</view>
+                        <tagLine tags="{{product.tags}}" wx:if="{{product.tags&&product.tags.length}}"></tagLine>
+                        <view class="weui-flex align-center price-line {{product.isCpsProduct?'price-line-bottom':''}}">
+                            <view class="weui-flex__item">
+                                <view class="price-value_regular price-value_primary price-value_middle" style="line-height:18px;" wx:if="{{product.isCpsProduct}}">¥{{product.minPriceText}}</view>
+                                <block wx:else>
+                                    <view class="price-value_regular price-value_primary price-value_middle" style="line-height:18px;" wx:if="{{product.limitedDiscountProductView&&product.limitedDiscountProductView.limitedDiscountTaskView}}">¥{{product.limitedDiscountProductView.limitedDiscountTaskView.salePriceText}}</view>
+                                    <view class="price-value_regular price-value_primary price-value_middle" style="line-height:18px;" wx:else>¥{{product.minPriceText}}</view>
+                                </block>
+                            </view>
+                            <view class="product-item__extra-tips" style="line-height:17px;" wx:if="{{product.historyInfo&&product.historyInfo.show&&!product.isCpsProduct&&!addCartIcon}}"> {{product.historyInfo.msg}} </view>
+                            <view catchtap="onTapAddCart" class="weui-icon_add-cart" data-id="{{product.productId}}" hoverStopPropagation="{{true}}" wx:if="{{addCartIcon}}"></view>
+                        </view>
+                        <view class="weui-flex align-center extra-info-line" wx:if="{{product.isCpsProduct}}">
+                            <view class="weui-flex__item">
+                                <view class="product-item__extra-tips">{{product.platformName}}</view>
+                            </view>
+                            <view class="product-item__extra-tips" wx:if="{{product.historyInfo&&product.historyInfo.show}}"> {{product.historyInfo.msg}} </view>
+                        </view>
+                    </view>
+                </view>
+            </navigator>
+        </view>
+    </view>
+    <view class="empty-tips" wx:else>暂无商品</view>
+</view>

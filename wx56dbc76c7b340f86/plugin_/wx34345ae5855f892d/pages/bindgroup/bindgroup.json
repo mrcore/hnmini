@@ -1,0 +1,14 @@
+{
+  "navigationBarBackgroundColor": "#F5EEE8",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "",
+  "navigationStyle": "custom",
+  "backgroundColorTop": "#F5EEE8",
+  "backgroundColorBottom": "#F5EEE8",
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar",
+    "commonProductList": "../../components/commonProductList/commonProductList",
+    "retry": "../../components/retry/retry",
+    "painter": "painter/index"
+  }
+}

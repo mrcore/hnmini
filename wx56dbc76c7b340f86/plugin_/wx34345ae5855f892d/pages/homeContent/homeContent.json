@@ -1,0 +1,18 @@
+{
+  "navigationBarBackgroundColor": "#EDEDED",
+  "navigationBarTextStyle": "black",
+  "navigationStyle": "custom",
+  "backgroundColorTop": "#EDEDED",
+  "backgroundColorBottom": "#EDEDED",
+  "usingComponents": {
+    "homeRecommend": "../homeRecommend/homeRecommend",
+    "homeProductList": "../homeProductList/homeProductList",
+    "navtab": "../../components/navTab/navTab",
+    "liveRoomItem": "../../components/liveRoomItem/liveRoomItem",
+    "couponItem": "../../components/couponItem/couponItem",
+    "couponDialog": "../../components/couponDialog/couponDialog",
+    "backToTop": "../../components/backToTop/backToTop",
+    "acctInfoTips": "../../components/acctInfoTips/index",
+    "offlineBlock": "../../components/offlineBlock/offlineBlock"
+  }
+}

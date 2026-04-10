@@ -1,0 +1,21 @@
+<halfScreenDialog bindclose="onClose" needScroll="{{false}}" open="{{dialogOpen}}">
+    <view class="openstore-dialog" slot="content">
+        <view class="openstore-dialog__icon"></view>
+        <view class="openstore-dialog__title">你还没有微信小商店</view>
+        <view class="openstore-dialog__desc"> 你还没有微信小商店，成为推荐官带货需先有一个小商店。 <text bindtap="handleQuesClick" class="global-link">什么是微信小商店</text>
+        </view>
+        <view bindtap="handleOpenStoreClick" class="openstore-dialog__button ">
+            <button class="weui-btn weui-btn_primary" disabled="{{openStoreDisable}}">免费开店</button>
+        </view>
+        <view class="openstore-dialog__agreement">
+            <view bindtap="onCheck" class="checkbox">
+                <view class="checkbox-checked " wx:if="{{checked}}"></view>
+                <view class="checkbox-default" wx:else></view>
+            </view>
+            <view class="agreement-content">
+                <view bindtap="onCheck" class="agreement-word">同意</view>
+                <a bindtap="handleLinkClick" class="agreement-link" data-url="/wxa/pages/register/agreement/agreement"> 《微信小商店功能服务条款》 </a>
+            </view>
+        </view>
+    </view>
+</halfScreenDialog>

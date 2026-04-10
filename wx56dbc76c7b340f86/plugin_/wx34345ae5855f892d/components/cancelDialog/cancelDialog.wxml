@@ -1,0 +1,26 @@
+<halfScreenDialog extClass="no-padding" needScroll="{{false}}" open="{{dialogOpen}}">
+    <view slot="title">请选择取消原因</view>
+    <view class="{{isFromChannels?'channelsStyle':''}}" slot="content">
+        <radio-group bindchange="selectReason">
+            <view class="weui-cells weui-cells_radio">
+                <label class="weui-cell weui-cell_active weui-check__label" data-id="{{reason}}" for="{{idx}}" wx:for="{{reasons}}" wx:for-index="idx" wx:for-item="reason">
+                    <div class="weui-cell__bd">
+                        <p>{{reason.text}}</p>
+                    </div>
+                    <div class="weui-cell__ft">
+                        <radio checked="" class="weui-check" id="{{idx}}" value="{{idx}}"></radio>
+                        <i class="weui-icon-checked"></i>
+                    </div>
+                </label>
+            </view>
+        </radio-group>
+    </view>
+    <view class="cancel-dialog__ft {{isUsingComponent?'has-tabbar':''}} {{isFromChannels?'channels-ft':''}}" slot="footer" style="justify-content:{{showCancelBtn?'inherit':'center'}}">
+        <view class="weui-flex__item" wx:if="{{showCancelBtn}}">
+            <view bindtap="hideDialog" class="weui-btn weui-btn_default">取消</view>
+        </view>
+        <view class="weui-flex__item" style="flex-grow:{{showCancelBtn?'':0.5}}">
+            <button bindtap="confirmSubmit" class="weui-btn weui-btn_primary {{!reasonId?'weui-btn_disabled':''}}" disabled="{{!reasonId}}">确认</button>
+        </view>
+    </view>
+</halfScreenDialog>

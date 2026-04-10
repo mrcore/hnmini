@@ -1,0 +1,47 @@
+<view class="good_share_video">
+    <view class="share_video">
+        <view class="title">商品视频</view>
+        <view class="share_video-wrap" wx:if="{{!getVideoDataError}}">
+            <view class="share_video-loading-wrap">
+                <video controls bindenterpictureinpicture="bindVideoEnterPictureInPicture" binderror="videoErrorCallback" bindleavepictureinpicture="bindVideoLeavePictureInPicture" id="goods-video" src="{{videoSrc}}" wx:if="{{!loading}}"></video>
+                <view class="video-loading-wrap" wx:if="{{loading}}">
+                    <view class="video-loading">
+                        <image class="video-loading-bg" src="{{productInfoMap[productId].img}}"></image>
+                    </view>
+                    <view class="video-loading-spin-wrap">
+                        <image class="video-loading-spin" src="../images/loading_dark.svg"></image>
+                        <view class="video-loading-tip">视频生成中</view>
+                    </view>
+                </view>
+            </view>
+            <view class="operation">
+                <view catchtap="onEditBtn" class="goods-operation-btn"> 编辑 </view>
+                <view catchtap="onTapSaveVideo" class="goods-operation-btn"> 保存视频 </view>
+            </view>
+        </view>
+        <view class="video-nodata" wx:if="{{getVideoDataError}}">暂无视频数据</view>
+    </view>
+    <view class="share_text" hidden="{{!productSimpleAd}}">
+        <view class="text_wrp">
+            <view class="title_wrap">
+                <view class="title">视频号 文案链接</view>
+            </view>
+            <text class="promotion_text" userSelect="{{true}}">{{productSimpleAd}}</text>
+            <view class="promotion_url" userSelect="{{true}}">扩展链接：{{appMsgShortUrl}}</view>
+        </view>
+        <view class="operation">
+            <view catchtap="onTapCopyText" class="goods-operation-btn" data-item="{{goods}}" data-tab="{{currentTabIndex}}" data-type="2"> 复制 </view>
+        </view>
+    </view>
+    <view class="share_text" hidden="{{!productSimpleAd}}">
+        <view class="text_wrp">
+            <view class="title">聊天和朋友圈 文案链接</view>
+            <text class="promotion_text" userSelect="{{true}}">{{productSimpleAd}}</text>
+            <view class="promotion_url" userSelect="{{true}}">优惠下单：{{productShortUrl}}</view>
+        </view>
+        <view class="operation">
+            <view catchtap="onTapCopyText" class="goods-operation-btn" data-item="{{goods}}" data-tab="{{currentTabIndex}}" data-type="1"> 复制 </view>
+        </view>
+    </view>
+    <view class="share_tip"> 保存视频并分享至视频号、朋友圈、群聊，帮助商品传播售卖 </view>
+</view>

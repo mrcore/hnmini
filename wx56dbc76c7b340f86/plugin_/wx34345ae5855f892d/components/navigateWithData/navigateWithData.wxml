@@ -1,0 +1,5 @@
+<navigator hoverClass="none" openType="{{openType}}" url="{{url}}">
+    <view bindtap="onTapNavigator" hoverClass="none">
+        <slot></slot>
+    </view>
+</navigator>

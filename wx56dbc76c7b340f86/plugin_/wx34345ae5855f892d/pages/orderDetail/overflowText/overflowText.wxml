@@ -1,0 +1,3 @@
+<view class="line-clamp" style="width: {{boundingClientInfo.width}}px;" wx:if="{{originText}}">{{originText}} {{endWith}}</view>
+<view class="text" style="width: {{boundingClientInfo.width}}px;" wx:if="{{originText}}">{{originText}} {{endWith}}</view>
+<canvas class="canvas" id="overflowTextCanvas" style="width: {{boundingClientInfo.width}}px; height: {{boundingClientInfo.height}}px;" type="2d"></canvas>

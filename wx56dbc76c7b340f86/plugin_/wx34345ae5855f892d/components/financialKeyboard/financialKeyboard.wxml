@@ -1,0 +1,15 @@
+<view class="keyboard" style="padding-bottom: {{safeBottomHeight}}px">
+    <view class="number">
+        <view bindtap="keyTap" class="{{item===0?'item item-zero':'item'}} font__stdR" data-key="{{item==='.'?'point':item}}" wx:for="{{numberArr}}" wx:key="index">
+            <view class="item__content">{{item}}</view>
+        </view>
+    </view>
+    <view class="delete">
+        <view bindtap="keyTap" class="item item-delete" data-key="delete">
+            <view class="item__content item__icon-delete"></view>
+        </view>
+        <view class="item item-confirm">
+            <view bindtap="sureValue" class="item__content item__content-confirm {{is_enter_active?'item__content-confirm-active':''}}"> 确定 </view>
+        </view>
+    </view>
+</view>

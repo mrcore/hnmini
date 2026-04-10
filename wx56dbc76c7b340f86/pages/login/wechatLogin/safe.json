@@ -1,0 +1,10 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "hna-button": "components/hnaButton/hnaButton",
+    "navigationBar": "components/navigationBar/index",
+    "privacy-popup": "components/privacy/privacyPopup",
+    "risk-control": "components/riskControl/index"
+  },
+  "navigationBarTitleText": "账户安全验证"
+}

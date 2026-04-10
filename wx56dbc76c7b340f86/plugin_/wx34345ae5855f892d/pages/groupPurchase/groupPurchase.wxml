@@ -1,0 +1,103 @@
+<view class="page-loading__wrp" wx:if="{{isLoading}}">
+    <view class="page-loading__icon"></view>
+</view>
+<view wx:elif="{{initError}}">
+    <retry bindretry="initData" wording="{{errTxt}}"></retry>
+</view>
+<view wx:else>
+    <navbar backgroundColor="{{navBgColor}}" class="home-navbar" type="slot">
+        <view bindtap="onTapHomeBtn" class="shop-info" slot="left" wx:if="{{showHomeIcon}}">
+            <image alt class="shop-head__img" mode="aspectFill" src="{{shopInfo.headImg}}"></image>
+            <view class="shop-head__name__wrp">
+                <view class="shop-head__name">{{shopInfo.name}}</view>
+            </view>
+        </view>
+        <view class="shop-info" slot="left" wx:else>
+            <image bindtap="handlePageBack" class="white-back" src="./back_white.svg"></image>
+        </view>
+    </navbar>
+    <view class="page_bg">
+        <view class="page_bg_image"></view>
+    </view>
+    <view class="page_group-purchase pb-default">
+        <view class="group-purchase">
+            <view bindtap="goProduct" class="group-purchase__hd weui-flex" data-id="{{productId}}">
+                <image class="group-purchase__cover" mode="aspectFill" src="{{productInfo.headImg}}"></image>
+                <view class="weui-flex__item group-purchase__main">
+                    <view class="group-purchase__title">
+                        <view class="group-purchase__icon">拼</view>
+                        <text class="">{{productInfo.title}}</text>
+                    </view>
+                    <view class="group-purchase__price">
+                        <text class="price-value_std price-value_primary">￥{{productInfo.groupPrice}}</text>
+                        <text class="price-value_light old-price">￥{{productInfo.salePrice}}</text>
+                    </view>
+                </view>
+                <view class="weui-icon-arrow"></view>
+            </view>
+            <view class="group-purchase__bd">
+                <block wx:if="{{userGroupbuyInfo.status===1}}">
+                    <view class="group-purchase__main-tips">还差 {{userGroupbuyInfo.leftUserCount}} 人即可成团</view>
+                    <view class="group-purchase__desc-tips">{{countDownText}}</view>
+                </block>
+                <block wx:elif="{{userGroupbuyInfo.status===2||userGroupbuyInfo.status===4}}">
+                    <view class="group-purchase__main-tips group-purchase__main-tips-3" wx:if="{{isJoin&&userGroupbuyInfo.leftUserCount===0}}"> 拼团成功 </view>
+                    <view class="group-purchase__main-tips" wx:elif="{{userGroupbuyInfo.leftUserCount===0}}"> 本团已满人成团 </view>
+                    <view class="group-purchase__main-tips group-purchase__main-tips-2" wx:else>未成功拼团</view>
+                    <view class="group-purchase__desc-tips" wx:if="{{groupbuyInfo.status===2}}">活动已结束</view>
+                </block>
+                <block wx:elif="{{userGroupbuyInfo.status===3}}">
+                    <view class="group-purchase__main-tips group-purchase__main-tips-3" wx:if="{{isJoin}}">拼团成功</view>
+                    <view class="group-purchase__main-tips" wx:else>本团已满人成团</view>
+                    <view class="group-purchase__desc-tips" wx:if="{{groupbuyInfo.status===2}}">活动已结束</view>
+                </block>
+                <block wx:elif="{{userGroupbuyInfo.status===5}}">
+                    <view class="group-purchase__main-tips group-purchase__main-tips-2">未成功拼团</view>
+                    <view class="group-purchase__desc-tips">该团已解散</view>
+                </block>
+                <view class="group-purchase__main-tips" wx:else>暂未开团</view>
+                <view class="group-users">
+                    <view class="group-user__item" wx:for="{{userList}}" wx:key="item">
+                        <image class="user-avatar" src="{{item}}" wx:if="{{item}}"></image>
+                        <text class="user-tag" wx:if="{{index===0}}">团长</text>
+                    </view>
+                </view>
+                <view class="group-oprs">
+                    <block wx:if="{{userGroupbuyInfo.status===1}}">
+                        <button class="weui-btn weui-btn_primary report" data-r="invite_pintuan_middle" openType="share" wx:if="{{isJoin}}"> 邀请好友 </button>
+                        <view bindtap="onTapBuy" class="weui-btn weui-btn_primary report" data-r="participage_pintuan_middle" data-type="1" wx:else> 参与拼团 </view>
+                        <view bindtap="onTapOrder" class="weui-btn weui-btn_default report" data-oid="{{userOrderId}}" data-r="orderdetail_pintuan_middle" wx:if="{{isJoin}}"> 查看订单 </view>
+                        <button class="weui-btn weui-btn_default report" data-r="invite_pintuan_middle" openType="share" wx:else> 邀请好友 </button>
+                    </block>
+                    <block wx:elif="{{userGroupbuyInfo.status===2||userGroupbuyInfo.status===4}}">
+                        <view bindtap="onTapHomeBtn" class="weui-btn weui-btn_primary report" data-r="shopdetail_pintuan_middle"> 进店逛逛 </view>
+                        <view bindtap="onTapOrder" class="weui-btn weui-btn_default report" data-oid="{{userOrderId}}" data-r="orderdetail_pintuan_middle" wx:if="{{isJoin&&userGroupbuyInfo.leftUserCount===0}}"> 查看订单 </view>
+                    </block>
+                    <block wx:elif="{{userGroupbuyInfo.status===3}}">
+                        <view bindtap="onTapBuy" class="weui-btn weui-btn_primary report" data-r="lanch_pintuan_middle" data-type="2" wx:if="{{groupbuyInfo.status===1&&userType!==3}}"> 发起拼团 </view>
+                        <view bindtap="onTapHomeBtn" class="weui-btn weui-btn_primary report" data-r="shopdetail_pintuan_middle" wx:else> 进店逛逛 </view>
+                        <view bindtap="onTapOrder" class="weui-btn weui-btn_default report" data-oid="{{userOrderId}}" data-r="orderdetail_pintuan_middle" wx:if="{{isJoin&&userOrderId}}"> 查看订单 </view>
+                        <view wx:elif="{{groupbuyInfo.status===2}}"></view>
+                        <view bindtap="onTapHomeBtn" class="weui-btn weui-btn_default report" data-r="shopdetail_pintuan_middle" wx:else> 进店逛逛 </view>
+                    </block>
+                    <block wx:elif="{{userGroupbuyInfo.status===5}}">
+                        <view bindtap="onTapBuy" class="weui-btn weui-btn_primary report" data-r="lanch_pintuan_middle" data-type="2"> 发起拼团 </view>
+                        <view bindtap="onTapHomeBtn" class="weui-btn weui-btn_default report" data-r="shopdetail_pintuan_middle"> 进店逛逛 </view>
+                    </block>
+                    <view bindtap="onTapHomeBtn" class="weui-btn weui-btn_primary report" data-r="shopdetail_pintuan_middle" wx:else> 进店逛逛 </view>
+                </view>
+                <view class="group-opr__desc" wx:if="{{userGroupbuyInfo.maxUserCount}}"> 满{{userGroupbuyInfo.maxUserCount}}人拼团下单即可拼团成功，不成团立即退款 </view>
+            </view>
+        </view>
+    </view>
+    <skuDialog bindchange="onSelectSkuChange" bindclose="onSkuDialogClose" bindcntChange="onBuyCntChange" bindcntUnvalidate="onBuyCntUnvalidate" bindselectAll="onSelectAllSku" cntLimit="{{1}}" defaultImg="{{defaultImg.length&&defaultImg[0]}}" isGroupBuyProduct="{{true}}" positionId="4" productId="{{productId}}" productSkus="{{productSkus}}" skuDialogOpen="{{skuDialogOpen}}" wx:if="{{hasSaleParam}}">
+        <view class="page-ft__content border-top" slot="footer">
+            <view class="weui-flex__item">
+                <view bindtap="onTapBtnBuy" class="weui-btn weui-btn_primary">确认</view>
+            </view>
+        </view>
+    </skuDialog>
+    <view class="wrapper">
+        <painter bind:imgOK="onImgOK" class="painting" palette="{{paintInfo}}"></painter>
+    </view>
+</view>

@@ -1,0 +1,99 @@
+.openstore-dialog {
+    -webkit-box-pack: center;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-justify-content: center;
+    justify-content: center
+}
+
+.openstore-dialog__title {
+    font-size: 34rpx;
+    font-weight: 500;
+    margin-top: 64rpx
+}
+
+.openstore-dialog__desc {
+    color: rgba(0,0,0,.3);
+    font-size: 28rpx;
+    margin-top: 24rpx;
+    text-align: center
+}
+
+.openstore-dialog__desc wx-text {
+    color: #576b95
+}
+
+.openstore-dialog__button {
+    -webkit-box-pack: center;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    height: 80rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-top: 144rpx;
+    width: 332rpx
+}
+
+.openstore-dialog__button wx-button {
+    background-color: #ff6146;
+    border-radius: 16rpx;
+    color: #fff;
+    height: 80rpx;
+    width: 332rpx
+}
+
+.openstore-dialog__agreement {
+    -webkit-box-pack: center;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    color: rgba(0,0,0,.5);
+    font-size: 28rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-top: 32rpx;
+    text-align: center
+}
+
+.openstore-dialog__agreement,.openstore-dialog__agreement .agreement-content {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex
+}
+
+.openstore-dialog__agreement .agreement-word {
+    color: var(--weui-FG-2)
+}
+
+.openstore-dialog__agreement .agreement-link {
+    color: var(--weui-LINK)
+}
+
+.openstore-dialog__agreement .checkbox {
+    padding: 12px 8px 12px 12px
+}
+
+.openstore-dialog__agreement .checkbox-default {
+    border: 1px solid var(--weui-FG-2);
+    border-radius: 50%;
+    box-sizing: border-box;
+    height: 16px;
+    width: 16px
+}
+
+.openstore-dialog__agreement .checkbox-checked {
+    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E  %3Cg fill='none' fill-rule='evenodd'%3E    %3Cpath fill='%23FF6146' d='M16 8.099C16 3.582 12.418 0 7.901 0 3.581 0 0 3.582 0 8.099 0 12.419 3.582 16 7.901 16 12.418 16 16 12.418 16 8.099z'/%3E    %3Cpath fill='%23FFF' d='M6.91 10.21L4.706 8.006 4 8.714l2.438 2.438c.26.26.682.26.943 0l5.111-5.112-.707-.707L6.91 10.21z'/%3E  %3C/g%3E%3C/svg%3E");
+    background-size: cover;
+    display: inline-block;
+    height: 16px;
+    vertical-align: middle;
+    width: 16px
+}

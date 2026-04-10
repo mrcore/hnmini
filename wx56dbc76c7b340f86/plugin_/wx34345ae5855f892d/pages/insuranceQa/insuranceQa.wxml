@@ -1,0 +1,890 @@
+<navbar backgroundColor="#FFF" bind:onTapHomeBtn="onTapHomeBtn" type="{{showHomeIcon?'home':'back'}}"></navbar>
+<view class="agreement-content">
+    <block wx:if="{{sourcePage==='productDetail'&&type===2}}">
+        <view class="h4">
+            <text>
+                <text class="strong">为什么商家没有包运费险</text>
+            </text>
+        </view>
+        <view>商家是否为用户购买运费险属其自愿行为，商家有权选择不购买运费险。用户可以选择为自己购买运费险。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">运费险是否保证到货时间</text>
+            </text>
+        </view>
+        <view>运费险是帮助用户适当减少退换货运费损失的一种补偿性质服务，不能保证到货时间。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">运费险是否包含商家发货到收货这段的运费</text>
+            </text>
+        </view>
+        <view>运费险保的是用户退换货的运费，不保商家发货到用户收货这段物流的运费。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">运费险理赔几次</text>
+            </text>
+        </view>
+        <view>一笔购买订单对应一笔运费险保单，只能申请理赔一次。</view>
+        <view>如果一笔购买订单内的多个商品分开退回，产生多个物流单号，则只有第一笔被商家确认收货的退换货单可获理赔，即只理赔一次。</view>
+        <view>如果多笔购买订单放在一个包裹里退回，产生一个物流单号，则只理赔一次。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">运费险何时生效，保障周期多久</text>
+            </text>
+        </view>
+        <view>运费险有效期为从商家发货到用户/系统确认收货。若用户不主动确认，则系统15天后会自动确认，保险周期总时长不超过90天。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">运费险投保金额如何确定</text>
+            </text>
+        </view>
+        <view>保险公司根据签订商家和用户前三个月的交易及退货情况对保费进行动态调价。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">为什么我买的商品无法购买运费险</text>
+            </text>
+        </view>
+        <view>① 该商品不支持购买运费险。若订单中包含不支持投保的商品，则该订单无法购买运费险，用户可选择分开购买；</view>
+        <view>② 由于系统安全原因，暂不支持该笔订单投保运费险。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">商家发货前退款，运费险保费是否退回</text>
+            </text>
+        </view>
+        <view>商家发货之前，如果用户申请退款，商家确认后用户支付的运费险保费会与退款一同到账，原路径返回用户的账户。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">为什么运费险会显示“出单失败”</text>
+            </text>
+        </view>
+        <view>由于系统安全原因，用户暂时不能为该笔订单投保运费险。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">商家发货后退款，运费险保费是否退回</text>
+            </text>
+        </view>
+        <view>
+            <a id="_Hlk43750702"></a>从商家发货开始，运费险就已生效，因此运费险已经不能退回。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">理赔款退到哪里</text>
+            </text>
+        </view>
+        <view>
+            <a id="_Hlk43749759"></a>商家确认退换货后用户支付的运费险保费会与退款一同到账，原路径返回用户的账户。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">商家不同意退换货怎么办 </text>
+            </text>
+        </view>
+        <view>如果在确认收货后15天内，即售后期内，用户可以再次发起退货申请。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">商家没有同意退换货，但是我已经寄出，运费是否会理赔</text>
+            </text>
+        </view>
+        <view>运费险理赔要求商家确认收货，商家没有同意退换货且商家未确认收到用户的与换货的情况下，产生的运费需要用户自己承担。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">物流单号怎么填写</text>
+            </text>
+        </view>
+        <view>商家同意用户的退换货申请之后，用户需要线上填写真确的退换货物流单号，若没有填写单号或没有单号错误，都无法获得理赔。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">我自己/托朋友把货带给商家，不填写物流单号退换货是否可以理赔</text>
+            </text>
+        </view>
+        <view>商家同意用户的退换货申请之后，用户需要线上填写真确的退换货物流单号，若没有填写单号或没有单号错误，都无法获得理赔。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">商家一直不确认收货</text>
+            </text>
+        </view>
+        <view>用户发起退换货，商家有5天审核时间，到期系统会自动确认收货，理赔以商家确认收货/系统确认收货为准。用户填写退货物流后，商家需要在10天内进行操作，否则会自动确认并退款。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">退换货物流中途丢件，运费理赔如何计算，损失谁来承担</text>
+            </text>
+        </view>
+        <view>在用户还未签收商品前相应风险需要商家承担，商家需要联系物流公司进行索赔。由于商家未确认收货，因此理赔不会开始，理赔金额不会返还给用户。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">商家换货商品不是我要的，再次退回时运费险是否还有效</text>
+            </text>
+        </view>
+        <view>一笔购买订单对应一笔运费险保单，只能申请理赔一次。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">理赔款什么时候到账</text>
+            </text>
+        </view>
+        <view>商家确认收到用户的退换货商品后，系统自动发起理赔，保险公司会在72小时内进行审理，审理通过后理赔金额会划入用户的微信钱包，届时会有微信支付凭证，用户可进入微信钱包查看账单。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">运费险赔付金额为什么跟我实际退换货的运费不一样</text>
+            </text>
+        </view>
+        <view>运费险是帮助用户适当减少退换货运费损失的一种补偿性质服务。运费险的理赔金额是根据用户的收货地址和商家在系统里预留的退货地址进行首公斤价格赔付的（具体以保单为准），故可能存在与用户实际支付退换货运费不一样的情况。</view>
+    </block>
+    <block wx:if="{{sourcePage==='payOrder'&&type===2}}">
+        <view class="h4">
+            <text>
+                <text class="strong">运费险投保金额如何确定</text>
+            </text>
+        </view>
+        <view>保险公司根据签订商家和用户前三个月的交易及退货情况对保费进行动态调价。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">运费险是否保证到货时间</text>
+            </text>
+        </view>
+        <view>运费险是帮助用户适当减少退换货运费损失的一种补偿性质服务，不能保证到货时间。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">运费险是否包含商家发货到收货这段的运费</text>
+            </text>
+        </view>
+        <view>运费险保的是用户退换货的运费，不保商家发货到用户收货这段物流的运费。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">为什么我买的商品无法购买运费险</text>
+            </text>
+        </view>
+        <view>① 该商品不支持购买运费险。若订单中包含不支持投保的商品，则该订单无法购买运费险，用户可选择分开购买；</view>
+        <view>② 由于系统安全原因，暂不支持该笔订单投保运费险。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">为什么商家没有包运费险</text>
+            </text>
+        </view>
+        <view>商家是否为用户购买运费险属其自愿行为，商家有权选择不购买运费险。用户可以选择为自己购买运费险。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">运费险理赔几次</text>
+            </text>
+        </view>
+        <view>一笔购买订单对应一笔运费险保单，只能申请理赔一次。</view>
+        <view>如果一笔购买订单内的多个商品分开退回，产生多个物流单号，则只有第一笔被商家确认收货的退换货单可获理赔，即只理赔一次。</view>
+        <view>如果多笔购买订单放在一个包裹里退回，产生一个物流单号，则只理赔一次。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">运费险何时生效，保障周期多久</text>
+            </text>
+        </view>
+        <view>运费险有效期为从商家发货到用户/系统确认收货。若用户不主动确认，则系统15天后会自动确认，保险周期总时长不超过90天。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">商家发货前退款，运费险保费是否退回</text>
+            </text>
+        </view>
+        <view>商家发货之前，如果用户申请退款，商家确认后用户支付的运费险保费会与退款一同到账，原路径返回用户的账户。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">理赔款什么时候到账</text>
+            </text>
+        </view>
+        <view>商家确认收到用户的退换货商品后，系统自动发起理赔，保险公司会在72小时内进行审理，审理通过后理赔金额会划入用户的微信钱包，届时会有微信支付凭证，用户可进入微信钱包查看账单。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">商家发货后退款，运费险保费是否退回</text>
+            </text>
+        </view>
+        <view>从商家发货开始，运费险就已生效，因此运费险已经不能退回。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">为什么运费险会显示“出单失败”</text>
+            </text>
+        </view>
+        <view>由于系统安全原因，用户暂时不能为该笔订单投保运费险。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">理赔款退到哪里</text>
+            </text>
+        </view>
+        <view>商家确认退换货后用户支付的运费险保费会与退款一同到账，原路径返回用户的账户。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">商家不同意退换货怎么办 </text>
+            </text>
+        </view>
+        <view>如果在确认收货后15天内，即售后期内，用户可以再次发起退货申请。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">商家没有同意退换货，但是我已经寄出，运费是否会理赔</text>
+            </text>
+        </view>
+        <view>运费险理赔要求商家确认收货，商家没有同意退换货且商家未确认收到用户的与换货的情况下，产生的运费需要用户自己承担。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">物流单号怎么填写</text>
+            </text>
+        </view>
+        <view>商家同意用户的退换货申请之后，用户需要线上填写真确的退换货物流单号，若没有填写单号或没有单号错误，都无法获得理赔。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">我自己/托朋友把货带给商家，不填写物流单号退换货是否可以理赔</text>
+            </text>
+        </view>
+        <view>商家同意用户的退换货申请之后，用户需要线上填写真确的退换货物流单号，若没有填写单号或没有单号错误，都无法获得理赔。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">商家不确认收货</text>
+            </text>
+        </view>
+        <view>用户发起退换货，商家有5天审核时间，到期系统会自动确认收货，理赔以商家确认收货/系统确认收货为准。用户填写退货物流后，商家需要在10天内进行操作，否则会自动确认并退款。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">退换货物流中途丢件，运费理赔如何计算，损失谁来承担</text>
+            </text>
+        </view>
+        <view>在用户还未签收商品前相应风险需要商家承担，商家需要联系物流公司进行索赔。由于商家未确认收货，因此理赔不会开始，理赔金额不会返还给用户。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">商家换货商品不是我要的，再次退回时运费险是否还生效</text>
+            </text>
+        </view>
+        <view>一笔购买订单对应一笔运费险保单，只能申请理赔一次。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">运费险赔付金额为什么跟我实际退换货的运费不一样</text>
+            </text>
+        </view>
+        <view>运费险是帮助用户适当减少退换货运费损失的一种补偿性质服务。运费险的理赔金额是根据用户的收货地址和商家在系统里预留的退货地址进行首公斤价格赔付的（具体以保单为准），故可能存在与用户实际支付退换货运费不一样的情况。</view>
+    </block>
+    <block wx:if="{{sourcePage==='orderDetail'&&type===2}}">
+        <view class="h4">
+            <text>
+                <text class="strong">商家发货前退款，运费险保费是否退回</text>
+            </text>
+        </view>
+        <view>商家发货之前，如果用户申请退款，商家确认后用户支付的运费险保费会与退款一同到账，原路径返回用户的账户。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">运费险理赔几次</text>
+            </text>
+        </view>
+        <view>一笔购买订单对应一笔运费险保单，只能申请理赔一次。</view>
+        <view>如果一笔购买订单内的多个商品分开退回，产生多个物流单号，则只有第一笔被商家确认收货的退换货单可获理赔，即只理赔一次。</view>
+        <view>如果多笔购买订单放在一个包裹里退回，产生一个物流单号，则只理赔一次。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">运费险何时生效，保障周期多久</text>
+            </text>
+        </view>
+        <view>运费险有效期为从商家发货到用户/系统确认收货。若用户不主动确认，则系统15天后会自动确认，保险周期总时长不超过90天。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">商家发货后退款，运费险保费是否退回</text>
+            </text>
+        </view>
+        <view>从商家发货开始，运费险就已生效，因此运费险已经不能退回。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">理赔款退到哪里</text>
+            </text>
+        </view>
+        <view>商家确认退换货后用户支付的运费险保费会与退款一同到账，原路径返回用户的账户。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">商家不同意退换货怎么办 </text>
+            </text>
+        </view>
+        <view>如果在确认收货后15天内，即售后期内，用户可以再次发起退货申请。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">商家没有同意退换货，但是我已经寄出，运费是否会理赔</text>
+            </text>
+        </view>
+        <view>运费险理赔要求商家确认收货，商家没有同意退换货且商家未确认收到用户的与换货的情况下，产生的运费需要用户自己承担。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">物流单号怎么填写 </text>
+            </text>
+        </view>
+        <view>商家同意用户的退换货申请之后，用户需要线上填写真确的退换货物流单号，若没有填写单号或没有单号错误，都无法获得理赔。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">运费险是否保证到货时间</text>
+            </text>
+        </view>
+        <view>运费险是帮助用户适当减少退换货运费损失的一种补偿性质服务，不能保证到货时间。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">运费险是否包含商家发货到收货这段的运费</text>
+            </text>
+        </view>
+        <view>运费险保的是用户退换货的运费，不保商家发货到用户收货这段物流的运费。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">运费险投保金额如何确定</text>
+            </text>
+        </view>
+        <view>保险公司根据签订商家和用户前三个月的交易及退货情况对保费进行动态调价。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">商家不确认收货</text>
+            </text>
+        </view>
+        <view>用户发起退换货，商家有5天审核时间，到期系统会自动确认收货，理赔以商家确认收货/系统确认收货为准。用户填写退货物流后，商家需要在10天内进行操作，否则会自动确认并退款。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">理赔款什么时候到账</text>
+            </text>
+        </view>
+        <view>商家确认收到用户的退换货商品后，系统自动发起理赔，保险公司会在72小时内进行审理，审理通过后理赔金额会划入用户的微信钱包，届时会有微信支付凭证，用户可进入微信钱包查看账单。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">运费险赔付金额为什么跟我实际退换货的运费不一样</text>
+            </text>
+        </view>
+        <view>运费险是帮助用户适当减少退换货运费损失的一种补偿性质服务。运费险的理赔金额是根据用户的收货地址和商家在系统里预留的退货地址进行首公斤价格赔付的（具体以保单为准），故可能存在与用户实际支付退换货运费不一样的情况。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">为什么商家没有包运费险</text>
+            </text>
+        </view>
+        <view>商家是否为用户购买运费险属其自愿行为，商家有权选择不购买运费险。用户可以选择为自己购买运费险。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">为什么我买的商品无法购买运费险</text>
+            </text>
+        </view>
+        <view>① 该商品不支持购买运费险。若订单中包含不支持投保的商品，则该订单无法购买运费险，用户可选择分开购买；</view>
+        <view>② 由于系统安全原因，暂不支持该笔订单投保运费险。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">为什么运费险会显示“出单失败”</text>
+            </text>
+        </view>
+        <view>由于系统安全原因，用户暂时不能为该笔订单投保运费险。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">我自己/托朋友把货带给商家，不填写物流单号退换货是否可以理赔</text>
+            </text>
+        </view>
+        <view>商家同意用户的退换货申请之后，用户需要线上填写真确的退换货物流单号，若没有填写单号或没有单号错误，都无法获得理赔。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">退换货物流中途丢件，运费理赔如何计算，损失谁来承担</text>
+            </text>
+        </view>
+        <view>在用户还未签收商品前相应风险需要商家承担，商家需要联系物流公司进行索赔。由于商家未确认收货，因此理赔不会开始，理赔金额不会返还给用户。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">商家换货商品不是我要的，再次退回时运费险是否还生效</text>
+            </text>
+        </view>
+        <view>一笔购买订单对应一笔运费险保单，只能申请理赔一次。</view>
+    </block>
+    <block wx:if="{{sourcePage==='insuranceDetail'&&type===2}}">
+        <view class="h4">
+            <text>
+                <text class="strong">运费险何时生效，保障周期多久</text>
+            </text>
+        </view>
+        <view>运费险有效期为从商家发货到用户/系统确认收货。若用户不主动确认，则系统15天后会自动确认，保险周期总时长不超过90天。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">运费险理赔几次</text>
+            </text>
+        </view>
+        <view>一笔购买订单对应一笔运费险保单，只能申请理赔一次。</view>
+        <view>如果一笔购买订单内的多个商品分开退回，产生多个物流单号，则只有第一笔被商家确认收货的退换货单可获理赔，即只理赔一次。</view>
+        <view>如果多笔购买订单放在一个包裹里退回，产生一个物流单号，则只理赔一次。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">商家发货前退款，运费险保费是否退回</text>
+            </text>
+        </view>
+        <view>商家发货之前，如果用户申请退款，商家确认后用户支付的运费险保费会与退款一同到账，原路径返回用户的账户。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">商家发货后退款，运费险保费是否退回</text>
+            </text>
+        </view>
+        <view>从商家发货开始，运费险就已生效，因此运费险已经不能退回。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">理赔款退到哪里</text>
+            </text>
+        </view>
+        <view>商家确认退换货后用户支付的运费险保费会与退款一同到账，原路径返回用户的账户。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">理赔款什么时候到账</text>
+            </text>
+        </view>
+        <view>商家确认收到用户的退换货商品后，系统自动发起理赔，保险公司会在72小时内进行审理，审理通过后理赔金额会划入用户的微信钱包，届时会有微信支付凭证，用户可进入微信钱包查看账单。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">运费险赔付金额为什么跟我实际退换货的运费不一样</text>
+            </text>
+        </view>
+        <view>运费险是帮助用户适当减少退换货运费损失的一种补偿性质服务。运费险的理赔金额是根据用户的收货地址和商家在系统里预留的退货地址进行首公斤价格赔付的（具体以保单为准），故可能存在与用户实际支付退换货运费不一样的情况。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">商家不同意退换货怎么办 </text>
+            </text>
+        </view>
+        <view>如果在确认收货后15天内，即售后期内，用户可以再次发起退货申请。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">商家没有同意退换货，但是我已经寄出，运费是否会理赔</text>
+            </text>
+        </view>
+        <view>运费险理赔要求商家确认收货，商家没有同意退换货且商家未确认收到用户的与换货的情况下，产生的运费需要用户自己承担。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">物流单号怎么填写</text>
+            </text>
+        </view>
+        <view>商家同意用户的退换货申请之后，用户需要线上填写真确的退换货物流单号，若没有填写单号或没有单号错误，都无法获得理赔。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">退换货物流中途丢件，运费理赔如何计算，损失谁来承担</text>
+            </text>
+        </view>
+        <view>在用户还未签收商品前相应风险需要商家承担，商家需要联系物流公司进行索赔。由于商家未确认收货，因此理赔不会开始，理赔金额不会返还给用户。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">为什么商家没有包运费险</text>
+            </text>
+        </view>
+        <view>商家是否为用户购买运费险属其自愿行为，商家有权选择不购买运费险。用户可以选择为自己购买运费险。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">运费险是否保证到货时间</text>
+            </text>
+        </view>
+        <view>运费险是帮助用户适当减少退换货运费损失的一种补偿性质服务，不能保证到货时间。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">运费险是否包含商家发货到收货这段的运费</text>
+            </text>
+        </view>
+        <view>运费险保的是用户退换货的运费，不保商家发货到用户收货这段物流的运费。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">为什么我买的商品无法购买运费险</text>
+            </text>
+        </view>
+        <view>① 该商品不支持购买运费险。若订单中包含不支持投保的商品，则该订单无法购买运费险，用户可选择分开购买；</view>
+        <view>② 由于系统安全原因，暂不支持该笔订单投保运费险。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">运费险投保金额如何确定</text>
+            </text>
+        </view>
+        <view>保险公司根据签订商家和用户前三个月的交易及退货情况对保费进行动态调价。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">为什么运费险会显示“出单失败”</text>
+            </text>
+        </view>
+        <view>由于系统安全原因，用户暂时不能为该笔订单投保运费险。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">我自己/托朋友把货带给商家，不填写物流单号退换货是否可以理赔</text>
+            </text>
+        </view>
+        <view>商家同意用户的退换货申请之后，用户需要线上填写真确的退换货物流单号，若没有填写单号或没有单号错误，都无法获得理赔。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">商家不确认收货</text>
+            </text>
+        </view>
+        <view>用户发起退换货，商家有5天审核时间，到期系统会自动确认收货，理赔以商家确认收货/系统确认收货为准。用户填写退货物流后，商家需要在10天内进行操作，否则会自动确认并退款。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">商家换货商品不是我要的，再次退回时运费险是否还生效</text>
+            </text>
+        </view>
+        <view>一笔购买订单对应一笔运费险保单，只能申请理赔一次。</view>
+    </block>
+    <block wx:if="{{sourcePage==='payOrder'&&type===1}}">
+        <view class="h4">
+            <text>
+                <text class="strong">1. 运费险投保金额如何确定</text>
+            </text>
+        </view>
+        <view>保险公司根据签订商家和用户前三个月的交易及退货情况对保费进行动态调价。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">2. 运费险是否保证到货时间</text>
+            </text>
+        </view>
+        <view>运费险是帮助用户适当减少退换货运费损失的一种补偿性质服务，不能保证到货时间。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">3. 运费险是否包含商家发货到收货这段的运费</text>
+            </text>
+        </view>
+        <view>>运费险保的是用户退换货的运费，不保商家发货到用户收货这段物流的运费。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">4. 为什么我买的商品无法购买运费险</text>
+            </text>
+        </view>
+        <view>① 该商品不支持购买运费险。若订单中包含不支持投保的商品，则该订单无法购买运费险，用户可选择分开购买；</view>
+        <view>② 由于系统安全原因，暂不支持该笔订单投保运费险。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">5. 为什么商家没有包运费险</text>
+            </text>
+        </view>
+        <view>商家是否为用户购买运费险属其自愿行为，商家有权选择不购买运费险。用户可以选择为自己购买运费险。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">6. 运费险理赔几次</text>
+            </text>
+        </view>
+        <view>一笔购买订单对应一笔运费险保单，只能申请理赔一次。</view>
+        <view>如果一笔购买订单内的多个商品分开退回，产生多个物流单号，则只有第一笔被商家确认收货的退换货单可获理赔，即只理赔一次。</view>
+        <view>如果多笔购买订单放在一个包裹里退回，产生一个物流单号，则只理赔一次。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">7. 运费险何时生效，保障周期多久</text>
+            </text>
+        </view>
+        <view>运费险有效期为从商家发货到用户/系统确认收货。若用户不主动确认，则系统15天后会自动确认，保险周期总时长不超过90天。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">8. 商家发货前退款，运费险保费是否退回</text>
+            </text>
+        </view>
+        <view>商家发货之前，如果用户申请退款，商家确认后用户支付的运费险保费会与退款一同到账，原路径返回用户的账户。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">9. 理赔款什么时候到账</text>
+            </text>
+        </view>
+        <view>商家确认收到用户的退换货商品后，系统自动发起理赔，保险公司会在48小时内进行审理，审理通过后理赔金额会划入用户的微信钱包，届时会有微信支付凭证，用户可进入微信钱包查看账单。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">10. 商家发货后退款，运费险保费是否退回</text>
+            </text>
+        </view>
+        <view>从商家发货开始，运费险就已生效，因此运费险已经不能退回。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">11. 为什么运费险会显示“出单失败“</text>
+            </text>
+        </view>
+        <view>由于系统安全原因，用户暂时不能为该笔订单投保运费险。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">12. 理赔款退到哪里</text>
+            </text>
+        </view>
+        <view>商家确认退换货后用户支付的运费险保费会与退款一同到账，原路径返回用户的账户。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">13. 商家不同意退换货怎么办</text>
+            </text>
+        </view>
+        <view>如果在确认收货后15天内，即售后期内，用户可以再次发起退货申请。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">14. 商家没有同意退换货，但是我已经寄出，运费是否会理赔</text>
+            </text>
+        </view>
+        <view>如果在确认收货后15天内，即售后期内，用户可以再次发起退货申请。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">15. 物流单号怎么填写</text>
+            </text>
+        </view>
+        <view>商家同意用户的退换货申请之后，用户需要线上填写真确的退换货物流单号，若没有填写单号或没有单号错误，都无法获得理赔。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">16. 我自己/托朋友把货带给商家，不填写物流单号退换货是否可以理赔</text>
+            </text>
+        </view>
+        <view>商家同意用户的退换货申请之后，用户需要线上填写真确的退换货物流单号，若没有填写单号或没有单号错误，都无法获得理赔。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">17. 商家不确认收货</text>
+            </text>
+        </view>
+        <view>用户发起退换货，商家有5天审核时间，到期系统会自动确认收货，理赔以商家确认收货/系统确认收货为准。用户填写退货物流后，商家需要在10天内进行操作，否则会自动确认并退款。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">18. 退换货物流中途丢件，运费理赔如何计算，损失谁来承担</text>
+            </text>
+        </view>
+        <view>在用户还未签收商品前相应风险需要商家承担，商家需要联系物流公司进行索赔。由于商家未确认收货，因此理赔不会开始，理赔金额不会返还给用户。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">18. 退换货物流中途丢件，运费理赔如何计算，损失谁来承担</text>
+            </text>
+        </view>
+        <view>在用户还未签收商品前相应风险需要商家承担，商家需要联系物流公司进行索赔。由于商家未确认收货，因此理赔不会开始，理赔金额不会返还给用户。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">19. 商家换货商品不是我要的，再次退回时运费险是否还生效</text>
+            </text>
+        </view>
+        <view>一笔购买订单对应一笔运费险保单，只能申请理赔一次。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">20. 运费险赔付金额为什么跟我实际退换货的运费不一样</text>
+            </text>
+        </view>
+        <view>运费险是帮助用户适当减少退换货运费损失的一种补偿性质服务。运费险的理赔金额是根据用户的收货地址和商家在系统里预留的退货地址进行首公斤价格赔付的（具体以保单为准），故可能存在与用户实际支付退换货运费不一样的情况。</view>
+    </block>
+    <block wx:if="{{sourcePage==='orderDetail'&&type===1}}">
+        <view class="h4">
+            <text>
+                <text class="strong">1. 商家发货前退款，运费险保费是否退回</text>
+            </text>
+        </view>
+        <view>商家发货之前，如果用户申请退款，商家确认后用户支付的运费险保费会与退款一同到账，原路径返回用户的账户。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">2. 运费险理赔几次</text>
+            </text>
+        </view>
+        <view>一笔购买订单对应一笔运费险保单，只能申请理赔一次。</view>
+        <view>如果一笔购买订单内的多个商品分开退回，产生多个物流单号，则只有第一笔被商家确认收货的退换货单可获理赔，即只理赔一次。</view>
+        <view>如果多笔购买订单放在一个包裹里退回，产生一个物流单号，则只理赔一次。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">3. 运费险何时生效，保障周期多久</text>
+            </text>
+        </view>
+        <view>运费险有效期为从商家发货到用户/系统确认收货。若用户不主动确认，则系统15天后会自动确认，保险周期总时长不超过90天。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">4. 商家发货后退款，运费险保费是否退回</text>
+            </text>
+        </view>
+        <view>从商家发货开始，运费险就已生效，因此运费险已经不能退回。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">5. 理赔款退到哪里</text>
+            </text>
+        </view>
+        <view>商家确认退换货后用户支付的运费险保费会与退款一同到账，原路径返回用户的账户。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">6. 商家不同意退换货怎么办</text>
+            </text>
+        </view>
+        <view>如果在确认收货后15天内，即售后期内，用户可以再次发起退货申请。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">7. 商家没有同意退换货，但是我已经寄出，运费是否会理赔</text>
+            </text>
+        </view>
+        <view>运费险理赔要求商家确认收货，商家没有同意退换货且商家未确认收到用户的与换货的情况下，产生的运费需要用户自己承担。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">8. 物流单号怎么填写</text>
+            </text>
+        </view>
+        <view>商家同意用户的退换货申请之后，用户需要线上填写真确的退换货物流单号，若没有填写单号或没有单号错误，都无法获得理赔。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">9. 运费险是否保证到货时间</text>
+            </text>
+        </view>
+        <view>运费险是帮助用户适当减少退换货运费损失的一种补偿性质服务，不能保证到货时间。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">10. 运费险是否包含商家发货到收货这段的运费</text>
+            </text>
+        </view>
+        <view>运费险保的是用户退换货的运费，不保商家发货到用户收货这段物流的运费。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">11. 运费险投保金额如何确定</text>
+            </text>
+        </view>
+        <view>保险公司根据签订商家和用户前三个月的交易及退货情况对保费进行动态调价。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">12. 商家不确认收货</text>
+            </text>
+        </view>
+        <view>用户发起退换货，商家有5天审核时间，到期系统会自动确认收货，理赔以商家确认收货/系统确认收货为准。用户填写退货物流后，商家需要在10天内进行操作，否则会自动确认并退款。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">13. 理赔款什么时候到账</text>
+            </text>
+        </view>
+        <view>商家确认收到用户的退换货商品后，系统自动发起理赔，保险公司会在48小时内进行审理，审理通过后理赔金额会划入用户的微信钱包，届时会有微信支付凭证，用户可进入微信钱包查看账单。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">14. 运费险赔付金额为什么跟我实际退换货的运费不一样</text>
+            </text>
+        </view>
+        <view>运费险是帮助用户适当减少退换货运费损失的一种补偿性质服务。运费险的理赔金额是根据用户的收货地址和商家在系统里预留的退货地址进行首公斤价格赔付的（具体以保单为准），故可能存在与用户实际支付退换货运费不一样的情况。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">15. 为什么商家没有包运费险</text>
+            </text>
+        </view>
+        <view>商家是否为用户购买运费险属其自愿行为，商家有权选择不购买运费险。用户可以选择为自己购买运费险。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">16. 为什么我买的商品无法购买运费险</text>
+            </text>
+        </view>
+        <view>① 该商品不支持购买运费险。若订单中包含不支持投保的商品，则该订单无法购买运费险，用户可选择分开购买；</view>
+        <view>② 由于系统安全原因，暂不支持该笔订单投保运费险。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">17. 为什么运费险会显示“出单失败”</text>
+            </text>
+        </view>
+        <view>由于系统安全原因，用户暂时不能为该笔订单投保运费险。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">18. 我自己/托朋友把货带给商家，不填写物流单号退换货是否可以理赔</text>
+            </text>
+        </view>
+        <view>商家同意用户的退换货申请之后，用户需要线上填写真确的退换货物流单号，若没有填写单号或没有单号错误，都无法获得理赔。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">19. 退换货物流中途丢件，运费理赔如何计算，损失谁来承担</text>
+            </text>
+        </view>
+        <view>在用户还未签收商品前相应风险需要商家承担，商家需要联系物流公司进行索赔。由于商家未确认收货，因此理赔不会开始，理赔金额不会返还给用户。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">20. 商家换货商品不是我要的，再次退回时运费险是否还生效</text>
+            </text>
+        </view>
+        <view>一笔购买订单对应一笔运费险保单，只能申请理赔一次。</view>
+    </block>
+    <block wx:if="{{sourcePage==='insuranceDetail'&&type===1}}">
+        <view class="h4">
+            <text>
+                <text class="strong">1. 运费险何时生效，保障周期多久</text>
+            </text>
+        </view>
+        <view>运费险有效期为从商家发货到用户/系统确认收货。若用户不主动确认，则系统15天后会自动确认，保险周期总时长不超过90天。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">2. 运费险理赔几次</text>
+            </text>
+        </view>
+        <view>一笔购买订单对应一笔运费险保单，只能申请理赔一次。</view>
+        <view>如果一笔购买订单内的多个商品分开退回，产生多个物流单号，则只有第一笔被商家确认收货的退换货单可获理赔，即只理赔一次。</view>
+        <view>如果多笔购买订单放在一个包裹里退回，产生一个物流单号，则只理赔一次。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">3. 商家发货前退款，运费险保费是否退回</text>
+            </text>
+        </view>
+        <view>商家发货之前，如果用户申请退款，商家确认后用户支付的运费险保费会与退款一同到账，原路径返回用户的账户。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">4. 商家发货后退款，运费险保费是否退回</text>
+            </text>
+        </view>
+        <view>从商家发货开始，运费险就已生效，因此运费险已经不能退回。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">5. 理赔款退到哪里</text>
+            </text>
+        </view>
+        <view>商家确认退换货后用户支付的运费险保费会与退款一同到账，原路径返回用户的账户。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">6. 理赔款什么时候到账</text>
+            </text>
+        </view>
+        <view>商家确认收到用户的退换货商品后，系统自动发起理赔，保险公司会在48小时内进行审理，审理通过后理赔金额会划入用户的微信钱包，届时会有微信支付凭证，用户可进入微信钱包查看账单。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">7. 运费险赔付金额为什么跟我实际退换货的运费不一样</text>
+            </text>
+        </view>
+        <view>运费险是帮助用户适当减少退换货运费损失的一种补偿性质服务。运费险的理赔金额是根据用户的收货地址和商家在系统里预留的退货地址进行首公斤价格赔付的（具体以保单为准），故可能存在与用户实际支付退换货运费不一样的情况。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">8. 商家不同意退换货怎么办</text>
+            </text>
+        </view>
+        <view>如果在确认收货后15天内，即售后期内，用户可以再次发起退货申请。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">9. 商家没有同意退换货，但是我已经寄出，运费是否会理赔</text>
+            </text>
+        </view>
+        <view>运费险理赔要求商家确认收货，商家没有同意退换货且商家未确认收到用户的与换货的情况下，产生的运费需要用户自己承担。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">10. 物流单号怎么填写</text>
+            </text>
+        </view>
+        <view>商家同意用户的退换货申请之后，用户需要线上填写真确的退换货物流单号，若没有填写单号或没有单号错误，都无法获得理赔。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">11. 退换货物流中途丢件，运费理赔如何计算，损失谁来承担</text>
+            </text>
+        </view>
+        <view>在用户还未签收商品前相应风险需要商家承担，商家需要联系物流公司进行索赔。由于商家未确认收货，因此理赔不会开始，理赔金额不会返还给用户。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">12. 为什么商家没有包运费险</text>
+            </text>
+        </view>
+        <view>商家是否为用户购买运费险属其自愿行为，商家有权选择不购买运费险。用户可以选择为自己购买运费险。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">13. 运费险是否保证到货时间</text>
+            </text>
+        </view>
+        <view>运费险是帮助用户适当减少退换货运费损失的一种补偿性质服务，不能保证到货时间。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">14. 运费险是否包含商家发货到收货这段的运费</text>
+            </text>
+        </view>
+        <view>运费险保的是用户退换货的运费，不保商家发货到用户收货这段物流的运费。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">15. 为什么我买的商品无法购买运费险</text>
+            </text>
+        </view>
+        <view>① 该商品不支持购买运费险。若订单中包含不支持投保的商品，则该订单无法购买运费险，用户可选择分开购买；</view>
+        <view>② 由于系统安全原因，暂不支持该笔订单投保运费险。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">16. 运费险投保金额如何确定</text>
+            </text>
+        </view>
+        <view>保险公司根据签订商家和用户前三个月的交易及退货情况对保费进行动态调价。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">17. 为什么运费险会显示“出单失败”</text>
+            </text>
+        </view>
+        <view>由于系统安全原因，用户暂时不能为该笔订单投保运费险。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">18. 我自己/托朋友把货带给商家，不填写物流单号退换货是否可以理赔</text>
+            </text>
+        </view>
+        <view>商家同意用户的退换货申请之后，用户需要线上填写真确的退换货物流单号，若没有填写单号或没有单号错误，都无法获得理赔。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">19. 商家不确认收货</text>
+            </text>
+        </view>
+        <view>用户发起退换货，商家有5天审核时间，到期系统会自动确认收货，理赔以商家确认收货/系统确认收货为准。用户填写退货物流后，商家需要在10天内进行操作，否则会自动确认并退款。</view>
+        <view class="h4">
+            <text>
+                <text class="strong">20. 商家换货商品不是我要的，再次退回时运费险是否还生效</text>
+            </text>
+        </view>
+        <view>一笔购买订单对应一笔运费险保单，只能申请理赔一次。</view>
+    </block>
+    <view class="footer">
+        <text class="">查看 </text>
+        <navigator class="link" hoverClass="link-hover" url="plugin-private://wx34345ae5855f892d/pages/insuranceAgree/insuranceAgree">运费险保险条款</navigator>
+    </view>
+</view>

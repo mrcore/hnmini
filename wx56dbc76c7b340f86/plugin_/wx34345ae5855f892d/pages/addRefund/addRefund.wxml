@@ -1,0 +1,72 @@
+<view class="page pb-bar">
+    <navbar backgroundColor="var(--weui-BG-2)" left="{{navbar.left}}" title="{{navbar.title}}" type="back"></navbar>
+    <view class="mod-default-box">
+        <view class="mod-box__hd">退款商品</view>
+        <view class="mod-box__bd">
+            <view class="order-product__item">
+                <view class="weui-flex">
+                    <view class="order-product__hd">
+                        <view class="order-product__thumb">
+                            <pictureDisplay positionId="12" productId="{{productInfo.productId}}" src="{{productInfo.extInfo.thumbImg}}" width="{{64}}"></pictureDisplay>
+                        </view>
+                    </view>
+                    <view class="order-product__bd weui-flex__item">
+                        <view class="product-info__main">{{productInfo.extInfo.title}}</view>
+                        <view class="product-info__extra">{{productInfo.saleParamText}}</view>
+                    </view>
+                    <view class="order-product__ft">
+                        <view class="price-value_std">¥{{productInfo.productPriceText}}</view>
+                        <view class="product-info__sub">x{{productInfo.productCnt}}件</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="mod-default-box">
+        <view class="weui-cell">
+            <view class="weui-cell__bd">退款金额</view>
+            <view class="weui-cell__ft" wx:if="{{canEditAmount}}">
+                <text class="global-tips_warn" wx:if="{{amountDetails.isErr}}">{{amountDetails.errMsg}}</text>
+                <text class="global-tips_desc" wx:if="{{!amountDetails.isErr}}">{{'最多可退¥'+amountDetails.maxAmountYuan}}</text>
+                <input bindblur="onBlurAmountInput" class="weui-input refund-value__input price-value_std" confirmType="done" value="{{amountDetails.amountYuan}}"></input>
+            </view>
+            <view class="weui-cell__ft" wx:else>
+                <text class="global-tips_desc">金额不可修改，最多可退</text>
+                <text class="price-value_std">¥{{amountDetails.amountYuan}}</text>
+            </view>
+        </view>
+    </view>
+    <view class="mod-default-box">
+        <view class="weui-cell">
+            <view class="weui-cell__bd">联系电话</view>
+            <view class="weui-cell__ft">
+                <input bindblur="onBlurPhoneInput" class="weui-input phone-value__input price-value_std" confirmType="done" placeholder="便于客服及时与你联系" placeholderClass="phone-value__inputdefault" value="{{phoneNumberText}}"></input>
+            </view>
+        </view>
+    </view>
+    <view class="mod-default-box">
+        <view bindtap="onTapChangeRefundReason" class="weui-cell weui-cell_access">
+            <view class="weui-cell__bd">退款原因</view>
+            <view class="weui-cell__ft">{{refundReasonText}}</view>
+        </view>
+    </view>
+    <view class="mod-default-box">
+        <view class="mod-box__inner">
+            <textarea bindinput="onInputRefundDesc" class="weui-textarea" data-name="desc" disableDefaultPadding="{{true}}" maxlength="-1" placeholder="请描述具体原因" value="{{details.desc}}"></textarea>
+            <view class="weui-textarea__counter">{{details.desc?details.desc.length:0}}/500</view>
+        </view>
+    </view>
+    <view class="mod-default-box">
+        <uploadpic bindupdate="onUpdatePicList" error="{{form.pic_url_list.errMsg}}" limit="9" picData="{{details.proveImgs}}" realAppid="{{realAppid}}"></uploadpic>
+    </view>
+    <view class="page-ft_fixed the-end">
+        <view class="page-ft__content">
+            <view class="weui-flex__item page-ft__tips">
+                <text class="global-tips_warn" wx:if="{{submitErrMsg}}">{{submitErrMsg}}</text>
+            </view>
+            <view bindtap="onTapSubmitBtn" class="weui-btn weui-btn_primary {{submitBtnDisabled?'weui-btn_disabled':''}}" type="primary">提交</view>
+        </view>
+    </view>
+</view>
+<selectcellDialog bindupdate="selectRefundReason" dialogOpen="{{refundReasonDialog.open}}" list="{{refundReasonDialog.list}}" title="{{refundReasonDialog.title}}" type="hiddencheck"></selectcellDialog>
+<selectcellDialog bindupdate="selectProductStatus" dialogOpen="{{productStatusDialog.open}}" list="{{productStatusDialog.list}}" title="{{productStatusDialog.title}}"></selectcellDialog>

@@ -1,0 +1,6 @@
+{
+  "publicComponents": {
+    "tdcaptcha": "components/tdcaptcha"
+  },
+  "main": "index.js"
+}

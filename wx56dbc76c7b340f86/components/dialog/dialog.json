@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "usingComponents": {
+    "van-checkbox": "../../miniprogram_npm/vant-weapp/checkbox/index",
+    "mp-html": "components/mp-html/index",
+    "privacy-popup": "components/privacy/privacyPopup",
+    "risk-control": "components/riskControl/index"
+  }
+}

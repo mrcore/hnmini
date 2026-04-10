@@ -1,0 +1,13 @@
+{
+  "navigationBarBackgroundColor": "#FFF",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "订单详情",
+  "backgroundColor": "#FFF",
+  "navigationStyle": "custom",
+  "backgroundColorTop": "#FFF",
+  "backgroundColorBottom": "#FFF",
+  "usingComponents": {
+    "pictureDisplay": "../pictureDisplay/pictureDisplay",
+    "tagLine": "../tagLine/tagLine"
+  }
+}

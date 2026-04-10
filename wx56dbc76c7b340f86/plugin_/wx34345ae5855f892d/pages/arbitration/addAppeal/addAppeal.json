@@ -1,0 +1,13 @@
+{
+  "navigationBarTitleText": "选择投诉类型",
+  "navigationBarBackgroundColor": "#FFF",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#FFF",
+  "backgroundColorTop": "#FFF",
+  "backgroundColorBottom": "#FFF",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "navbar": "../../../components/navigationBar/navigationBar",
+    "uploadpic": "../../../components/uploadpic/uploadpic"
+  }
+}

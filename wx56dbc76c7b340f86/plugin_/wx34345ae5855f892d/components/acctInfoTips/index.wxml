@@ -1,0 +1,4 @@
+<view class="acct-info-tips">
+    <image class="icon" src="./tips.svg"></image>
+    <text class="text">{{name}}将于{{time}}关店，如有需要退货退款的订单，请及时发起售后。</text>
+</view>

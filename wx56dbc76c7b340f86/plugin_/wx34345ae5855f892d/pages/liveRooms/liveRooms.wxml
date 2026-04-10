@@ -1,0 +1,15 @@
+<view class="page pb-default">
+    <navbar backgroundColor="var(--weui-BG-0)" bind:onTapHomeBtn="onTapHomeBtn" title="{{navbar.title}}" type="{{showHomeIcon?'home':'back'}}"></navbar>
+    <view class="page-loading__wrp" wx:if="{{loading}}">
+        <view class="page-loading__icon"></view>
+    </view>
+    <view wx:else>
+        <block wx:if="{{!initError}}">
+            <view class="container" wx:if="{{!loading}}">
+                <liveRoomItem actionId="{{44}}" class="live-card__wrp" room="{{room}}" wx:for="{{rooms}}" wx:for-item="room" wx:key="index"></liveRoomItem>
+                <view class="empty-tips" wx:if="{{!rooms.length}}">暂无直播</view>
+            </view>
+        </block>
+        <retry bindretry="getRooms" wx:else></retry>
+    </view>
+</view>

@@ -1,0 +1,14 @@
+{
+  "navigationBarBackgroundColor": "#EDEDED",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "直播列表",
+  "backgroundColor": "#EDEDED",
+  "backgroundColorTop": "#EDEDED",
+  "backgroundColorBottom": "#EDEDED",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar",
+    "liveRoomItem": "../../components/liveRoomItem/liveRoomItem",
+    "retry": "../../components/retry/retry"
+  }
+}

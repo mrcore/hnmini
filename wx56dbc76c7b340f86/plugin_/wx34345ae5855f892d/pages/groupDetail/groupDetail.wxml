@@ -1,0 +1,17 @@
+<view>
+    <navbar backgroundColor="#ededed" title="加入群聊" type="back"></navbar>
+    <view class="group_info_card">
+        <view class="group_head_img">
+            <image class="group_icon" src="https://res.wx.qq.com/op_res/lHj8ZeFnbFB08DvWcPmqYh6BhhPmCXbQrE8MNteDtM1EXhMz0wrW6OWGQToHCWZIQSvv28gxdyUyWCLI4jIzkg"></image>
+            <image class="shop_head_img" src="{{groupInfo.headImg}}"></image>
+        </view>
+        <view class="group_name">{{groupInfo.name}}</view>
+        <view class="group_desc">{{groupInfo.desc}}</view>
+        <image class="group_qrcode" src="{{groupInfo.qrcode}}"></image>
+    </view>
+    <view class="bind_group_btn_wrap static_postion">
+        <view bindtap="onTapSave" class="btn">保存二维码</view>
+    </view>
+    <view class="tips">保存二维码到手机，通过微信识别二维码进群</view>
+</view>
+<canvas id="groupDetailPoster" style="width: 1125rpx; height: 1965rpx; position:fixed; top: -2000rpx;" type="2d"></canvas>

@@ -1,0 +1,80 @@
+<view class="offline_pay_page">
+    <navbar backgroundColor="#FFF" bind:onTapHomeBtn="onTapHomeBtn" title="{{navbar.title}}" type="{{'home'}}"></navbar>
+    <view class="shop_info_area">
+        <image class="logo" src="{{shopInfo.headImg}}"></image>
+        <view class="name">{{shopInfo.name}}</view>
+    </view>
+    <view class="input_area">
+        <view class="input_area__wrap">
+            <view class="label">支付金额</view>
+            <view class="input_wrap">
+                <text class="input_money_label">￥</text>{{enterMoney}} </view>
+        </view>
+    </view>
+    <view class="coupon-info">
+        <view class="coupon-info__inner">
+            <view bind:tap="showCouponDialog" class="weui-cell weui-cell_access">
+                <view class="weui-cell__bd">
+                    <text>优惠券</text>
+                </view>
+                <view class="weui-cell__ft">
+                    <text class="global-tips_desc discount-price" wx:if="{{canUseCoupons.length}}">-￥{{discountPrice}}</text>
+                    <text class="global-tips_desc" wx:else>暂无可用</text>
+                </view>
+            </view>
+            <view class="weui-cell weui-cell_access" wx:if="{{canUseCoupons.length}}">
+                <view class="weui-cell__bd">
+                    <text>实付款</text>
+                </view>
+                <view>
+                    <text class="global-tips_desc order-price">￥{{orderPrice}}</text>
+                </view>
+            </view>
+            <view class="weui-cell weui-cell_access" wx:if="{{customerNotes}}">
+                <view class="custom-notes__text">{{customerNotes}}</view>
+                <view bind:tap="showAddNoteDialog" class="change-notes__btn">修改</view>
+            </view>
+            <view bind:tap="showAddNoteDialog" class="weui-cell weui-cell_access" wx:else>
+                <view class="weui-cell__bd add-comment">
+                    <text>添加备注</text>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="keyboard_area">
+        <keyboard bindaction="dealEnterMoney" bindsure="payMoney" is_enter_active="{{isEnterActive}}" limit="7" safeBottomHeight="{{safeBottomHeight}}"></keyboard>
+    </view>
+    <dialog bindbuttontap="noteButtontap" buttons="{{noteButtons}}" close="{{closeNoteDialog}}" extClass="noteDialog" mask="{{true}}" open="{{showNoteDialog}}">
+        <view class="noteDialog-hd" slot="title">
+            <view class="noteDialog-title">备注</view>
+        </view>
+        <view class="noteDialog-bd">
+            <input adjustPosition autoFocus="{{true}}" bindinput="noteInput" class="noteDialog-textarea" focus="auto" placeholder="请输入" placeholderStyle="color: var(--weui-FG-2); font-size: 30rpx;" value="{{customerNotes}}" wx:if="{{showNoteDialog}}"></input>
+        </view>
+    </dialog>
+    <halfScreenDialog extClass="no-padding {{coupons.length>5?'fixed-height':''}}" needScroll="{{coupons.length>5?true:false}}" open="{{couponDialogOpen}}">
+        <view slot="title">优惠券</view>
+        <view class="select-dialog__content" slot="content">
+            <view class="select-dialog__inner discount-dialog">
+                <radio-group bindchange="selectCoupon">
+                    <view class="weui-cells weui-cells_radio">
+                        <label class="weui-cell weui-cell_active weui-check__label" data-couponid="{{item.userCouponId}}" data-idx="{{index}}" for="{{idx}}" wx:for="{{coupons}}">
+                            <view class="weui-cell__bd" wx:if="{{item.userCouponId&&item.userCouponId!=='0'}}">
+                                <view>{{item.shortDesc}}</view>
+                                <view class="global-tips_desc" wx:if="{{item.showCustomizeChannel}}"> {{item.couponInfo.promoteInfo.customizeChannel}}</view>
+                            </view>
+                            <view class="weui-cell__bd" wx:else>
+                                <view>不使用优惠</view>
+                            </view>
+                            <view class="price-value_regular discount-tips" wx:if="{{item.userCouponId&&item.userCouponId!=='0'}}">-¥{{item.discountPriceText}}</view>
+                            <view class="weui-cell__ft">
+                                <radio checked="{{item.selected}}" class="weui-check" id="{{item.userCouponId}}" value="{{item.userCouponId}}"></radio>
+                                <i class="weui-icon-checked"></i>
+                            </view>
+                        </label>
+                    </view>
+                </radio-group>
+            </view>
+        </view>
+    </halfScreenDialog>
+</view>

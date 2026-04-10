@@ -1,0 +1,6 @@
+<view>
+    <view class="page-loading__wrp" wx:if="{{isLoading}}">
+        <view class="page-loading__icon"></view>
+    </view>
+    <web-view src="{{url}}" wx:else></web-view>
+</view>

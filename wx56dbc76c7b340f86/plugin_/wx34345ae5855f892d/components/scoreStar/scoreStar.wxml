@@ -1,0 +1,13 @@
+
+<wxs module="scoreStatUtils">
+function getStarClass(idx, score) {
+  idx = Number(idx + 1);
+  score = Number(score);
+  if (idx <= score) return ('star_full');;
+  if (idx - 0.5 <= score) return ('star_half');;
+  return ('star_default')
+};
+module.exports = ({
+  getStarClass: getStarClass,
+});
+</wxs>

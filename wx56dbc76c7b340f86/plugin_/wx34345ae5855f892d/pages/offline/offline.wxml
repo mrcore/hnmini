@@ -1,0 +1,13 @@
+<view catchtouchmove="{{true}}" class="offline__page">
+    <navbar backgroundColor="transparent" title="" type="slot"></navbar>
+    <image class="icon" src="https://res.wx.qq.com/shop/public/2024-09-29/c7f8118e-5263-4be3-a3e2-8c91f44d5ff4.png"></image>
+    <view class="title"> {{title}} </view>
+    <view class="desc"> {{desc}} </view>
+    <wxshopLink></wxshopLink>
+    <navigator hoverClass="none" url="plugin-private://wx34345ae5855f892d/pages/orderList/orderList?tabId=all" wx:if="{{!miniShopIsBanShop}}">
+        <view>
+            <button class="weui-btn weui-btn_default btn">小商店订单</button>
+        </view>
+    </navigator>
+    <view bindtap="onTapBtnContact" class="page__ft_fixed" wx:if="{{!miniShopIsBanShop}}"> 联系商家 </view>
+</view>

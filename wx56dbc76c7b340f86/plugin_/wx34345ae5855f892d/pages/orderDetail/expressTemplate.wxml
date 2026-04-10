@@ -1,0 +1,118 @@
+<template name="expressTemplate">
+    <view class="info-container__wrp express-info" wx:if="{{!orderDetail.instantFastMailInfo&&!orderDetail.isGuaranteeFastDelivery}}">
+        <view class="text__medium bottom-line" wx:if="{{hasExpressInfo&&expressType===3&&orderDetail.multiPkgStatus===0}}">本单无需物流</view>
+        <block wx:if="{{hasExpressInfo&&expressType!==3||orderDetail.multiPkgStatus>0}}">
+            <view class="bottom-line" wx:if="{{isLoadingExpressInfo}}">
+                <view class="text__medium">物流信息</view>
+                <view class="text-tips">加载中...</view>
+            </view>
+            <block wx:else>
+                <view class="bottom-line" wx:if="{{loadExpressInfoError}}">
+                    <view class="text__medium">物流信息</view>
+                    <view class="text-tips">未找到物流信息</view>
+                </view>
+                <block wx:else>
+                    <view class="bottom-line" wx:if="{{orderDetail.shippingMethod===1&&(!isFromChannels||isFromChannels&&orderDetail.statusText!=='已取消')}}">
+                        <view bind:tap="onGoWxaOrderDetail" class="weui-flex weui-cell_access" hoverClass="none" wx:if="{{realAppid==='wx77af438b3505c00e'}}">
+                            <view class="weui-flex__item weui-cell__info-main text__medium">前往商家小程序查看配送详情</view>
+                            <view class="weui-cell__ft"></view>
+                        </view>
+                        <view class="text__medium" wx:else>预计送达时间为 {{orderDetail.offlineDeliveryTime}}</view>
+                    </view>
+                    <block wx:if="{{orderDetail.shippingMethod===0||orderDetail.multiPkgStatus>0}}">
+                        <navigator appId="{{!expressInfoSummary.invalidDelivery?expressMiniprogramAppid:''}}" class="weui-cell weui-cell_access bottom-line" hoverClass="none" path="{{expressInfoSummary.jumpPath}}" target="miniProgram" wx:if="{{!orderDetail.hasWaybillToken&&expressInfoSummary.navi}}">
+                            <view class="weui-flex__item">
+                                <view class="weui-cell__info">
+                                    <view class="weui-cell__info-main text__medium"> {{expressInfoSummary.title}} </view>
+                                    <view class="weui-cell__info-extra" wx:for="{{expressInfoSummary.content}}" wx:for-item="content" wx:key="*this"> {{content}} </view>
+                                </view>
+                            </view>
+                            <view class="weui-cell__ft"></view>
+                        </navigator>
+                        <view bindtap="onTapExpressInfo" class="weui-cell {{expressInfoSummary.hasDetail?'weui-cell_access':''}} bottom-line" wx:if="{{orderDetail.hasWaybillToken&&expressInfoSummary.navi||!expressInfoSummary.navi&&expressInfoSummary.title}}">
+                            <view class="weui-flex__item">
+                                <view class="weui-cell__info">
+                                    <view class="weui-cell__info-main text__medium"> {{expressInfoSummary.title}} </view>
+                                    <view class="weui-cell__info-extra" wx:for="{{expressInfoSummary.content}}" wx:for-item="content" wx:key="*this"> {{content}} </view>
+                                </view>
+                            </view>
+                            <view class="weui-cell__ft"></view>
+                        </view>
+                    </block>
+                </block>
+            </block>
+        </block>
+        <view class="user-address">
+            <view class="{{(orderDetail.status===10||orderDetail.status===20)&&'text__medium'}}"> {{orderDetail.addressText.userName}} {{orderDetail.addressText.telNumber}} </view>
+            <view class="text-tips">{{orderDetail.addressText.detail||'-'}}</view>
+        </view>
+    </view>
+    <view class="info-container__wrp express-info fast_delivery" wx:elif="{{orderDetail.isGuaranteeFastDelivery}}">
+        <view class="user-address" wx:if="{{!orderDetail.fastMailInfoList||!orderDetail.fastMailInfoList.length}}">
+            <view class="text__medium" style="font-size: 15px;font-weight: 500;">{{orderDetail.addressText.detail||'-'}}</view>
+            <view class="text-tips"> {{orderDetail.addressText.userName}} {{orderDetail.addressText.telNumber}} </view>
+        </view>
+        <block wx:else>
+            <view wx:if="{{orderDetail.fastMailInfoList&&orderDetail.fastMailInfoList.length===1}}">
+                <view class="fast_delivery_onePkg_info">
+                    <view class="fast_delivery_onePkg_info_main">
+                        <view class="fast_delivery_delivery_msg">
+                            <view class="fast_delivery_delivery_msg_wording" wx:if="{{orderDetail.fastMailInfoList[0].fastMailCompanyName||orderDetail.fastMailInfoList[0].otherFastMailCompanyName}}"> {{orderDetail.fastMailInfoList[0].fastMailCompanyName||orderDetail.fastMailInfoList[0].otherFastMailCompanyName||''}} <view class="fast_delivery_delivery_msg_break"></view>
+                            </view>
+                            <view class="fast_delivery_delivery_msg_wording" wx:if="{{orderDetail.fastMailInfoList[0].deliveryFinishTimeString||orderDetail.fastMailInfoList[0].deliveryStateString}}"> {{orderDetail.fastMailInfoList[0].deliveryFinishTimeString||orderDetail.fastMailInfoList[0].deliveryStateString}} </view>
+                        </view>
+                        <view class="fast_delivery_delivery_msg_wording_sub" wx:if="{{orderDetail.fastMailInfoList[0].deliveryRemark}}"> 配送员留言：{{orderDetail.fastMailInfoList[0].deliveryRemark}} </view>
+                    </view>
+                    <view catchtap="onTapFastDeliveryPhone" class="fast_delivery_icon" data-phone="{{orderDetail.fastMailInfoList[0].deliveryClerkPhoneNumber}}" wx:if="{{orderDetail.fastMailInfoList[0].deliveryClerkPhoneNumber}}"></view>
+                </view>
+                <view class="fast_delivery-break-line"></view>
+                <template is="expressAddress" data="{{orderDetail:orderDetail}}"></template>
+            </view>
+            <view class="fast_delivery_morePkg_info" wx:elif="{{orderDetail.fastMailInfoList&&orderDetail.fastMailInfoList.length>1}}">
+                <view class="fast_delivery_morePkg_info_title" style="font-size: 15px; font-weight: 500;">本单商品已经分开配送</view>
+                <block wx:for="{{orderDetail.fastMailInfoList}}">
+                    <view class="fast_delivery_onePkg_info">
+                        <view class="fast_delivery_onePkg_info_main">
+                            <view class="fast_delivery_delivery_msg">
+                                <view class="fast_delivery_delivery_msg_wording"> 包裹{{index+1}} <view class="fast_delivery_delivery_msg_break"></view>
+                                </view>
+                                <view class="fast_delivery_delivery_msg_wording" wx:if="{{item.fastMailCompanyName}}"> {{item.fastMailCompanyName}} <view class="fast_delivery_delivery_msg_break"></view>
+                                </view>
+                                <view class="fast_delivery_delivery_msg_wording" wx:if="{{item.deliveryFinishTimeString||item.deliveryStateString}}"> {{item.deliveryFinishTimeString||item.deliveryStateString}} </view>
+                            </view>
+                            <view class="fast_delivery_delivery_msg_wording_sub" wx:if="{{item.deliveryRemark}}"> 配送员留言：{{item.deliveryRemark}} </view>
+                        </view>
+                        <view catchtap="onTapFastDeliveryPhone" class="fast_delivery_icon" data-phone="{{item.deliveryClerkPhoneNumber}}" wx:if="{{item.deliveryClerkPhoneNumber}}"></view>
+                    </view>
+                    <view class="fast_delivery-break-line"></view>
+                </block>
+                <template is="expressAddress" data="{{orderDetail:orderDetail}}"></template>
+            </view>
+        </block>
+    </view>
+    <view class="info-container__wrp express-info" wx:else>
+        <view class="weui-cell bottom-line" wx:if="{{orderDetail.fastMailInfoSummary.title}}">
+            <view class="weui-flex__item">
+                <view class="weui-cell__info">
+                    <view class="weui-cell__info-main text__medium"> {{orderDetail.fastMailInfoSummary.title}} </view>
+                    <view class="weui-cell__info-extra" wx:for="{{orderDetail.fastMailInfoSummary.content}}" wx:for-item="content" wx:key="*this"> {{content}} </view>
+                </view>
+            </view>
+            <view class="weui-cell__ft"></view>
+        </view>
+        <view class="user-address" wx:if="{{!orderDetail.fastMailInfoSummary.showShopLocation}}">
+            <view>{{orderDetail.receiverName||'-'}} {{orderDetail.receiverPhoneNumber}}</view>
+            <view class="text-tips">{{orderDetail.receiverAddress||'-'}}</view>
+        </view>
+        <view class="user-address" wx:else>
+            <view>{{orderDetail.storeName||'-'}}</view>
+            <view class="text-tips">{{orderDetail.storeAddress}}</view>
+        </view>
+    </view>
+</template>
+<template name="expressAddress">
+    <view class="user-address">
+        <view class="{{(orderDetail.status===10||orderDetail.status===20)&&'text__medium'}}"> {{orderDetail.addressText.userName}} {{orderDetail.addressText.telNumber}} </view>
+        <view class="text-tips">{{orderDetail.addressText.detail||'-'}}</view>
+    </view>
+</template>

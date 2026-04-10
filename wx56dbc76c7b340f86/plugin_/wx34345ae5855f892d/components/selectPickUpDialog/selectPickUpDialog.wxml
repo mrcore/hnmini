@@ -1,0 +1,17 @@
+
+<wxs module="fn">
+module.exports = ({
+  toString: (function(s) {
+    return (s || '')
+  }),
+  toDistanceStr: (function(x) {
+    if (x < 1000) {
+      return (x.toString() + '米')
+    };
+    if (x < 10 * 1000) {
+      return ((x / 1000).toFixed(1) + '公里')
+    };
+    return ('\x3e10公里')
+  }),
+});
+</wxs>

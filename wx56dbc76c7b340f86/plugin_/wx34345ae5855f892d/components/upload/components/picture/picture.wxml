@@ -1,0 +1,21 @@
+<view class="picture {{size==='little'?'picture_little':''}} {{disabled?'picture_disabled':''}}">
+    <image class="picture_img" mode="aspectFill" src="{{previewUrl}}"></image>
+    <view class="picture_mask picture_mask_back picture_mask_center" wx:if="{{status===uploadStatus.UPLOADING}}">
+        <view class="picture_loading"></view>
+    </view>
+    <view class="picture_mask picture_mask_back picture_mask_center" wx:elif="{{status===uploadStatus.ERROR}}">
+        <icon color="#F43530" size="{{30}}" type="warn"></icon>
+    </view>
+    <view class="picture_mask" wx:else>
+        <view class="picture_mask_content picture_mask_relative">
+            <view class="picture_mask_content picture_mask_center picture_mask_absolute" wx:if="{{isVideo}}">
+                <view class="picture_mask_video picture_mask_center">
+                    <image class="picture_mask_icon" src="../../images/icons_filled_play.svg"></image>
+                </view>
+            </view>
+            <view class="picture_mask_content picture_mask_absolute picture_mask_direction" wx:if="{{description}}">
+                <view class="picture_mask_text"> {{description}} </view>
+            </view>
+        </view>
+    </view>
+</view>

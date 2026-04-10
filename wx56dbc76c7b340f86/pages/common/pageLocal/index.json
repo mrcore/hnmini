@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "privacy-popup": "components/privacy/privacyPopup",
+    "risk-control": "components/riskControl/index"
+  }
+}

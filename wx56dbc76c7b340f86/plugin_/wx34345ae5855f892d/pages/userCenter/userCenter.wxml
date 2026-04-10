@@ -1,0 +1,74 @@
+<view catchtouchmove="stopDrag" class="container pb-tab">
+    <view class="bg-color" style="height: {{bgColorHeight}}; top: {{topHeight}}; background-color: hsl({{hsl.h}},{{hsl.s}}, {{hsl.l}})" wx:if="{{offlineStoreInfo.showBgColor}}"></view>
+    <view class="user-card">
+        <image alt bindlongpress="onLongPressSetDebug" bindtap="onTapSetDebug" class="user__avatar" mode="aspectFill" src="{{headImg}}"></image>
+        <view class="user-card__bd">
+            <view class="user__name">{{nickName}}</view>
+        </view>
+    </view>
+    <view class="mod-round-box order-box" wx:if="{{hasAuth}}">
+        <navigator bindtap="onTapOrder" class="order-box__item" data-id="{{tab.id}}" hoverClass="none" url="plugin-private://wx34345ae5855f892d/pages/orderList/orderList?tabId={{tab.id}}" wx:for="{{tabs}}" wx:for-item="tab" wx:key="index">
+            <view class="badge__wrp">
+                <view class="{{tab.icon}}"></view>
+                <view class="badge" wx:if="{{tab.id==='pendingPay'&&pendingPayNum>0}}"> {{pendingPayNum}} </view>
+                <view class="badge" wx:if="{{tab.id==='pendingRecevied'&&pendingReceviedNum>0}}"> {{pendingReceviedNum}} </view>
+                <view class="badge" wx:if="{{tab.id==='pendingComment'&&pendingCommentNum>0}}"> {{pendingCommentNum}} </view>
+            </view>
+            <view class="tab-txt">{{tab.text}}</view>
+        </navigator>
+    </view>
+    <view class="mod-round-box order-box" wx:else>
+        <view bindtap="onTapOrderTabs" class="order-box__item" data-id="{{tab.id}}" wx:for="{{tabs}}" wx:for-item="tab" wx:key="index">
+            <view class="badge__wrp">
+                <view class="{{tab.icon}}"></view>
+                <view class="badge" wx:if="{{tab.id==='pendingPay'&&pendingPayNum>0}}"> {{pendingPayNum}} </view>
+                <view class="badge" wx:if="{{tab.id==='pendingRecevied'&&pendingReceviedNum>0}}"> {{pendingReceviedNum}} </view>
+                <view class="badge" wx:if="{{tab.id==='pendingComment'&&pendingCommentNum>0}}"> {{pendingCommentNum}} </view>
+            </view>
+            <view class="tab-txt">{{tab.text}}</view>
+        </view>
+    </view>
+    <view class="mod-round-box no-padding">
+        <view class="weui-cells" hoverClass="none" hoverStopPropagation="false">
+            <navigator bindtap="onTapVoucher" class="weui-cell weui-cell_access weui-cell_larger" hoverClass="bg-highlight" url="plugin-private://wx34345ae5855f892d/pages/userCoupon/userCoupon">
+                <view class="weui-cell__bd">
+                    <text>我的优惠券</text>
+                </view>
+                <view class="weui-cell__ft">
+                    <text class="global-tips_desc" wx:if="{{coupons.length}}">{{coupons.length+'张'}}</text>
+                </view>
+            </navigator>
+            <view bindtap="onTapBtnAddressManager" class="weui-cell weui-cell_access weui-cell_larger" hoverClass="bg-highlight">
+                <view class="weui-cell__bd">
+                    <text>我的地址</text>
+                </view>
+                <view class="weui-cell__ft"></view>
+            </view>
+        </view>
+    </view>
+    <view class="mod-round-box no-padding">
+        <view bindtap="onTapBtnContact" class="weui-cell weui-cell_access weui-cell_larger" hoverClass="bg-highlight">
+            <view class="weui-cell__bd">
+                <text>联系商家</text>
+            </view>
+            <view class="weui-cell__ft"></view>
+        </view>
+    </view>
+    <view class="mod-round-box no-padding" wx:if="{{hasRecomend}}">
+        <navigator class="weui-cell weui-cell_access recommend-navigator" hoverClass="bg-highlight" url="plugin-private://wx34345ae5855f892d/pages/recommend/recommend?planId={{planId}}">
+            <view class="recommend-bgImgUrl">
+                <image class="" mode="aspectFit" src="./recommend2.svg"></image>
+                <image class="recommend-headImgUrl" mode="aspectFill" src="{{headImg}}"></image>
+                <image class="recommend-headImgUrl store-img" mode="aspectFill" src="{{storeHeadImg}}"></image>
+            </view>
+            <view class="recommend-content">
+                <view class="recommend-text">推荐商品就能赚钱</view>
+                <view class="recommend-link">
+                    <view>本店推荐官招募中</view>
+                    <view class="arrow"></view>
+                </view>
+            </view>
+        </navigator>
+    </view>
+</view>
+<authorizeDialog bindsetsuccess="setAuthSuccess" dialogOpen="{{authDialogOpen}}"></authorizeDialog>

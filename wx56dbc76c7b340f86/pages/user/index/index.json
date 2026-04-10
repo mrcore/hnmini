@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "navigationBar": "components/navigationBar/index",
+    "van-dialog": "../../../miniprogram_npm/vant-weapp/dialog/index",
+    "dialog": "../../../components/dialog/dialog",
+    "privacy-popup": "components/privacy/privacyPopup",
+    "risk-control": "components/riskControl/index"
+  },
+  "enablePullDownRefresh": true
+}

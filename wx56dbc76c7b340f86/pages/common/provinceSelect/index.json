@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "index-bar": "components/indexBar/index",
+    "privacy-popup": "components/privacy/privacyPopup",
+    "risk-control": "components/riskControl/index"
+  },
+  "navigationBarTitleText": "州|省选择"
+}

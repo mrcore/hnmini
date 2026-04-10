@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 35 35">
+    <g fill="none" fill-rule="evenodd">
+        <g stroke="#E1514C">
+            <g>
+                <g transform="translate(-32 -303) translate(0 80) translate(32 223)">
+                    <circle cx="17.5" cy="17.5" r="16.5" fill="#FFF"/>
+                    <path stroke-linecap="square" d="M10.5 26L24.5 26"/>
+                    <g>
+                        <path d="M13.798 1.993s4.376-1.307 4.376 1.213-5.79 4.11-5.79 4.11" transform="translate(10 16)"/>
+                        <path fill="#FFF" d="M14.14.501c-.107 1.27-.404 4.443-.79 5.747-.407 1.37-2.438 3.225-2.991 3.712h0-6.084c-.457-.287-2.27-1.537-2.915-3.712C.763 4.233.576 1.643.521.532h0z" transform="translate(10 16)"/>
+                    </g>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.478 6.714s-2.062.809-2.062 2.111 2.476 1.841 2.476 3.084c0 1.244-1.414 1.805-1.414 1.805M20.282 6.714s-1.866.809-1.866 2.111 2.24 1.841 2.24 3.084c0 1.244-1.279 1.805-1.279 1.805"/>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,56 @@
+<view class="comment-item__wrp bottom_line" id="product_comment_item_{{idx}}" wx:if="{{commentItem.buyerNickname&&showBuyerFirstEvaluationInfo}}">
+    <view class="comment-item__hd weui-flex">
+        <image class="image-item__small" src="{{commentItem.buyerHeadImg}}"></image>
+        <view class="weui-flex product-info__desc weui-flex__item">
+            <view class="text-style-1 text-color-0">{{commentItem.buyerNicknameText}}</view>
+            <view class="sale-param-text weui-flex">
+                <text class="sale-param-text-item text-color-1" wx:for="{{commentItem.saleParam}}">{{item}}</text>
+            </view>
+        </view>
+        <block wx:if="{{type!=='item'}}">
+            <view class="text-color-2 small-text" wx:if="{{commentItem.evaluationInfo.buyerFirstEvaluationInfo.auditInfo.status===1}}">审核中</view>
+            <view class="text-color-2 small-text" wx:else>{{commentItem.createTimeText}}</view>
+        </block>
+    </view>
+    <view class="comment-item__content {{type==='item'?'larger-content-space':''}}">
+        <view class="buyer_content" wx:if="{{showBuyerFirstEvaluationInfo}}">
+            <view>{{commentItem.evaluationInfo.buyerFirstEvaluationInfo.content||(commentItem.evaluationInfo.buyerFirstEvaluationInfo.autoEvaluation?'该用户没有进行评价，系统默认好评':'该用户没有填写评价内容')}}</view>
+            <view class="weui-flex good-item_images bottom_line">
+                <view catchtap="onPreviewImgs" class="image-item" data-idx="{{index}}" data-name="buyerFirstEvaluationInfo" wx:for="{{commentItem.evaluationInfo.buyerFirstEvaluationInfo.imgUrl}}" wx:key="index">
+                    <block wx:if="{{index<4}}">
+                        <pictureDisplay class="image-item" src="{{item}}" width="{{type==='item'?80:70}}"></pictureDisplay>
+                        <view class="images-count_mask" wx:if="{{index===3&&commentItem.evaluationInfo.buyerFirstEvaluationInfo.imgUrl.length>4}}">查看全部</view>
+                    </block>
+                </view>
+            </view>
+        </view>
+        <view bind:tap="onExpandSellerEvaluationInfo" class="seller_content text-color-1 mt20" data-name="expandSellerFirstEvaluationInfo" wx:if="{{showSellerFirstEvaluationInfo}}">
+            <view class="text-style-1 text-color-2">商家回复</view>
+            <view class="ellipsis_wrp text text-color-2 {{expandSellerFirstEvaluationInfo?'not-limited-line':''}}" id="text_{{idx}}_1">{{commentItem.evaluationInfo.sellerFirstEvaluationInfo.content}}</view>
+            <view class="ellipsisLn_btn" wx:if="{{showExpandSellerFirstEvaluationInfo&&!expandSellerFirstEvaluationInfo}}">...<text style="color: var(--weui-LINK);">展开</text>
+            </view>
+            <view class="text_hidden" id="text_hidden_{{idx}}_1" style="width: {{textWidth}}px;">{{commentItem.evaluationInfo.sellerFirstEvaluationInfo.content}}</view>
+        </view>
+        <view class="buyer_content mt20" wx:if="{{showBuyerSecondEvaluationInfo}}">
+            <view class="text-style-1 color-brand">{{commentItem.evaluationInfo.buyerSecondEvaluationInfo.buyerSecondCommentTimeSpanText}}</view>
+            <view>{{commentItem.evaluationInfo.buyerSecondEvaluationInfo.content||(commentItem.evaluationInfo.buyerSecondEvaluationInfo.autoEvaluation?'该用户没有进行评价，系统默认好评':'该用户没有填写评价内容')}}</view>
+            <view class="weui-flex good-item_images bottom_line">
+                <view bindtap="onPreviewImgs" class="image-item" data-idx="{{index}}" data-name="buyerSecondEvaluationInfo" wx:for="{{commentItem.evaluationInfo.buyerSecondEvaluationInfo.imgUrl}}" wx:key="index">
+                    <block wx:if="{{index<4}}">
+                        <pictureDisplay class="image-item" src="{{item}}" width="{{type==='item'?80:70}}"></pictureDisplay>
+                        <view class="images-count_mask" wx:if="{{index===3&&commentItem.evaluationInfo.buyerSecondEvaluationInfo.imgUrl.length>4}}">查看全部</view>
+                    </block>
+                </view>
+            </view>
+        </view>
+        <view bind:tap="onExpandSellerEvaluationInfo" class="seller_content text-color-1 mt20" data-name="expandSellerSecondEvaluationInfo" wx:if="{{showSellerSecondEvaluationInfo}}">
+            <view class="">
+                <view class="text-style-1 text-color-2">商家回复</view>
+                <view class="text text-color-2 ellipsis_wrp {{expandSellerSecondEvaluationInfo?'not-limited-line':''}}" id="text_{{idx}}_2">{{commentItem.evaluationInfo.sellerSecondEvaluationInfo.content}}</view>
+            </view>
+            <view class="ellipsisLn_btn" wx:if="{{showExpandSellerSecondEvaluationInfo&&!expandSellerSecondEvaluationInfo}}">...<text style="color: var(--weui-LINK);">展开</text>
+            </view>
+            <view class="text_hidden" id="text_hidden_{{idx}}_2" style="width: {{textWidth}}px;">{{commentItem.evaluationInfo.sellerSecondEvaluationInfo.content}}</view>
+        </view>
+    </view>
+</view>

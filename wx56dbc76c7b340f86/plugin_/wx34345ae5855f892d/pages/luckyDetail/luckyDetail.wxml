@@ -1,0 +1,87 @@
+<view class="page pb-default">
+    <navbar bindtap="onTapHomeBtn" type="home"></navbar>
+    <view class="page-loading__wrp" wx:if="{{isLoading}}">
+        <view class="page-loading__icon"></view>
+    </view>
+    <view wx:else>
+        <view></view>
+        <view class="content {{className}}">
+            <view class="content_headImg">
+                <image class="content_headImg--image" src="{{headImg}}"></image>
+            </view>
+            <view class="content_title">{{name}}</view>
+            <view class="content_draw">
+                <view wx:if="{{userType===1}}">
+                    <view class="content_draw_share content_draw_share_top">总额: <text class="price-value_std">￥{{coupon.couponInfo.receiveInfo.totalAmount/100}}</text>
+                    </view>
+                    <view class="content_draw_share">张数: <text class="price-value_std">{{coupon.couponInfo.receiveInfo.totalNum}}</text>
+                    </view>
+                </view>
+                <view wx:elif="{{userType===2}}">
+                    <block wx:if="{{receiveStatus.status===1&&coupon.status===2&&!couponIsValid&&!couponIsEmpty}}">
+                        <view class="content_draw_money" wx:if="{{receiveStatus.discountFee}}">
+                            <text class="content_draw_money--text">{{receiveStatus.discountFee/100}}</text>元 </view>
+                        <view class="content_draw_desc" wx:if="{{receiveStatus.discountFee}}"> 无门槛优惠券 </view>
+                        <view class="lottery-container" wx:if="{{touchend===false}}">
+                            <canvas bindtouchend="canvasTouchend" bindtouchmove="canvasTouchmove" bindtouchstart="canvasTouchstart" disableScroll="true" id="lottery" type="2d"></canvas>
+                        </view>
+                    </block>
+                    <block wx:elif="{{receiveStatus.status===4||receiveStatus.status===5}}">
+                        <view class="content_draw_money">
+                            <text class="content_draw_money--text">{{receiveStatus.discountFee/100}}</text>元 </view>
+                        <view class="content_draw_desc"> 无门槛优惠券 </view>
+                    </block>
+                    <block wx:elif="{{coupon.status===3||coupon.status===4||coupon.status===5||receiveStatus.status===6||couponIsValid}}">
+                        <view class="content_draw_info">活动结束了</view>
+                        <view class="content_draw_info">下次早点来哦</view>
+                    </block>
+                    <block wx:elif="{{couponIsEmpty}}">
+                        <view class="content_draw_info">礼券抢光了</view>
+                        <view class="content_draw_info">下次早点来哦</view>
+                    </block>
+                    <block wx:else>
+                        <view class="content_draw_info">活动结束了</view>
+                        <view class="content_draw_info">下次早点来哦</view>
+                    </block>
+                </view>
+                <view wx:else>
+                    <view class="content_draw_info">指定用户专享</view>
+                    <view class="content_draw_info">请联系发放商户</view>
+                </view>
+            </view>
+            <view class="content_used" wx:if="{{receiveStatus.status===5}}">已使用</view>
+            <button animation="{{enterAnimation}}" bindtap="onTapHomeBtn" class="weui-btn weui-btn_trasparent hide" wx:if="{{coupon.status===2&&receiveStatus.status===4&&!couponIsValid&&!couponIsEmpty}}">进店使用</button>
+        </view>
+        <view animation="{{userAnimation}}" class="userList-container hide" wx:if="{{type===0&&userType!==3}}">
+            <view class="desc">{{userList.length}}/{{coupon.couponInfo.receiveInfo.totalNum}} 已领取</view>
+            <view class="user_item_container" wx:for="{{userList}}" wx:key="index">
+                <view class="user_item_headImg_wrap">
+                    <image class="user_item_headImg" src="{{item.headImgurl||'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0'}}"></image>
+                </view>
+                <view class="user_item_content">
+                    <view class="user_item_content-left">
+                        <text>{{item.nickName||'无'}}</text>
+                        <text class="red" wx:if="{{index===0&&userList.length===coupon.couponInfo.receiveInfo.totalNum}}">手气最佳</text>
+                    </view>
+                    <view class="user_item_content-right price-value_std"> {{item.amount/100}} 元 </view>
+                </view>
+            </view>
+        </view>
+        <view class="share-container" wx:if="{{userType===1}}">
+            <button class="weui-btn weui-btn_primary" openType="share">分享到群聊</button>
+        </view>
+        <view class="desc-container" wx:if="{{type===0}}">
+            <dialog open="{{dialog.open}}">
+                <view class="desc-dialog-title" slot="title">礼券规则说明</view>
+                <view class="desc-dialog-content">
+                    <view>1. 礼券由小商店商家发放并通知领取</view>
+                    <view>2. 礼券可在对应发放商家的小商店中无门槛使用，但无法与优惠券同时叠加使用</view>
+                    <view>3. 每份礼券会在商家限定的金额和数量中随机分配礼金面额</view>
+                    <view>4. 礼券仅限在线支付使用，可与商家设定的有效时间内的限时折扣活动叠加使用</view>
+                </view>
+            </dialog>
+            <view bindtap="showInfo" class="desc">规则说明</view>
+        </view>
+    </view>
+    <painter bindimgOk="getCoverImg" id="coupon-painter" info="{{tplInfo}}" showPaint="{{updatePainter}}"></painter>
+</view>

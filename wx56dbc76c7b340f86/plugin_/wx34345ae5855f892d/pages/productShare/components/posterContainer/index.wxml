@@ -1,0 +1,12 @@
+<view class="wrapper" style="background:{{bgColor}}">
+    <view class="page-loading__wrp" wx:if="{{isLoading}}">
+        <view class="page-loading__icon"></view>
+    </view>
+    <view class="img-wrp" hoverClass="none" hoverStopPropagation="false" style="height:{{drawImgHeight}}px" wx:if="{{!isLoading}}">
+        <image class="img" mode="aspectFit" src="data:image/jpeg;base64,{{imgSrc}}"></image>
+    </view>
+    <view class="btn_wrp">
+        <view class="border"></view>
+        <view bindtap="saveImage" class="btn">保存海报</view>
+    </view>
+</view>

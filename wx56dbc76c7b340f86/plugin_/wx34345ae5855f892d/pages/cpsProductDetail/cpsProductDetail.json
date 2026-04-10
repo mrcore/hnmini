@@ -1,0 +1,15 @@
+{
+  "navigationBarBackgroundColor": "#EDEDED",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "商品详情",
+  "navigationStyle": "custom",
+  "backgroundColor": "#FFFFFF",
+  "backgroundColorTop": "#FFFFFF",
+  "backgroundColorBottom": "#FFFFFF",
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar",
+    "retry": "../../components/retry/retry",
+    "goodsNotFoundTip": "../../components/goodsOffShelfTip/goodsOffShelfTip",
+    "goodsRecommend": "../../components/goodsRecommend/goodsRecommend"
+  }
+}

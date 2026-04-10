@@ -1,0 +1,62 @@
+<import src="./activityInfoTemplate/stepGroupBuy.wxml"></import>
+<import src="./activityInfoTemplate/oneStepGroupBuy.wxml"></import>
+<halfScreenDialog bindclose="handleCloseConfirmDialog" closeIcon="{{showProductInfoDialog?'goback':'close'}}" open="{{showConfirmOrderDialog}}">
+    <view class="content" hoverClass="none" hoverStopPropagation="false" slot="content">
+        <view class="{{showProductInfoDialog?'hide_info_box':'info_box'}}" hoverClass="none" hoverStopPropagation="false" wx:if="{{!showProductInfoDialog}}">
+            <view class="title-box">
+                <view class="title">先成团后付款</view>
+                <view class="tips">0元参团，团购截止且成团自动扣费，不成团不扣款</view>
+            </view>
+            <view class="card_layout">
+                <view class="header">
+                    <image class="avatar" src="{{shopInfo.headImg}}"></image>
+                    <view class="title">{{shopInfo.name}}</view>
+                </view>
+                <view class="content-box" wx:if="{{products.length===1}}">
+                    <image class="product-avatar" mode="aspectFill" src="{{products[0].headImg}}"></image>
+                    <view class="detail">
+                        <view class="detail-title">{{products[0].title}}</view>
+                        <view class="detail-tips-box">
+                            <view class="detail-tips">数量：{{products[0].productCnt}}</view>
+                            <view class="detail-tips">{{products[0].attrDesc}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view bindtap="handleShowProductInfoDialog" class="image-box" wx:if="{{products.length>1}}">
+                    <view class="left-box">
+                        <view class="image">
+                            <image class="product-avatar" mode="aspectFill" src="{{item.headImg}}" wx:if="{{idx<4}}" wx:for="{{products}}" wx:for-index="idx"></image>
+                            <image binderror="" bindload="" class="more_icon" lazyLoad="false" mode="aspectFit|aspectFill|widthFix" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMjRweCIgaGVpZ2h0PSIyNHB4IiB2aWV3Qm94PSIwIDAgMjQgMjQiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+MC7lm77moIcv57q/5Z6LL2ljb25zX291dGxpbmVkX21vcmU8L3RpdGxlPgogICAgPGcgaWQ9IjAu5Zu+5qCHL+e6v+Weiy9pY29uc19vdXRsaW5lZF9tb3JlIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBmaWxsLW9wYWNpdHk9IjAuOSI+CiAgICAgICAgPGcgaWQ9ImNvbW1vbl9pY29uc19tb3JlIiBmaWxsPSIjMDAwMDAwIj4KICAgICAgICAgICAgPHBhdGggZD0iTTUsMTAuMjUgQzUuOTY2MzUsMTAuMjUgNi43NSwxMS4wMzMzIDYuNzUsMTIgQzYuNzUsMTIuOTY2MzUgNS45NjYzNSwxMy43NSA1LDEzLjc1IEM0LjAzMzY1LDEzLjc1IDMuMjUsMTIuOTY2MzUgMy4yNSwxMiBDMy4yNSwxMS4wMzMzIDQuMDMzNjUsMTAuMjUgNSwxMC4yNSBaIE0xMiwxMC4yNSBDMTIuOTY2MzUsMTAuMjUgMTMuNzUsMTEuMDMzMyAxMy43NSwxMiBDMTMuNzUsMTIuOTY2MzUgMTIuOTY2MzUsMTMuNzUgMTIsMTMuNzUgQzExLjAzMzY1LDEzLjc1IDEwLjI1LDEyLjk2NjM1IDEwLjI1LDEyIEMxMC4yNSwxMS4wMzMzIDExLjAzMzY1LDEwLjI1IDEyLDEwLjI1IFogTTE5LDEwLjI1IEMxOS45NjYzNSwxMC4yNSAyMC43NSwxMS4wMzMzIDIwLjc1LDEyIEMyMC43NSwxMi45NjYzNSAxOS45NjYzNSwxMy43NSAxOSwxMy43NSBDMTguMDMzNjUsMTMuNzUgMTcuMjUsMTIuOTY2MzUgMTcuMjUsMTIgQzE3LjI1LDExLjAzMzMgMTguMDMzNjUsMTAuMjUgMTksMTAuMjUgWiIgaWQ9IkNvbWJpbmVkLVNoYXBlIj48L3BhdGg+CiAgICAgICAgPC9nPgogICAgPC9nPgo8L3N2Zz4=" wx:if="{{products.length>4}}"></image>
+                        </view>
+                    </view>
+                    <view class="right-box">
+                        <view class="tips">共{{productCnts}}件</view>
+                        <image class="arrow" mode="widthFix" src="data:image/svg+xml,%3Csvg%20width%3D%2212%22%20height%3D%2224%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M2.454%206.58l1.06-1.06%205.78%205.779a.996.996%200%20010%201.413l-5.78%205.779-1.06-1.061%205.425-5.425-5.425-5.424z%22%20fill%3D%22%23B2B2B2%22%20fill-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E"></image>
+                    </view>
+                </view>
+                <template is="stepGroupBuy" data="{stepInfo}" wx:if="{{activityType===1}}"></template>
+                <template is="oneStepGroupBuy" data="{stepInfo}" wx:if="{{activityType===2}}"></template>
+                <view class="flex-list flex-list-bottom" wx:if="{{freightText}}">
+                    <view class="label">运费</view>
+                    <view class="tips">￥{{freightText}}</view>
+                </view>
+            </view>
+            <view class="button-box">
+                <view>
+                    <view bindtap="innerSubmitOpenGroupBuyOrder" class="button">确定参团</view>
+                </view>
+                <view class="tips-box">
+                    <view class="flex-box">
+                        <image src="../../styles/image/pay.svg"></image>
+                        <view class="tips">微信支付分优享</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="goods_box" wx:else>
+            <productInfoDialog bindclose="closeGoodInfo" productCnts="{{productCnts}}" products="{{products}}" shopInfo="{{shopInfo}}"></productInfoDialog>
+        </view>
+    </view>
+</halfScreenDialog>
+<failTipsDialog desc="{{failDialogInfo.desc}}" show="{{showFailTipsDialog}}" title="{{failDialogInfo.title}}"></failTipsDialog>
+<loading wx:if="{{onLoading}}"></loading>

@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "van-count-down": "../../../miniprogram_npm/vant-weapp/count-down/index",
+    "van-radio": "../../../miniprogram_npm/vant-weapp/radio/index",
+    "van-radio-group": "../../../miniprogram_npm/vant-weapp/radio-group/index",
+    "privacy-popup": "components/privacy/privacyPopup",
+    "risk-control": "components/riskControl/index"
+  }
+}

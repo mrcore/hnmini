@@ -1,0 +1,52 @@
+.tip-wrapper {
+    background-color: #fff;
+    height: 100vh;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100vw;
+    z-index: 10
+}
+
+.shop-icon {
+    position: absolute;
+    text-align: center;
+    top: 284rpx;
+    width: 100%
+}
+
+.shop-icon wx-image {
+    background-color: transparent;
+    height: 128rpx;
+    width: 128rpx
+}
+
+.title {
+    color: #000;
+    font-size: 44rpx;
+    letter-spacing: 0;
+    line-height: 61.6rpx;
+    opacity: .9;
+    top: 464rpx;
+    width: 100%
+}
+
+.go-home-btn,.title {
+    font-family: PingFangSC-Medium;
+    position: absolute;
+    text-align: center
+}
+
+.go-home-btn {
+    background-color: #ff6146;
+    border-radius: 16rpx;
+    bottom: 164rpx;
+    color: #fff;
+    font-size: 34rpx;
+    height: 80rpx;
+    left: 50%;
+    letter-spacing: 2rpx;
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+    width: 368rpx
+}

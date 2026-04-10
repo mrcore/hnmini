@@ -1,0 +1,20 @@
+<halfScreenDialog closeIcon="{{closeIcon}}" extClass="no-padding" fullScreen="{{fullScreen}}" leftAnimate="{{leftAnimate}}" needScroll="false" open="{{dialogOpen}}">
+    <view class="dialog__title" slot="title">{{dialogTitle}}</view>
+    <view class="select-date__content {{fullScreen?'fullScreen':''}}" slot="content">
+        <scroll-view class="choose-day__list" scrollY="{{true}}">
+            <radio-group bindchange="onTapChooseItem">
+                <view class="weui-cells_radio">
+                    <label class="weui-cell weui-cell_active weui-check__label {{index===options.length-1?'last':''}}" wx:for="{{options}}">
+                        <view class="weui-cell__bd select-date__text">
+                            <text class="time">{{item.rowLabel}}</text>
+                        </view>
+                        <view class="weui-cell__ft select-date__radio">
+                            <radio checked="{{selectedRowIdx===index}}" class="weui-check" id="{{index}}" value="{{index}}"></radio>
+                            <view class="weui-icon-checked"></view>
+                        </view>
+                    </label>
+                </view>
+            </radio-group>
+        </scroll-view>
+    </view>
+</halfScreenDialog>

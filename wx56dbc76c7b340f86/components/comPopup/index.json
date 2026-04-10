@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "usingComponents": {
+    "mp-html": "components/mp-html/index",
+    "van-popup": "../../miniprogram_npm/vant-weapp/popup/index",
+    "privacy-popup": "components/privacy/privacyPopup",
+    "risk-control": "components/riskControl/index"
+  }
+}

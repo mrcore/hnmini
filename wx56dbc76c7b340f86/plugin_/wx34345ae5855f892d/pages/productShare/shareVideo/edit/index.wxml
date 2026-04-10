@@ -1,0 +1,33 @@
+<view class="goods_edit_video-wrap">
+    <view class="goods_edit_video">
+        <navbar backgroundColor="#000" bind:onTapHomeBtn="onTapNavBack" bindback="onTapNavBack" extClass="goods_edit_video-nav" title="视频编辑" type="back"></navbar>
+        <view class="share_video-wrap">
+            <view class="share_video" wx:if="{{!loading}}">
+                <video controls binderror="videoErrorCallback" id="goods-video" src="{{videoSrc}}"></video>
+            </view>
+            <view class="video-loading-wrap" wx:if="{{loading}}">
+                <view class="video-loading">
+                    <image class="video-loading-bg" src="{{productInfoMap[productId].img}}"></image>
+                </view>
+                <view class="video-loading-spin-wrap">
+                    <image class="video-loading-spin" src="../../images/loading_dark.svg"></image>
+                    <view class="video-loading-tip">视频生成中</view>
+                </view>
+            </view>
+        </view>
+        <view class="edit_video">
+            <view class="nav_wrp">
+                <view bindtap="handleEditType" class="nav_title {{editType===0?'active':''}}" data-type="0">视频模版</view>
+                <view bindtap="handleEditType" class="nav_title {{editType===0?'':'active'}}" data-type="1">片头文字</view>
+            </view>
+            <view class="edit-label" wx:if="{{editType===0}}">
+                <view bindtap="handleStyleChange" class="edit-tag {{styleKey===item.style?'active':''}}" data-key="{{item.style}}" wx:for="{{styleInfo}}" wx:key="key">{{item.styleName}}</view>
+            </view>
+            <view bindtap="handleEditText" class="edit-text-wrap" hidden="{{editType===0}}">
+                <view class="edit-text {{defaultWording?'':'default'}}">{{defaultWording}}</view>
+            </view>
+            <view bindtap="handleFinished" class="edit-operation {{loading?'disabled':''}}" disabled="{{loading}}"> 完成 </view>
+        </view>
+    </view>
+    <edit-text bind:closeEditText="closeEditText" bind:handleConfirmText="handleConfirmText" productAdList="{{productAdList}}" showEditText="{{showEditText}}"></edit-text>
+</view>

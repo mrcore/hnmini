@@ -1,0 +1,5 @@
+<view class="offlineBlock_container">
+    <view class="title"> {{title}} </view>
+    <view class="desc"> {{desc}} </view>
+    <wxshopLink class="shop_link"></wxshopLink>
+</view>

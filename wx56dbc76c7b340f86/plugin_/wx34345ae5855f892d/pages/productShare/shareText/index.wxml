@@ -1,0 +1,53 @@
+<view class="good_share_text" wx:if="{{!loading}}">
+    <view class="share_text" wx:if="{{promotionWording}}">
+        <view class="text_wrp">
+            <view class="title">推广文案</view>
+            <text class="promotion_text" userSelect="{{true}}">{{promotionWording}}</text>
+            <text class="promotion_url" userSelect="{{true}}">{{promotionUrl}}</text>
+        </view>
+        <button bindtap="onTapCopyText" class="share_btn">复制内容</button>
+    </view>
+    <view class="share_pics" wx:if="{{imgUrls.length}}">
+        <view class="pics_wrp">
+            <view class="title">商品图片</view>
+            <view class="pics_content">
+                <view bindtap="onTapPic" class="img_item_wrp" data-index="{{idx}}" data-pic="{{item}}" wx:for="{{imgUrls}}" wx:for-index="idx" wx:key="item">
+                    <view class="goods_pic_status" wx:if="{{singleImgSaving[idx]===1}}">
+                        <view class="goods_loading">
+                            <image class="loading_icon" src="./filled_loading_white.svg"></image>
+                        </view>
+                    </view>
+                    <view class="goods_pic_status fadeOut" wx:if="{{singleImgSaving[idx]===2}}">
+                        <view class="pic_success_box">
+                            <image class="success_icon" src="./icons_filled_done_success.svg"></image>
+                            <view class="success_text"> 已保存 </view>
+                        </view>
+                    </view>
+                    <view class="goods_pic_status" wx:if="{{singleImgSaving[idx]===3}}">
+                        <view class="pic_error_box">
+                            <image class="error_icon" src="./filled_error.svg"></image>
+                            <view class="error_text"> 保存失败 </view>
+                        </view>
+                    </view>
+                    <image class="img_item" mode="aspectFill" src="{{item}}"></image>
+                </view>
+            </view>
+        </view>
+        <view class="pic_tips"> 轻触图片可保存图片 </view>
+        <button bindtap="onTapSaveImgs" class="share_btn">保存全部</button>
+    </view>
+    <view class="share_tip">
+        <view class="share_tip-title-wrap">
+            <view class="share_tip-title"> 商品路径 </view>
+        </view>
+        <view class="share_tip-sharelink" userSelect="{{true}}"> {{'plugin-private://wx34345ae5855f892d/pages/'+(fromCps?'cpsProductDetail/cpsProductDetail':'productDetail/productDetail')+'?productId='+productId}} </view>
+    </view>
+    <view class="btn_wrp" wx:if="{{imgUrls.length}}">
+        <view class="border"></view>
+        <view bindtap="onTapCopyAndSave" class="btn">复制并保存全部</view>
+    </view>
+    <view class="saving_toast" wx:if="{{savingImgs}}">
+        <view class="page-loading__icon"></view>
+        <view>正在保存({{savedCount}}/{{imgUrls.length}})</view>
+    </view>
+</view>

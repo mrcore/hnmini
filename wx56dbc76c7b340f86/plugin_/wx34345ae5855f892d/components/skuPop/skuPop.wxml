@@ -1,0 +1,52 @@
+<view class="sku-pop-layer" wx:if="{{open}}">
+    <view catchtouchmove="preventScroll" class="sku-pop__mask"></view>
+    <view class="sku-pop__area">
+        <view class="sku-pop__hd">{{title}}</view>
+        <view class="sku-pop__bd">
+            <view class="sku-list" wx:if="{{type==='btn'}}">
+                <view class="sku-item" wx:for="{{skuKeyNames}}" wx:for-item="keyName" wx:key="keyName">
+                    <view class="sku-item__title">{{keyName}}</view>
+                    <view class="sku-item__tags">
+                        <view bindtap="onTapSku" class="sku-item__tag {{skuGroup[keyName][valueName].disabled===disableType.AVAILABLE?'':'disabled'}} {{skuGroup[keyName][valueName].selected?'selected':''}}" data-key="{{keyName}}" data-value="{{valueName}}" wx:for="{{skuKeyValuePriority[keyName]}}" wx:for-item="valueName" wx:key="valueName">
+                            <image class="sku-item__tags__image" wx:if="{{false}}"></image>
+                            <view class="sku-item__tags__text">{{valueName}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="sku-list" wx:else>
+                <view class="sku-item">
+                    <view class="sku-item__title">选择规格</view>
+                    <view class="sku-item__tags">
+                        <view bindtap="onTapSkuList" class="sku-item__tag {{skuItem.disabled===disableType.AVAILABLE?'':'disabled'}} {{skuItem.selected?'selected':''}}" data-idx="{{skuItem.id}}" data-param="{{skuItem.paramText}}" wx:for="{{skuList}}" wx:for-item="skuItem" wx:key="skuItem.paramText">
+                            <view class="sku-item__tags__text">{{skuItem.paramText}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="sku-pop__ft">
+            <view class="weui-flex" style="align-items: center;">
+                <view class="weui-flex__item">
+                    <text class="price-value price-value_std price-value_big price-value_primary">
+                        <block wx:if="{{skuPreviewData.salePriceText[0]!==skuPreviewData.salePriceText[1]}}">￥{{skuPreviewData.salePriceText[0]}}-{{skuPreviewData.salePriceText[1]}}</block>
+                        <block wx:else>￥{{skuPreviewData.salePriceText[0]}}</block>
+                    </text>
+                </view>
+                <view class="sku-add__wrp" wx:if="{{cntCtrlOption.count<1}}">
+                    <text class="count-ctrl__tip" wx:if="{{buyProductInfo.skuId&&cntCtrlOption.limit<10}}">库存紧张</text>
+                    <view bindtap="onTapAddShoppingCart" class="shop-btn large circle">
+                        <view class="shop-btn-add"></view>
+                        <view class="shop-btn-add-text">加入购物袋</view>
+                    </view>
+                </view>
+                <view class="count-ctrl__wrp" wx:else>
+                    <text class="count-ctrl__tip" wx:if="{{cntCtrlOption.limit<10}}">库存紧张</text>
+                    <countCtrl bindclick="onCntCtrlClick" bindunvalidate="onCtnUnvalidate" bindupdate="onCntChange" count="{{cntCtrlOption.count}}" extClass="brand-small" limit="{{cntCtrlOption.limit}}" lockUpdateProp="{{upShoppingCartLoading}}" updateCountCtrlCachedValue="{{cntCtrlOption.updateCountCtrlCachedValue}}"></countCtrl>
+                    <view class="global-tips_warn align-right" wx:if="{{cntCtrlOption.msg}}">{{cntCtrlOption.msg}}</view>
+                </view>
+            </view>
+        </view>
+        <view bindtap="close" class="sku-pop__icon-btn"></view>
+    </view>
+</view>

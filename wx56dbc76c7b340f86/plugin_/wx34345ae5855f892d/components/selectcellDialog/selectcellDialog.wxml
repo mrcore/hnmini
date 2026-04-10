@@ -1,0 +1,19 @@
+<halfScreenDialog closeIcon="{{needGoBack?'goback':'close'}}" extClass="no-padding {{list.length>5?'fixed-height':''}}" needScroll="{{list.length>5?true:false}}" open="{{dialogOpen}}">
+    <view slot="title">{{title}}</view>
+    <view class="select-dialog__content" slot="content">
+        <radio-group bindchange="selectChange">
+            <view class="weui-cells weui-cells_radio">
+                <label bindtap="onTapItem" class="weui-cell weui-cell_active weui-check__label" data-idx="{{index}}" for="{{idx}}" wx:for="{{list}}" wx:key="text">
+                    <view class="weui-cell__bd">
+                        <view>{{item.text}}</view>
+                        <view class="global-tips_desc" wx:if="{{item.desc}}">{{item.desc}}</view>
+                    </view>
+                    <view class="weui-cell__ft">
+                        <radio checked="{{item.selected}}" class="weui-check" id="{{idx}}" value="{{item.id}}"></radio>
+                        <i class="weui-icon-checked"></i>
+                    </view>
+                </label>
+            </view>
+        </radio-group>
+    </view>
+</halfScreenDialog>

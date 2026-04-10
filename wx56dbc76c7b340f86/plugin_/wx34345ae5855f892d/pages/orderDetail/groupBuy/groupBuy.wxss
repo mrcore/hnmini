@@ -1,0 +1,30 @@
+.group-purchase__item {
+    color: var(--weui-FG-0)
+}
+
+.group-purchase__item .user-avatar {
+    border-radius: 12rpx;
+    display: block;
+    height: 64rpx;
+    width: 64rpx
+}
+
+.group-purchase__item .user-avatar+.user-avatar {
+    margin-left: 8rpx
+}
+
+.group-purchase__item .empty-user-avatar {
+    border: 1px dashed rgba(0,0,0,.3);
+    height: 60rpx;
+    width: 60rpx
+}
+
+.group-purchase__item .group-purchase__tips {
+    margin-left: 24rpx
+}
+
+.group-purchase__item .group-purchase__desc-tips {
+    color: var(--weui-FG-2);
+    font-size: 24rpx;
+    margin-right: 24rpx
+}

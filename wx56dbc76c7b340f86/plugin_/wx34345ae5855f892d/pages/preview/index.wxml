@@ -1,0 +1,32 @@
+<view class="page">
+    <view class="action_top" wx:if="{{showAction}}">
+        <view style="height: {{windowHeight}}rpx"></view>
+        <view class="action_top_inner">
+            <view bind:tap="handleBack" class="action_top_inner_left">
+                <image class="action_top_inner_left_icon" src="../../styles/image/back.svg"></image>
+            </view>
+            <view class="action_top_inner_right"> {{current+1}}/{{previewFileList.length}} </view>
+        </view>
+    </view>
+    <view bind:tap="handleDelete" class="action_bottom" wx:if="{{showAction&&!disabled}}">
+        <image class="action_bottom_img" src="../../styles/image/delete.svg"></image>
+    </view>
+    <swiper bind:change="handleChange" bind:tap="handleClickSwiper" class="swiper" current="{{current}}" duration="{{260}}">
+        <block wx:for="{{previewFileList}}" wx:key="index">
+            <swiper-item class="swiper_item" wx:if="{{item.isVideo}}">
+                <scroll-view class="swiper_scrollView" scrollY="true">
+                    <view class="swiper_item_inner">
+                        <video class="swiper_preview" controls="{{true}}" direction="{{0}}" duration="{{item.duration}}" enablePlayGesture="{{true}}" id="{{item.videoUrl}}" loop="{{false}}" playBtnPosition="center" showPlayBtn="{{false}}" src="{{item.videoUrl}}"></video>
+                    </view>
+                </scroll-view>
+            </swiper-item>
+            <swiper-item class="swiper_item" wx:else>
+                <scroll-view class="swiper_scrollView" scrollY="true">
+                    <view class="swiper_item_inner">
+                        <image class="swiper_preview" mode="widthFix" src="{{item.previewUrl||item.remoteUrl}}"></image>
+                    </view>
+                </scroll-view>
+            </swiper-item>
+        </block>
+    </swiper>
+</view>

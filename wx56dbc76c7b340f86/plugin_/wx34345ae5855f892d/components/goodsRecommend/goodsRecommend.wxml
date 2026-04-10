@@ -1,0 +1,20 @@
+<view class="mod-default-box recommend-box" wx:if="{{recommendGoodsList.length}}">
+    <view class="weui-cell custom-cell">
+        <view class="weui-cell__hd title">本店推荐</view>
+        <view class="weui-cell__bd"></view>
+        <view bind:tap="navigateHome" class="weui-cell__ft right"> 全部商品 <view class="weui-icon-arrow right-arrow"></view>
+        </view>
+    </view>
+    <view class="recommend-list">
+        <view bind:tap="navigateRecommend" class="list" data-data="{{recommendGood}}" wx:for="{{recommendGoodsList}}" wx:for-index="recommendGood.productId" wx:for-item="recommendGood" wx:key="key">
+            <view class="avatar">
+                <pictureDisplay class="avatar" positionId="17" productId="{{recommendGood.productId}}" src="{{recommendGood.src}}" width="{{110}}"></pictureDisplay>
+            </view>
+            <view class="recomment-name list-item"> {{recommendGood.title}} </view>
+            <view class="price-value price-value_primary list-item"> ￥{{recommendGood.price}} </view>
+            <view class="recomment-type list-item" wx:if="{{recommendGood.platformId!==0}}"> {{recommendGood.platformTitle}} </view>
+        </view>
+    </view>
+    <view class="empty"></view>
+    <view class="interval"></view>
+</view>

@@ -1,0 +1,15 @@
+{
+  "navigationBarBackgroundColor": "#EDEDED",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "填写订单",
+  "navigationStyle": "custom",
+  "backgroundColor": "#EDEDED",
+  "backgroundColorTop": "#EDEDED",
+  "backgroundColorBottom": "#EDEDED",
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar",
+    "dialog": "../../components/dialog/dialog",
+    "halfScreenDialog": "../../components/halfScreenDialog/halfScreenDialog",
+    "pictureDisplay": "../../components/pictureDisplay/pictureDisplay"
+  }
+}

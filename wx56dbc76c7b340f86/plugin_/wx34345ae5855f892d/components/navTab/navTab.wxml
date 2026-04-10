@@ -1,0 +1,10 @@
+<view class="navtab__wrp {{false?'navtab__wrp_fixed':''}}">
+    <view class="navtab__placeholder"></view>
+    <view class="navtab__hd" style="top: {{ios?44+statusBarHeight:48+statusBarHeight}}px">
+        <view bindtap="onTapTab" class="navtab__hd_item {{tab.id===selectedTab?'selected':''}}" data-index="{{index}}" data-tab="{{tab}}" wx:for="{{tabList}}" wx:for-item="tab" wx:key="index">
+            <view class="navtab__hd_text line-clamp1"> {{tab.text}} <view class="tab-sort__icon {{tab.arrow==='up'?'arrow-up-active':''}} {{tab.arrow==='down'?'arrow-down-active':''}}" wx:if="{{tab.sort}}"></view>
+                <block wx:if="{{tab.count}}">{{tab.count}}</block>
+            </view>
+        </view>
+    </view>
+</view>

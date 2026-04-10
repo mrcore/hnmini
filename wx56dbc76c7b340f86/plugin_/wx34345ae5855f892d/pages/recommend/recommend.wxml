@@ -1,0 +1,9 @@
+
+<wxs module="format">
+function formatNumber(price) {
+  return ((+price / 100).toFixed(2))
+};
+module.exports = ({
+  formatNumber: formatNumber,
+});
+</wxs>

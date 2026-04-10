@@ -1,0 +1,68 @@
+<view class="page {{!bottomHeight?'pb-bar':'pb-default'}}">
+    <navbar backgroundColor="var(--weui-BG-0)" id="navbar" title="评价" type="back" wx:if="{{!showHomeIcon}}"></navbar>
+    <navbar backgroundColor="transparent" class="home-navbar" id="navbar" type="slot" wx:else>
+        <view bindtap="onTapShopIcon" class="shop-info" slot="left">
+            <image alt class="shop-head__img" mode="aspectFill" src="{{shopInfo.headImg}}"></image>
+            <view class="shop-head__name__wrp">
+                <view class="shop-head__name">{{shopInfo.name}}</view>
+            </view>
+        </view>
+    </navbar>
+    <scroll-view class="scorll-view__wrp" id="scorll-view" scrollIntoView="{{scrollTop}}" scrollWithAnimation="{{true}}" scrollY="{{true}}" style="height: {{scrollViewHeight}}px;" throttle="{{false}}" wx:if="{{showOrderComment||showProductComment}}">
+        <orderComment baseReportQuery="{{baseReportQuery}}" bind:change="onOrderScoreChange" bind:openProductInfos="onOpenProductInfos" class="order-comment" id="orderComment" orderInfo="{{orderCommentInfo}}" wx:if="{{showOrderComment}}"></orderComment>
+        <view bind:tap="onTapShowProductComment" class="open-comment__wrp bg_white text-color-1" wx:if="{{!showProductComment}}"> 填写商品评价 <view class="weui-arrow"></view>
+        </view>
+        <view class="product-comment__wrp" wx:else>
+            <view class="product-comment__item" wx:for="{{productCommentInfo}}" wx:key="index">
+                <productComment autoExpand="{{productCommentInfo.length<2&&!showOrderComment}}" baserReportQuery="{{baseReportQuery}}" bind:blur="onBlurProductComment" bind:focus="onFoucsProductComment" id="productComment_{{index}}" idx="{{index}}" isAnonymous="{{isAnonymous}}" productInfo="{{item}}"></productComment>
+            </view>
+        </view>
+        <view class="bottom-height {{bottomHeight?'show':'hide'}}" style="width: 100%; height: {{bottomHeight}}px;"></view>
+    </scroll-view>
+    <view class="page-ft_fixed the-end" id="footer">
+        <view class="page-ft__content weui-flex weui-cells_checkbox">
+            <checkbox-group bind:change="onCheckBoxChange" wx:if="{{showOrderComment}}">
+                <label class="cell-ft__check">
+                    <checkbox checked="{{isAnonymous}}" class="weui-check" value="isAnonymous"></checkbox>
+                    <i class="weui-icon-checked"></i>
+                    <view class="cell-ft__check__desc">
+                        <view class="submit-option__desc text-color-1">匿名评价</view>
+                    </view>
+                </label>
+            </checkbox-group>
+            <view bind:tap="onSubmit" class="weui-btn weui-btn_primary {{submitBtnDisabled?'weui-btn_disabled':''}}"> 提交 </view>
+        </view>
+    </view>
+</view>
+<halfScreenDialog extClass="bg_white no-padding {{productCommentInfo.length>5?'fixed-height':''}}" needScroll="{{productCommentInfo.length>5?true:false}}" open="{{productInfoDialogOpen}}">
+    <view slot="title">已购商品</view>
+    <view slot="content">
+        <view class="product-info">
+            <view class="weui-flex product-info__wrp bottom_line" wx:for="{{productCommentInfo}}" wx:key="index">
+                <view class="product-info__left text-color-1">{{index+1}}</view>
+                <view class="weui-flex product-info__middle weui-flex__item">
+                    <pictureDisplay class="image-item" className="good-item-thumb__image" positionId="16" productId="{{item.productId}}" src="{{item.headImg}}" width="{{48}}"></pictureDisplay>
+                    <view class="weui-flex product-info__desc weui-flex__item">
+                        <view>{{item.title}}</view>
+                        <view class="sale-param-text weui-flex weui-flex__item">
+                            <text class="sale-param-text-item text-color-1" wx:for="{{item.saleParam}}" wx:for-item="saleParamItem">{{saleParamItem}}</text>
+                        </view>
+                    </view>
+                </view>
+                <view class="weui-flex product-info__right product-info__desc">
+                    <view class="price-value">￥{{item.salePriceText}}</view>
+                    <view class="text-color-1 small-text" style="margin-top: 4px;">x{{item.productCnt}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+</halfScreenDialog>
+<halfScreenDialog bind:close="onTapClosePage" extClass="bg_white no-padding" open="{{submitDoneDialogOpen}}">
+    <view slot="content">
+        <view class="weui-flex submit-dialog__wrp">
+            <view class="title">感谢你的评价</view>
+            <view class="icon"></view>
+            <view bind:tap="onTapClosePage" class="weui-btn weui-btn_default"> 知道了 </view>
+        </view>
+    </view>
+</halfScreenDialog>

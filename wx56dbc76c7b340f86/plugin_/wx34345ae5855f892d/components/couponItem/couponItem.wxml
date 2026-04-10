@@ -1,0 +1,23 @@
+<view class="coupon-card {{simple?'coupon-card_simple':''}}">
+    <view class="coupon-card__main">
+        <view class="coupon-card__row" wx:if="{{simple}}">
+            <view class="price-value price-value_primary">{{info.discountContent}}</view>
+            <view class="coupon-card__tips">{{info.couponItemDesc}}</view>
+        </view>
+        <block wx:else>
+            <view class="coupon-card__hd">
+                <view class="price-value price-value_primary font-size-{{info.discountContent.length}}">{{info.discountContent}}</view>
+            </view>
+            <view class="coupon-card__bd">
+                <view class="coupon-card__desc">{{info.couponItemDesc}}</view>
+                <view class="coupon-card__tips">{{info.validTimeText}}</view>
+            </view>
+        </block>
+    </view>
+    <view class="coupon-card__extra disabled" wx:if="{{info.hasReceived&&!info.canReceive}}">
+        <view class="coupon-card-opr__text">已领取</view>
+    </view>
+    <view bindtap="receiveCoupon" class="coupon-card__extra" wx:else>
+        <view class="coupon-card-opr__text">领券</view>
+    </view>
+</view>

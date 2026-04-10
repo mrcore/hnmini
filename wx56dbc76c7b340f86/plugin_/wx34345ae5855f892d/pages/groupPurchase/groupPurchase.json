@@ -1,0 +1,13 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#FF6146",
+  "backgroundColorTop": "#FF6146",
+  "backgroundColorBottom": "#FF7B4D",
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar",
+    "painter": "../../miniprogram_npm/@tencent/wxa-painter/painter",
+    "retry": "../../components/retry/retry",
+    "skuDialog": "../../components/skuDialog/skuDialog"
+  }
+}

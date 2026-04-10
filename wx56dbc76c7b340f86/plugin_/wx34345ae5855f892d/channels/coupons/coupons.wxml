@@ -1,0 +1,38 @@
+<view class="weui-half-screen-dialog no-padding fixed-height full-screen {{show?'weui-show':'weui-hidden'}}">
+    <view catchtouchmove="preventDefaultEvent" class="fixed-dialog__hd">
+        <view class="weui-half-screen-dialog__hd">
+            <view bindtap="onClose" class="weui-half-screen-dialog__hd__side">
+                <view class="weui-icon-btn weui-icon-btn_close">关闭</view>
+            </view>
+            <view class="weui-half-screen-dialog__hd__main">
+                <view class="weui-half-screen-dialog__title">选择优惠券</view>
+            </view>
+        </view>
+        <view class="weui-half-screen-dialog__main weui-half-screen-dialog__main_scroll">
+            <scroll-view class="weui-half-screen-dialog__bd" scrollY="true">
+                <view class="select-dialog__content">
+                    <view class="select-dialog__inner discount-dialog">
+                        <radio-group bindchange="selectCoupon">
+                            <view class="weui-cells weui-cells_radio">
+                                <label class="weui-cell weui-cell_active weui-check__label" data-couponid="{{item.userCouponId}}" data-idx="{{index}}" for="{{idx}}" wx:for="{{coupons}}">
+                                    <view class="weui-cell__bd" wx:if="{{item.userCouponId>0}}">
+                                        <view>{{item.shortDesc}}</view>
+                                        <view class="global-tips_desc" wx:if="{{item.showCustomizeChannel}}">{{item.couponInfo.promoteInfo.customizeChannel}}</view>
+                                    </view>
+                                    <view class="weui-cell__bd" wx:else>
+                                        <view>不使用优惠</view>
+                                    </view>
+                                    <view class="price-value_regular discount-tips" wx:if="{{item.userCouponId>0}}">-¥{{item.discountPriceText}}</view>
+                                    <view class="weui-cell__ft">
+                                        <radio checked="{{item.selected}}" class="weui-check" id="{{item.userCouponId}}" value="{{item.userCouponId}}"></radio>
+                                        <i class="weui-icon-checked"></i>
+                                    </view>
+                                </label>
+                            </view>
+                        </radio-group>
+                    </view>
+                </view>
+            </scroll-view>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,12 @@
+{
+  "navigationBarTitleText": "拼手气礼包",
+  "navigationStyle": "custom",
+  "backgroundColor": "#F5EEE8",
+  "backgroundColorTop": "#F5EEE8",
+  "backgroundColorBottom": "#F2E4DB",
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar",
+    "dialog": "../../components/dialog/dialog",
+    "painter": "../bindgroup/painter/index"
+  }
+}

@@ -1,0 +1,72 @@
+.errorTopTips {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-box-align: start;
+    -webkit-align-items: flex-start;
+    align-items: flex-start;
+    background: rgba(250,81,81,.1);
+    border-radius: 16rpx;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    margin-bottom: 24rpx
+}
+
+.errorTopTips .weui-icon-warn {
+    background: var(--weui-RED);
+    height: 48rpx;
+    width: 48rpx
+}
+
+.errorTopTips-title {
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex
+}
+
+.errorTopTips-title__text {
+    font-size: 30rpx;
+    font-weight: 700;
+    margin-left: 16rpx
+}
+
+.errorTopTips-content {
+    margin-top: 28rpx;
+    width: 100%
+}
+
+.errorTopTips-content__item {
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    margin-top: 4rpx;
+    padding-left: 10rpx
+}
+
+.errorTopTips-content__item:first-child {
+    margin-top: 0
+}
+
+.errorTopTips-content__item:before {
+    background: #000;
+    border-radius: 50%;
+    content: "";
+    height: 6rpx;
+    margin-right: 20rpx;
+    width: 6rpx
+}
+
+.weui-icon-warn {
+    -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='24' height='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-.763-15.864.11 7.596h1.305l.11-7.596h-1.525zm.759 10.967c.512 0 .902-.383.902-.882 0-.5-.39-.882-.902-.882a.878.878 0 0 0-.896.882c0 .499.396.882.896.882z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='24' height='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-.763-15.864.11 7.596h1.305l.11-7.596h-1.525zm.759 10.967c.512 0 .902-.383.902-.882 0-.5-.39-.882-.902-.882a.878.878 0 0 0-.896.882c0 .499.396.882.896.882z'/%3E%3C/svg%3E");
+    -webkit-mask-position: center;
+    mask-position: center
+}

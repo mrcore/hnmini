@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {
+    "risk-control": "components/riskControl/index",
+    "privacy-popup": "components/privacy/privacyPopup",
+    "plugin-tdcaptcha": "plugin://wxfd9bc9da56439da8/tdcaptcha"
+  }
+}

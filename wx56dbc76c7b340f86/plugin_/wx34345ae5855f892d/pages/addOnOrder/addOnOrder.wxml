@@ -1,0 +1,39 @@
+<view class="page pb-default">
+    <navbar backgroundColor="var(--weui-BG-0)" bindback="onTapNaviBack" title="凑单" type="back"></navbar>
+    <view class="page__bd">
+        <view class="fixed-top-bar {{topBarExtClass}}">
+            <view class="fixed-top-bar__placeholder"></view>
+            <view class="fixed-top-bar__content" style="top: {{(ios?44:48)+statusBarHeight-1}}px">
+                <view class="fixed-top-bar__inner">
+                    <view class="fixed-top-bar__main">
+                        <block wx:if="{{couponTips.meetCouponConditioin}}"> 已优惠 <text class="price-value_regular price-value_primary"> ¥{{addOnInfo.discountFeeText}} </text> ，快返回下单吧。 </block>
+                        <block wx:else> 再买 <text class="price-value_regular price-value_primary"> ¥{{couponTips.needMoreFeeText}} </text> ，立减 <text class="price-value_regular price-value_primary"> ¥{{addOnInfo.discountFeeText}} </text>
+                        </block>
+                    </view>
+                    <view class="fixed-top-bar__extra"> 合计 <text class="price-value_std"> ¥{{couponTips.currentFeeText}} </text>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view wx:if="{{!isLoadingTop}}">
+            <view class="products-recommand__title">以下商品可使用优惠券</view>
+            <commonProductList addCartIcon="{{true}}" bindaddCart="onAddCart" wx:if="{{showAllProduct}}"></commonProductList>
+            <view wx:else>
+                <view class="page-loading__wrp" wx:if="{{isLoadingTop}}">
+                    <view class="page-loading__icon"></view>
+                </view>
+                <view wx:else>
+                    <productList addCartIcon="{{true}}" bindaddCart="onAddCart" bindbottom="onReachBottom" bindtapProduct="onTapProduct" loading="{{isLoadingTop}}" products="{{products}}" wx:if="{{!initError}}"></productList>
+                    <retry bindretry="onTapRetry" wx:else></retry>
+                </view>
+            </view>
+        </view>
+    </view>
+    <skuDialog bindclose="onSkuDialogClose" bindcntChange="onBuyCntChange" bindcntUnvalidate="onBuyCntUnvalidate" bindselectAll="onSelectAllSku" defaultImg="{{skuDialog.defaultImg}}" productSkus="{{skuDialog.productSkus}}" skuDialogOpen="{{skuDialog.open}}">
+        <view class="page-ft__content" slot="footer">
+            <view class="weui-flex__item">
+                <view bindtap="onTapAddShoppingCart" class="weui-btn weui-btn_primary {{skuDialog.btnSkuDisabled?'weui-btn_disabled':''}}" disabled="{{skuDialog.btnSkuDisabled}}">确定</view>
+            </view>
+        </view>
+    </skuDialog>
+</view>

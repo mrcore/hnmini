@@ -1,0 +1,69 @@
+.common-pay {
+    background: #fafafa;
+    -webkit-flex: 1 1 100%;
+    flex: 1 1 100%;
+    position: relative
+}
+
+.common-pay-button {
+    background-color: #e1514c;
+    border-bottom-right-radius: 40rpx;
+    border-top-left-radius: 40rpx;
+    color: #fff;
+    height: 2.75rem;
+    line-height: 2.75rem;
+    margin: 20rpx 60rpx;
+    text-align: center
+}
+
+.pay-info {
+    background: #fff;
+    padding: 20rpx 60rpx
+}
+
+.total-money {
+    padding: 20rpx 10rpx
+}
+
+.time-item {
+    background-color: #e1514c;
+    border-radius: 2px;
+    color: #fff;
+    display: inline-block;
+    font-size: 30rpx;
+    margin-right: 5px;
+    padding: 5rpx 10rpx;
+    text-align: center
+}
+
+.spilt-line {
+    border-top: 1rpx solid #d3d3d3;
+    width: 100%
+}
+
+.pay-ways {
+    padding: 20rpx 0
+}
+
+.pay-des {
+    margin-bottom: 30rpx
+}
+
+.pay-des wx-text {
+    color: rgba(0,0,0,.54)
+}
+
+.radio-content wx-image {
+    height: 56rpx;
+    width: 56rpx
+}
+
+.radio-content {
+    height: 80rpx;
+    padding-left: 30rpx
+}
+
+.radio-content wx-text {
+    font-weight: 400;
+    margin-left: 20rpx
+}

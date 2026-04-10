@@ -1,0 +1,24 @@
+.good_list_share .tab-wrap {
+    background-color: #ededed;
+    position: fixed;
+    width: 100%;
+    z-index: 10
+}
+
+.good_list_share .tab-wrap .tabbar {
+    margin-top: 20rpx
+}
+
+.good_list_share .tab-wrap .tabbar .tab-item {
+    box-sizing: border-box;
+    height: 68rpx;
+    padding-bottom: 20rpx
+}
+
+.good_list_share .tab-wrap .tabbar .tab-item .tab-label {
+    line-height: 39.2rpx
+}
+
+.good_list_share .share_text_wrp {
+    padding-top: 80px
+}

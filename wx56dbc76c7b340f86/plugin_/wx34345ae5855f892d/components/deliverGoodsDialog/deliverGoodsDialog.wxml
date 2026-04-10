@@ -1,0 +1,36 @@
+<halfScreenDialog open="{{showDeliverGoodsDialog}}">
+    <view class="title" slot="title">发货方式</view>
+    <view class="content" slot="content">
+        <view class="location" wx:if="{{selectedDeliveryType!==2}}">
+            <view bindtap="onTapAddContactInfo" class="weui-cell weui-cell__iconDesc weui-cell_access" hoverClass="active">
+                <view class="weui-cell__bd weui-flex align-center">
+                    <view class="weui-cell__icon weui-icon-outlined-location"></view>
+                    <view class="weui-cell__info">
+                        <view class="weui-cell__info-main"> 配送到：{{curAddress}} </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="select-list">
+            <view bindtap="changeExpressType" class="list" data-type="{{item.shippingMethod}}" wx:for="{{deliveryExpressFeeSelectInfo}}" wx:key="key">
+                <view class="left">
+                    <view class="price-value_primary">
+                        <text class="doll">￥</text> {{item.minPrice}}</view>
+                    <view class="name" wx:if="{{item.shippingMethod!==2}}">{{item.desc}}<view class="error_desc" wx:if="{{item.checked&&item.shippingMethod===1&&!deliveryInfo.deliveryTemplate.isInScope}}">超出配送范围</view>
+                    </view>
+                    <view class="name-box" wx:if="{{item.shippingMethod===2}}">
+                        <view class="name">{{item.desc}}</view>
+                        <view catchtap="onTapOpenPickupDialog" class="tips-box" wx:if="{{item.shippingMethod===2}}">
+                            <view class="tips">{{item.name}}<text class="pay-line"></text>{{item.distanceTxt}}</view>
+                            <view class="arrow-icon"></view>
+                        </view>
+                    </view>
+                </view>
+                <view class="right" wx:if="{{item.checked}}">
+                    <view class="select-icon"></view>
+                </view>
+            </view>
+        </view>
+        <view class="empty"></view>
+    </view>
+</halfScreenDialog>

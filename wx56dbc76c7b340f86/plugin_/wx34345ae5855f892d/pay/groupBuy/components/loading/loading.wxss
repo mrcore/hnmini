@@ -1,0 +1,135 @@
+.loading {
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 99999
+}
+
+.loading__box {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-box-align: center;
+    -webkit-box-pack: center;
+    -webkit-align-items: center;
+    align-items: center;
+    background-color: #4c4c4c;
+    border-radius: 5px;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-justify-content: center;
+    justify-content: center;
+    left: 50%;
+    padding: 20px 25px;
+    position: absolute;
+    position: relative;
+    text-align: center;
+    top: 50%;
+    -webkit-transform: translate(-50%,-50%);
+    transform: translate(-50%,-50%);
+    width: -webkit-fit-content;
+    width: fit-content
+}
+
+.loading__box__logo {
+    height: 80rpx;
+    width: 80rpx
+}
+
+.loading__box__text {
+    color: #fff;
+    font-size: rem(17);
+    font-weight: 400;
+    line-height: 1.4;
+    margin: 12px 0 16px
+}
+
+.loading__box__icon {
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: row;
+    flex-direction: row
+}
+
+.dot {
+    -webkit-animation: a 1s infinite;
+    animation: a 1s infinite;
+    -webkit-animation-delay: 0s;
+    animation-delay: 0s;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 2px #000;
+    height: 6px;
+    margin: 0 2px;
+    opacity: 1;
+    width: 6px
+}
+
+.dot,.dot-1 {
+    -webkit-animation-delay: 0s
+}
+
+.dot-1 {
+    animation-delay: 0s
+}
+
+.dot-2 {
+    -webkit-animation-delay: .1s;
+    animation-delay: .1s
+}
+
+.dot-3 {
+    -webkit-animation-delay: .2s;
+    animation-delay: .2s
+}
+
+@-webkit-keyframes a {
+    0% {
+        opacity: .2
+    }
+
+    25% {
+        opacity: .5
+    }
+
+    50% {
+        opacity: .9
+    }
+
+    75% {
+        opacity: .5
+    }
+
+    to {
+        opacity: .2
+    }
+}
+
+@keyframes a {
+    0% {
+        opacity: .2
+    }
+
+    25% {
+        opacity: .5
+    }
+
+    50% {
+        opacity: .9
+    }
+
+    75% {
+        opacity: .5
+    }
+
+    to {
+        opacity: .2
+    }
+}

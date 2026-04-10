@@ -1,0 +1,16 @@
+<view class="good_list_share page">
+    <navbar backgroundColor="#ededed" bind:onTapHomeBtn="onTapNavBack" bindback="onTapNavBack" title="分享商品" type="back"></navbar>
+    <view class="tab-wrap">
+        <tabs bindonSelectTab="onSelectTab" selected="{{currentTabIndex}}" tabs="{{tabList}}"></tabs>
+    </view>
+    <view hidden="{{currentTabIndex!=1}}" wx:if="{{tabList[0].hasRender}}">
+        <share-text class="share_text_wrp" fromAppId="{{appId}}" fromCps="{{fromCps}}" productId="{{productId}}"></share-text>
+    </view>
+    <view hidden="{{currentTabIndex!=2}}" wx:if="{{tabList[1].hasRender}}">
+        <posterContainer bind:localDraw="localDraw" bindsaveImage="saveImgReport" drawImgHeight="{{drawImgHeight}}" fromAppId="{{appId}}" imageId="{{imageId}}" productId="{{productId}}" showPaint="{{showPaint}}" ticket="{{ticket}}" wx:if="{{showPaint&&drawType==='node'}}"></posterContainer>
+        <painterbox bind:hidePaint="hidePaint" bindsaveImage="saveImgReport" imageId="{{imageId}}" productId="{{productId}}" showPaint="{{showPaint}}" ticket="{{ticket}}" wx:if="{{showPaint&&drawType==='cpp'}}"></painterbox>
+    </view>
+    <view hidden="{{currentTabIndex!=3}}" wx:if="{{tabList[2].hasRender}}">
+        <share-video productId="{{productId}}"></share-video>
+    </view>
+</view>

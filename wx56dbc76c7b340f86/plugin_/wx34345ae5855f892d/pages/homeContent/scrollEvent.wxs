@@ -1,0 +1,20 @@
+var handleScroll = (function(e, ownerInstance) {
+  var view = ownerInstance.selectComponent('.background-linear');
+  if (view) {
+    var instance = ownerInstance.selectComponent('.home-content__wrp');
+    var top = e.detail.scrollTop;
+    var wrpDataSet = view.getDataset();
+    var shopTipLiveWrpHeight = Math.max(wrpDataSet.topwrpheight - top, 0);
+    var dataSet = instance.getDataset();
+    var topScroll = dataSet.topscroll;
+    var opRatio = 1 - Math.min(1, top / topScroll);
+    view.setStyle(({
+      'opacity': opRatio,
+      'height': shopTipLiveWrpHeight + 'px',
+    }))
+  };
+  ownerInstance.callMethod('onScroll', e)
+});
+module.exports = ({
+  handleScroll: handleScroll,
+});

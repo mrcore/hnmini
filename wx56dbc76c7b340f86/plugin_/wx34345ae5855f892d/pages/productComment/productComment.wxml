@@ -1,0 +1,6 @@
+<view class="page pb-default">
+    <navbar backgroundColor="var(--weui-BG-2)" title="用户评价" type="back"></navbar>
+    <view class="bottom_line" wx:for="{{list}}">
+        <commentItem baseReportQuery="{{baseReportQuery}}" commentItem="{{item}}" idx="{{index}}"></commentItem>
+    </view>
+</view>

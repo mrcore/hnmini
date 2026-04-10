@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "usingComponents": {
+    "halfScreenDialog": "../../components/halfScreenDialog/halfScreenDialog",
+    "productInfoDialog": "components/productInfoDialog/productInfoDialog",
+    "failTipsDialog": "components/failTipsDialog/failTipsDialog",
+    "loading": "components/loading/loading"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "navigationBarBackgroundColor": "#EDEDED",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "我的订单",
+  "backgroundColor": "#EDEDED",
+  "backgroundColorTop": "#EDEDED",
+  "navigationStyle": "custom",
+  "backgroundColorBottom": "#EDEDED",
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar",
+    "dialog": "../../components/dialog/dialog",
+    "pageTab": "../../components/pageTab/pageTab",
+    "searchBar": "../../components/searchBar/searchBar",
+    "halfScreenDialog": "../../components/halfScreenDialog/halfScreenDialog",
+    "cancelDialog": "../../components/cancelDialog/cancelDialog",
+    "pictureDisplay": "../../components/pictureDisplay/pictureDisplay",
+    "acctInfoTips": "../../components/acctInfoTips/index"
+  }
+}

@@ -1,0 +1,40 @@
+.offlineBlock_container {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-box-pack: center;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 8px;
+    box-sizing: border-box;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    height: 248px;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin: 16px 8px 24px
+}
+
+.offlineBlock_container .title {
+    color: rgba(0,0,0,.9);
+    font-size: 17px;
+    font-weight: 500;
+    margin: 40px 0 8px
+}
+
+.offlineBlock_container .desc {
+    color: rgba(0,0,0,.55);
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 32px;
+    padding: 0 32px;
+    text-align: center
+}
+
+.offlineBlock_container .shop_link {
+    margin-bottom: 32px
+}

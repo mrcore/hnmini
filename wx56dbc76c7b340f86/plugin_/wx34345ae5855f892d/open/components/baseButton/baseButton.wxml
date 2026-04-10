@@ -1,0 +1,4 @@
+<view>
+    <button disabled="{{btnDisabled}}" style="padding: {{btnPadding}};font-size: {{btnFontSize}};border-radius: {{btnBorderRadius}};color: {{btnColor}};background-color: {{btnBgColor}}; width: {{btnWidth}}"> {{btnStyle&&btnStyle.text?btnStyle.text:'确定'}}
+</button>
+</view>

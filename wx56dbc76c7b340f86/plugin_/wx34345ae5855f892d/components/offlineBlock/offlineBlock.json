@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "wxshopLink": "../wxshopLink/wxshopLink"
+  }
+}

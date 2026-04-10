@@ -1,0 +1,18 @@
+{
+  "navigationBarBackgroundColor": "#EDEDED",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "",
+  "navigationStyle": "custom",
+  "backgroundColorTop": "#EDEDED",
+  "backgroundColorBottom": "#EDEDED",
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar",
+    "mp-searchbar": "../../components/searchBar/searchBar",
+    "navtab": "../../components/navTab/navTab",
+    "productList": "../../components/productList/productList",
+    "shopBarWithCart": "../../components/shopBarWithCart/shopBarWithCart",
+    "shelfGoodItem": "../../components/shelfGoodItem/shelfGoodItem",
+    "skuPop": "../../components/skuPop/skuPop",
+    "backToTop": "../../components/backToTop/backToTop"
+  }
+}

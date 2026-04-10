@@ -1,0 +1,13 @@
+.product-info__desc {
+    height: 48px
+}
+
+.comment-content__wrp,.open-comment__text {
+    padding-top: 24px
+}
+
+.weui-textarea {
+    height: 60px;
+    margin-bottom: 20px;
+    overflow: scroll
+}

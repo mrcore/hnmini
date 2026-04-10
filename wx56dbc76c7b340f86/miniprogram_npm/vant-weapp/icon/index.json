@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {
+    "van-info": "../info/index",
+    "privacy-popup": "components/privacy/privacyPopup",
+    "risk-control": "components/riskControl/index"
+  }
+}

@@ -1,0 +1,103 @@
+.video--wrap,.video-img--wrap {
+    position: relative
+}
+
+.video--wrap {
+    height: 750rpx;
+    margin: 0;
+    width: 100%
+}
+
+.product-swiper {
+    height: 100%;
+    width: 100%
+}
+
+.product-image__counter {
+    background-color: rgba(0,0,0,.2);
+    border-radius: 8rpx;
+    bottom: 16rpx;
+    color: hsla(0,0%,100%,.9);
+    font-size: 24rpx;
+    letter-spacing: 2px;
+    line-height: 28rpx;
+    padding: 4rpx 12rpx;
+    position: absolute;
+    right: 16rpx
+}
+
+.video--wrap .product-image {
+    height: 100%;
+    width: 100%
+}
+
+.video--wrap wx-video {
+    height: 750rpx;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 750rpx
+}
+
+.video--wrap .cover-image {
+    max-height: 100%;
+    max-width: 100%;
+    position: absolute;
+    top: 0;
+    z-index: 990
+}
+
+.img--wrap .control--btn {
+    height: 128rpx;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    -webkit-transform: translate(-50%,-50%);
+    transform: translate(-50%,-50%);
+    width: 128rpx;
+    z-index: 9999
+}
+
+.video_view--container {
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    -webkit-transition: all .5s;
+    transition: all .5s
+}
+
+.video-img--wrap {
+    height: 750rpx;
+    overflow: hidden;
+    width: 100%
+}
+
+.video-img--wrap .video-img--ele {
+    height: 750rpx;
+    position: absolute;
+    width: 100%
+}
+
+.video-img--wrap .img--wrap wx-image {
+    height: 100%;
+    width: 100%
+}
+
+.video-img--wrap .img--wrap .control--btn wx-image {
+    background-color: transparent;
+    height: 100%;
+    width: 100%
+}
+
+.video-bottom {
+    bottom: 0;
+    left: 0;
+    position: absolute
+}
+
+.placeholder-block {
+    height: 3000rpx;
+    width: 100%
+}

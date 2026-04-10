@@ -1,0 +1,13 @@
+{
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "",
+  "navigationStyle": "custom",
+  "backgroundColor": "#FFFFFF",
+  "backgroundColorTop": "#FFFFFF",
+  "backgroundColorBottom": "#FFFFFF",
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar",
+    "halfScreenDialog": "../../components/halfScreenDialog/halfScreenDialog"
+  }
+}

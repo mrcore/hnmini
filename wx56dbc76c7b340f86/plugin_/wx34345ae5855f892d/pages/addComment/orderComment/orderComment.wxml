@@ -1,0 +1,22 @@
+<view class="">
+    <view class="mod-box {{showKf?'no-border-radius':''}}">
+        <view class="mod-box__title">你对本次购物满意吗?</view>
+        <view bindtap="bindTapOpenProductInfos" class="weui-flex good-item_images bottom_line">
+            <view class="image-item" wx:for="{{orderInfo.productInfo}}" wx:key="index">
+                <pictureDisplay className="good-item-thumb__image" data-src="{{item.headImg}}" positionId="16" productId="{{item.productId}}" src="{{item.headImg}}" width="{{48}}"></pictureDisplay>
+                <view class="images-count_mask" wx:if="{{orderInfo.productInfo.length>5&&index===orderInfo.productInfo.length-1}}">共{{orderInfo.totalCnt}}件</view>
+            </view>
+        </view>
+        <view class="service-score__wrp">
+            <view class="weui-flex service-score__item" wx:for="{{serviceScores}}" wx:key="name">
+                <view>{{item.name}}</view>
+                <score-star bind:change="bindScoreChange" class="weui-flex__item" data-idx="{{index}}" interact="{{true}}"></score-star>
+            </view>
+        </view>
+    </view>
+    <view class="kf" wx:if="{{showKf}}">
+        <view>
+            <view class="kf_icon"></view>购物遇到问题？可以尝试 <text bind:tap="onTapKf" class="text-color-link">联系客服</text>
+        </view>
+    </view>
+</view>

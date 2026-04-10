@@ -1,0 +1,16 @@
+<view>
+    <view>
+        <navbar backgroundcolor="{{navbar.backgroundColor}}" bindtapleft="onTapNavBarLeft" bindtapright="onTapNavBarRight" left="{{navbar.left}}" right="{{navbar.right}}" title="{{navbar.title}}" type="back"></navbar>
+    </view>
+    <view>
+        <view class="page__bd">
+            <view class="weui-cells weui-cells_after-title">
+                <view bindtap="onTapItem" class="weui-cell weui-cell_access" data-idx="{{index}}" hoverClass="weui-cell_active" wx:for="{{list}}" wx:key="text">
+                    <view class="weui-cell__bd">{{item.text}}</view>
+                    <view class="weui-cell__ft weui-cell__ft_in-access" wx:if="{{item.desc}}">{{item.desc}}</view>
+                    <view wx:if="{{item.selected}}">✓</view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

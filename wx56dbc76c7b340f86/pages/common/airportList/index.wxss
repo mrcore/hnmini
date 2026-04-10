@@ -1,0 +1,113 @@
+.airport-list {
+    background-color: #fafafa
+}
+
+.a-p-l-head-search {
+    background-color: #fff;
+    border-bottom: 1rpx solid #ededed;
+    border-top: 1rpx solid #ededed;
+    -webkit-flex: 0 0 2.24rem;
+    flex: 0 0 2.24rem;
+    padding: .373rem
+}
+
+.a-p-l-search-close,.a-p-l-search-img {
+    height: 1.06rem;
+    width: 1.06rem
+}
+
+.a-p-l-input {
+    -webkit-flex: 1;
+    flex: 1;
+    padding-left: .4rem
+}
+
+.a-p-l-inter {
+    height: 2.347rem;
+    line-height: 2.347rem;
+    padding: 0 2rem
+}
+
+.a-p-l-inter wx-view {
+    box-sizing: border-box;
+    -webkit-flex: 1;
+    flex: 1;
+    margin: 0 1.5rem;
+    text-align: center
+}
+
+.a-p-l-inter .active {
+    border-bottom: 6rpx solid #e1514c
+}
+
+.a-p-l-content {
+    -webkit-flex: 1;
+    flex: 1;
+    overflow: hidden;
+    position: relative
+}
+
+.a-p-l-scrollview {
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0
+}
+
+.localcity {
+    height: 0;
+    opacity: 0
+}
+
+.hot-list,.localcity {
+    background-color: #fff;
+    padding: 24rpx 32rpx
+}
+
+.hot-list-title {
+    padding: .4rem 0
+}
+
+.hot-a-p-item {
+    border: 1rpx solid #ededed;
+    box-sizing: border-box;
+    display: inline-block;
+    height: 1.706rem;
+    line-height: 1.706rem;
+    margin: .313rem .313rem .313rem 0;
+    text-align: center;
+    width: 208rpx
+}
+
+.hot-a-p-item .local-image {
+    margin-top: -4rpx;
+    vertical-align: middle
+}
+
+.normal-list {
+    background-color: #fff
+}
+
+.a-p-letter {
+    background-color: #ededed;
+    padding: .15rem 28rpx
+}
+
+.a-p-item {
+    padding: .265rem .773rem
+}
+
+.a-p-item>wx-text {
+    margin-right: .5rem
+}
+
+.right-letters {
+    position: fixed;
+    right: 16rpx;
+    top: 5.5rem
+}
+
+.right-letters wx-view {
+    padding: .12rem .3rem
+}

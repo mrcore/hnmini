@@ -1,0 +1,16 @@
+<view class="count-ctrl-wrap">
+    <view class="count-ctrl {{extClass}}">
+        <span class="ctrl-left-tip" wx:if="{{ctrlLeftTip}}"> {{ctrlLeftTip}} </span>
+        <view catchtap="onTapBuyCountDecrease" class="count-ctrl__btn">
+            <view class="count-ctrl__btn_minus"></view>
+        </view>
+        <view class="count-ctrl__input">
+            <input bindblur="onInputChange" catchtap="onTapBuyInput" class="weui-input {{warn?'global-tips_warn':''}}" confirmType="done" disabled="{{disabled}}" type="number" value="{{value}}" wx:if="{{!loading}}"></input>
+            <view class="weui-loading small" wx:else></view>
+        </view>
+        <view catchtap="onTapBuyCountIncrease" class="count-ctrl__btn">
+            <view class="count-ctrl__btn_add"></view>
+        </view>
+    </view>
+    <view class="count-ctrl-tip" wx:if="{{ctrlBottomTip}}"> {{ctrlBottomTip}} </view>
+</view>

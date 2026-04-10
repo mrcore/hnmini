@@ -1,0 +1,23 @@
+.wrapper {
+    -webkit-box-pack: center;
+    background: #fff;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    height: 100%;
+    -webkit-justify-content: center;
+    justify-content: center;
+    position: fixed;
+    top: -9999px;
+    width: 100%;
+    z-index: 999
+}
+
+.wrapper .painting {
+    left: 0;
+    overflow-y: scroll;
+    padding-bottom: 50px;
+    position: fixed;
+    right: 0;
+    top: -9999px
+}

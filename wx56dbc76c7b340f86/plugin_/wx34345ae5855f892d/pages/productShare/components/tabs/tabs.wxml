@@ -1,0 +1,14 @@
+
+<wxs module="fn">
+module.exports = ({
+  getTabbarClass: (function(val) {
+    if (val === 2) {
+      return ('tabbar-two-item')
+    };
+    if (val > 4) {
+      return ('tabbar-scroll-item')
+    };
+    return ('')
+  }),
+});
+</wxs>

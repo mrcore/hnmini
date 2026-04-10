@@ -1,0 +1,55 @@
+<view class="page pb-default">
+    <navbar backgroundColor="{{navBgColor}}" bind:onTapHomeBtn="onTapHomeBtn" title="{{navbar.title}}" type="{{showNavBack?'back':'home'}}"></navbar>
+    <view class="page__bd">
+        <view class="fixed-top-bar {{topBarExtClass}}" style="height: 192rpx;">
+            <view class="fixed-top-bar__placeholder"></view>
+            <view class="fixed-top-bar__content" style="top: {{(ios?44:48)+statusBarHeight-1}}px">
+                <view class="fixed-top-bar__inner white-bg">
+                    <view class="fixed-top-bar__main">
+                        <view class="global-tips_main">{{couponData.shortDesc}}</view>
+                        <view class="global-tips_desc"> {{couponData.countDownExpireTime||couponData.validTimeText}} </view>
+                        <view style="text-align:center;" wx:if="{{couponTpl.errMsg}}"> {{couponTpl.errMsg}} </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="products-wrapper" wx:if="{{initData}}">
+            <view class="products-recommand__title">以下商品可使用优惠券</view>
+            <commonProductList addCartIcon="{{true}}" bindaddCart="onAddCart" class="reach_bottom" filterCps="{{true}}" isMoreProduct="{{true}}" pageName="{{'couponProduct'}}" wx:if="{{showAllProduct}}"></commonProductList>
+            <view wx:else>
+                <view class="page-loading__wrp" wx:if="{{isLoadingTop}}">
+                    <view class="page-loading__icon"></view>
+                </view>
+                <view wx:else>
+                    <productList addCartIcon="{{true}}" bindaddCart="onAddCart" bindtapProduct="onTapProduct" isMoreProduct="{{true}}" loading="{{isLoadingTop}}" pageName="couponProduct" products="{{products}}" wx:if="{{!initError}}"></productList>
+                    <retry bindretry="onTapRetry" wx:else></retry>
+                </view>
+            </view>
+        </view>
+        <view class="page-ft_fixed the-end ">
+            <view class="content">
+                <view class="page-loading__icon small" wx:if="{{genOrderLoading}}"></view>
+                <view class="desc" wx:else>
+                    <view class="sum-up" wx:if="{{selectableCnt>0}}">
+                        <view class="inline">{{selectableCnt}}件小计</view>
+                        <view class="inline redfont">￥{{cisCondition&&cIsUseTime?chargeDetail.estimateProductPrice:chargeDetail.rawProductPrice}}</view>
+                    </view>
+                    <view class="sum-up" wx:else>
+                        <view class="inline">合计</view>
+                        <view class="inline redfont">￥0</view>
+                    </view>
+                    <view class="tips" wx:if="{{selectableCnt>0}}">{{word}}</view>
+                    <view class="tips" wx:else>把心仪商品加入购物袋吧</view>
+                </view>
+                <view bindtap="onTapGoShoppingCart" class="weui-btn weui-btn_primary go-buycar-btn"> 去购物袋 </view>
+            </view>
+        </view>
+        <skuDialog bindchange="onSelectSkuChange" bindclose="onSkuDialogClose" bindcntChange="onBuyCntChange" bindcntUnvalidate="onBuyCntUnvalidate" bindselectAll="onSelectAllSku" defaultImg="{{skuDialog.defaultImg}}" productSkus="{{skuDialog.productSkus}}" selectedSku="{{skuDialog.selectedSku}}" skuDialogOpen="{{skuDialog.open}}">
+            <view class="page-ft__content" slot="footer">
+                <view class="weui-flex__item" style="width: 100%;">
+                    <view bindtap="onTapAddShoppingCart" class="weui-btn weui-btn_primary auto-width-btn {{skuDialog.btnSkuDisabled?'weui-btn_disabled':''}}" disabled="{{skuDialog.btnSkuDisabled}}"> 确定 </view>
+                </view>
+            </view>
+        </skuDialog>
+    </view>
+</view>

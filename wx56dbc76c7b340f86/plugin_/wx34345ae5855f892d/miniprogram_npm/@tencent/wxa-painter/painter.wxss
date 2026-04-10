@@ -1,0 +1,7 @@
+.paint-body,[data-weui-theme=light] {
+    background: transparent;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: center;
+    justify-content: center
+}

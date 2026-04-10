@@ -1,0 +1,52 @@
+<halfScreenDialog bindclose="onDialogClose" class="sku-dialog" extClass="no-padding fixed-height" open="{{skuDialogOpen}}">
+    <view class="sku-dialog__content" slot="content">
+        <view class="sku-dialog__hd">
+            <view class="sku-preview weui-flex" wx:if="{{skuPreviewData}}">
+                <pictureDisplay bindtap="onTapPic" class="sku-preview__image loading-placeholder" positionId="{{positionId}}" productId="{{productId}}" src="{{skuPreviewData.thumbImg}}" width="{{96}}"></pictureDisplay>
+                <view class="weui-flex__item">
+                    <view class="sku-info__main weui-flex" wx:if="{{skuPreviewData.salePriceText.length}}">
+                        <view class="sku-price weui-flex__item">
+                            <block wx:if="{{skuPreviewData.salePriceText[0]!==skuPreviewData.salePriceText[1]}}">￥{{skuPreviewData.salePriceText[0]}}-{{skuPreviewData.salePriceText[1]}}</block>
+                            <block wx:else>￥{{skuPreviewData.salePriceText[0]}}</block>
+                        </view>
+                    </view>
+                    <view class="sku-info__extra" wx:if="{{isGetStockSuccess}}">
+                        <text class="global-tips_desc">库存 </text>{{skuPreviewData.stockNum}}</view>
+                    <view class="sku-info__extra">
+                        <text class="global-tips_desc">已选择 </text>{{selectedSkuValueText}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="sku-dialog__bd">
+            <view class="sku-list" wx:if="{{type==='btn'}}">
+                <view class="sku-item" wx:for="{{skuKeyNames}}" wx:for-item="keyName" wx:key="keyName">
+                    <view class="sku-item__title">{{keyName}}</view>
+                    <view class="sku-item__tags">
+                        <view bindtap="onTapSku" class="sku-item__tag {{skuGroup[keyName][valueName].disabled===disableType.AVAILABLE?'':'disabled'}} {{skuGroup[keyName][valueName].selected?'selected':''}}" data-key="{{keyName}}" data-value="{{valueName}}" wx:for="{{skuKeyValuePriority[keyName]}}" wx:for-item="valueName" wx:key="valueName">
+                            <image class="sku-item__tags__image" wx:if="{{false}}"></image>
+                            <view class="sku-item__tags__text">{{valueName}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="sku-list" wx:else>
+                <view class="sku-item">
+                    <view class="sku-item__title">选择规格</view>
+                    <view class="sku-item__tags">
+                        <view bindtap="onTapSkuList" class="sku-item__tag {{skuItem.disabled===disableType.AVAILABLE?'':'disabled'}} {{skuItem.selected?'selected':''}}" data-idx="{{skuItem.id}}" data-param="{{skuItem.paramText}}" wx:for="{{skuList}}" wx:for-item="skuItem" wx:key="skuItem.paramText">
+                            <view class="sku-item__tags__text">{{skuItem.paramText}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="sku-count weui-flex align-center">
+                <view class="sku-count__hd weui-flex__item">数量<span class="sku-count__tip" wx:if="{{limitStr}}">{{limitStr}}</span>
+                </view>
+                <countCtrl bindunvalidate="onCtnUnvalidate" bindupdate="onCntChange" canBuySpuLimit="{{canBuySpuLimit}}" count="{{cntCtrlOption.count}}" isAddCart="{{isAddCart}}" limit="{{cntCtrlOption.limit}}"></countCtrl>
+            </view>
+        </view>
+    </view>
+    <view class="sku-dialog__ft" slot="footer" wx:if="{{!isPreview}}">
+        <slot name="footer"></slot>
+    </view>
+</halfScreenDialog>

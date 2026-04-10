@@ -1,0 +1,13 @@
+<halfScreenDialog bindclose="handleDialogClose" extClass="hide-hd" open="{{show}}">
+    <view class="fail-tips-content" slot="content">
+        <view class="header">
+            <view class="row title">{{title}}</view>
+            <view class="row tips">{{desc}}</view>
+        </view>
+        <view class="button-box">
+            <view>
+                <view bindtap="handleTapBtn" class="button">我 知 道 了</view>
+            </view>
+        </view>
+    </view>
+</halfScreenDialog>

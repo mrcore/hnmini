@@ -1,0 +1,20 @@
+{
+  "navigationBarBackgroundColor": "#EDEDED",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "购物袋",
+  "navigationStyle": "custom",
+  "backgroundColorTop": "#EDEDED",
+  "backgroundColorBottom": "#EDEDED",
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar",
+    "halfScreenDialog": "../../components/halfScreenDialog/halfScreenDialog",
+    "dialog": "../../components/dialog/dialog",
+    "countCtrl": "../../components/countCtrl/countCtrl",
+    "mp-slideview": "../../components/slideview/slideview",
+    "skuDialog": "../../components/skuDialog/skuDialog",
+    "navigateWithData": "../../components/navigateWithData/navigateWithData",
+    "authorizeDialog": "../../components/authorizeDialog/authorizeDialog",
+    "retry": "../../components/retry/retry",
+    "pictureDisplay": "../../components/pictureDisplay/pictureDisplay"
+  }
+}

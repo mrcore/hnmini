@@ -1,0 +1,9 @@
+<view class="weui-tabbar">
+    <view bindtap="onTapTab" class="weui-tabbar__item {{tab.id===selectedTab?'weui-bar__item_on':''}}" data-id="{{tab.id}}" wx:for="{{tabList}}" wx:for-item="tab" wx:key="index">
+        <view class="badge__wrp">
+            <view class="weui-tabbar__icon {{tab.icon}}"></view>
+            <view class="badge" wx:if="{{tab.num}}">{{tab.num>999?'...':tab.num}}</view>
+        </view>
+        <view class="weui-tabbar__label">{{tab.text}}</view>
+    </view>
+</view>

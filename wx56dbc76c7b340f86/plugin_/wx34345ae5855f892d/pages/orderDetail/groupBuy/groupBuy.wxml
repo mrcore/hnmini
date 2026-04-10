@@ -1,0 +1,15 @@
+<view class="group-purchase__item weui-flex align-center">
+    <view class="weui-flex__item weui-flex align-center">
+        <image class="user-avatar" src="{{headimg}}" wx:for="{{orderGroupbuyInfo.headimgUrl}}" wx:for-item="headimg"></image>
+        <view class="user-avatar empty-user-avatar" wx:for="{{orderGroupbuyInfo.leftUserCount}}"></view>
+        <view class="group-purchase__tips weui-flex__item align-right">
+            <view wx:if="{{orderGroupbuyInfo.groupbuyOrderStatus===1}}"></view>
+            <view wx:elif="{{orderGroupbuyInfo.groupbuyOrderStatus===2}}"> 拼团成功 </view>
+            <view wx:elif="{{orderGroupbuyInfo.groupbuyOrderStatus===3}}"> 暂未开团 </view>
+            <view wx:elif="{{orderGroupbuyInfo.groupbuyOrderStatus===4}}"> 暂未参团 </view>
+            <view wx:elif="{{orderGroupbuyInfo.groupbuyOrderStatus===5||orderGroupbuyInfo.groupbuyOrderStatus===7}}"> 超时未支付 </view>
+            <view wx:else>拼团未成功</view>
+        </view>
+    </view>
+    <view bind:tap="onTapInviteGroupBuyUser" class="weui-btn weui-btn_mini weui-btn_primary" wx:if="{{orderStatus===15&&orderGroupbuyInfo.groupbuyOrderStatus===1}}"> 去邀请 </view>
+</view>

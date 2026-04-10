@@ -1,0 +1,13 @@
+{
+  "navigationBarBackgroundColor": "#EDEDED",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "开具发票",
+  "navigationStyle": "custom",
+  "backgroundColor": "#EDEDED",
+  "backgroundColorTop": "#EDEDED",
+  "backgroundColorBottom": "#EDEDED",
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar",
+    "errorTopTips": "../../components/errorTopTips/errorTopTips"
+  }
+}

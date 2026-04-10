@@ -1,0 +1,166 @@
+<view class="page order-list__page {{isComponent?'pb-tab':'pb-safe'}}">
+    <navbar backgroundColor="{{navbar.backgroundColor}}" bindback="onTapNavBack" title="{{navbar.title}}" type="{{isComponent?'slot':'back'}}"></navbar>
+    <acctInfoTips wx:if="{{acct}}"></acctInfoTips>
+    <pageTab bindselect="onSelectTab" class="order-list__tab" selected="{{currentTab}}" tabs="{{navtab}}"></pageTab>
+    <view class="page__bd page__bd_spacing container">
+        <view class="empty-tips" wx:if="{{!orders.length&&!showTopLoading&&!showBottomLoading&&currentTab!=='afterSale'}}">暂无订单</view>
+        <view class="empty-tips" wx:if="{{!afterSaleOrders.length&&!showTopLoading&&!showBottomLoading&&currentTab==='afterSale'}}">暂无售后单</view>
+        <view class="weui-loading__wrp" wx:if="{{showTopLoading}}">
+            <view class="loading wx_dot_loading"></view>
+        </view>
+        <view class="mod-round-box no-padding order_list_item_{{order.orderId}}" hoverClass="mod-round-box_hover_list" wx:if="{{currentTab!=='afterSale'}}" wx:for="{{orders}}" wx:for-index="idx" wx:for-item="order" wx:key="orderId">
+            <view bindtap="onTapOrder" data-order="{{order}}" wx:if="{{!order.isCpsOrder}}">
+                <view class="order-info__meta weui-flex">
+                    <view class="weui-flex__item">订单编号：{{order.orderId}}</view>
+                    <view class="{{!(order.originalStatusText==='已取消'||order.statusText==='已取消')?'global-tips_theme':'global-tips_desc'}} bolder"> {{order.originalStatusText||order.statusText}} </view>
+                </view>
+                <view class="order-product__item" wx:if="{{!item.hideProduct}}" wx:for="{{order.productList}}" wx:key="productId">
+                    <view class="weui-flex">
+                        <view class="order-product__hd">
+                            <view class="order-product__thumb">
+                                <pictureDisplay positionId="10" productId="{{item.productId}}" src="{{item.extInfo.thumbImg}}" width="{{64}}"></pictureDisplay>
+                            </view>
+                        </view>
+                        <view class="order-product__bd weui-flex__item">
+                            <view class="product-info__main">
+                                <text class="group-purchase__icon" wx:if="{{item.groupbuyId}}">拼</text> {{item.extInfo.title}} </view>
+                            <view class="product-info__extra sale-param-text">{{item.saleParamText}}</view>
+                        </view>
+                        <view class="order-product__ft">
+                            <view class="price-value_std">￥{{item.oriProductPriceText}}</view>
+                            <view class="product-info__sub">×{{item.productCnt}}</view>
+                            <view class="global-tips_theme" wx:if="{{item.afterSaleInfo}}"> {{item.afterSaleInfo.complaintOrderId?item.afterSaleInfo.newStatusTxt:item.afterSaleInfo.statusText||item.afterSaleInfo.statusTextInList}} </view>
+                        </view>
+                    </view>
+                </view>
+                <view catchtap="onRetailerAddressTap" class="order_item_delivery_info" data-idx="{{idx}}" wx:if="{{(order.statusText==='商家备货中'||order.statusText==='待自提')&&order.orderInfo.pickupCodeInfo&&order.orderInfo.pickupCodeInfo.pickupCode}}">
+                    <view class="{{order.orderInfo?'order_item_delivery_info__inner no_padding':'order_item_delivery_info__inner'}}" hoverStopPropagation="{{true}}">
+                        <view class="weui-flex weui-cell weui-cell_access">
+                            <view class="weui-flex weui-flex__item">
+                                <view class="delivery_info__title">提货码 {{order.orderInfo.pickupCodeInfo.pickupCode}}</view>
+                                <view class="delivery_info__content" wx:if="{{pickupAddressListMap[order.orderInfo.deliveryInfo.pickupAddressId]}}">{{pickupAddressListMap[order.orderInfo.deliveryInfo.pickupAddressId].addressInfo.countyName}}{{pickupAddressListMap[order.orderInfo.deliveryInfo.pickupAddressId].addressInfo.detailInfo||pickupAddressListMap[order.orderInfo.deliveryInfo.pickupAddressId].addressInfo.detail}}{{pickupAddressListMap[order.orderInfo.deliveryInfo.pickupAddressId].addressInfo.houseNumber||''}}</view>
+                                <view class="delivery_info__content" wx:elif="{{retailerAddressInfo.addressInfo}}">{{retailerAddressInfo.addressInfo.countyName}}{{retailerAddressInfo.addressInfo.detailInfo||retailerAddressInfo.addressInfo.detail}}{{retailerAddressInfo.addressInfo.houseNumber||''}}</view>
+                            </view>
+                            <view class="weui-cell__ft"></view>
+                        </view>
+                    </view>
+                </view>
+                <view class="order_item_delivery_info" wx:if="{{(order.statusText==='商家已发货'||order.statusText==='已发货'||order.statusText==='待收货')&&order.hasExpressInfo&&order.deliverType!==3&&orderDetail.shippingMethod!==1&&(order.shippingMethod===0||orderDetail.multiPkgStatus>0)}}">
+                    <view class="{{order.expressInfoSummary?'order_item_delivery_info__inner no_padding':'order_item_delivery_info__inner'}}" hoverStopPropagation="{{true}}">
+                        <block wx:if="{{order.expressInfoSummary&&order.expressInfoSummary.title}}">
+                            <navigator appId="{{!order.expressInfoSummary.invalidDelivery?'wx42d0f9d3299353f7':''}}" catchtap="onTapExpressInfo" class="weui-flex weui-cell weui-cell_access" hoverClass="none" path="{{order.expressInfoSummary.jumpPath}}" target="miniProgram" wx:if="{{!order.hasWaybillToken&&order.expressInfoSummary.navi}}">
+                                <view class="weui-flex weui-flex__item">
+                                    <view class="delivery_info__title" wx:if="{{order.expressInfoSummary.title}}">{{order.expressInfoSummary.title}}</view>
+                                    <view class="delivery_info__content" wx:if="{{order.expressInfoSummary.content[0]}}">{{order.expressInfoSummary.content[0]}}</view>
+                                </view>
+                                <view class="weui-cell__ft"></view>
+                            </navigator>
+                            <view catchtap="onTapExpressInfo" class="weui-flex weui-cell {(order.expressInfoSummary.hasDetail) ? 'weui-cell_access' : ''}} " data-idx="{{idx}}" wx:if="{{order.hasWaybillToken&&order.expressInfoSummary.navi||!order.expressInfoSummary.navi&&order.expressInfoSummary.title}}">
+                                <view class="weui-flex weui-flex__item">
+                                    <view class="delivery_info__title" wx:if="{{order.expressInfoSummary.title}}">{{order.expressInfoSummary.title}}</view>
+                                    <view class="delivery_info__content" wx:if="{{order.expressInfoSummary.content[0]}}">{{order.expressInfoSummary.content[0]}}</view>
+                                </view>
+                                <view class="weui-cell__ft"></view>
+                            </view>
+                        </block>
+                        <view class="weui-loading" wx:else></view>
+                    </view>
+                </view>
+            </view>
+            <navigator appId="{{order.amsOrderDetail.wxMiniprogramAppid}}" hoverClass="none" path="{{order.amsOrderDetail.wxMiniprogramLink}}" target="miniProgram" wx:else>
+                <view class="order-info__meta weui-flex">
+                    <view class="weui-flex__item">订单编号：{{order.orderId}}</view>
+                    <view class="{{true?'global-tips_theme':'global-tips_desc'}} bolder"> {{order.statusText}} </view>
+                </view>
+                <view class="order-product__item" wx:if="{{!item.hideProduct}}" wx:for="{{order.productList}}">
+                    <view class="weui-flex">
+                        <view class="order-product__hd">
+                            <view class="order-product__thumb">
+                                <pictureDisplay positionId="10" productId="{{item.productId}}" src="{{item.extInfo.thumbImg}}" width="{{64}}"></pictureDisplay>
+                            </view>
+                        </view>
+                        <view class="order-product__bd weui-flex__item">
+                            <view class="product-info__main">{{item.extInfo.title}}</view>
+                            <view class="product-info__extra">{{item.saleParamText}}</view>
+                        </view>
+                        <view class="order-product__ft">
+                            <view class="price-value_std">￥{{item.oriProductPriceText}}</view>
+                            <view class="product-info__sub">×{{item.productCnt}}</view>
+                            <view class="global-tips_theme" wx:if="item.afterSaleInfo"> {{item.afterSaleInfo.orderExtInfo.statusText}} </view>
+                        </view>
+                    </view>
+                </view>
+            </navigator>
+            <view catchtap="onExpendProduct" class="show-more__btn" data-order="{{order}}" data-orderidx="{{idx}}" wx:if="{{order.hideProductNum>0&&!order.isCpsOrder}}">
+                <text class="show-more__tips">余下{{order.productList.length-3}}件</text>
+                <view class="weui-icon-arrow"></view>
+            </view>
+            <view bindtap="onTapOrder" class="order-info__meta weui-flex" data-order="{{order}}">
+                <view class="weui-flex__item">
+                    <view class="global-tips_desc" wx:if="{{order.isCpsOrder}}">{{order.createTimeText}}</view>
+                </view>
+                <text>共{{order.totalCnt}}件商品，合计</text>
+                <text class="price-value_std">¥{{order.priceText.orderPriceText}}</text>
+            </view>
+            <view bindtap="onTapOrder" class="order-info__meta weui-flex" data-order="{{order}}" wx:if="{{!order.isCpsOrder}}">
+                <view class="weui-flex__item">
+                    <view class="global-tips_desc">{{order.createTimeText}}</view>
+                </view>
+                <navigator appId="wx42d0f9d3299353f7" class="weui-btn weui-btn_mini weui-btn_default" hoverStopPropagation="{{true}}" path="{{order.jumpPath}}" target="miniProgram" wx:if="{{order.allowOperateBtns.logistic&&order.hasExpressInfo&&!order.isWestore&&order.orderInfo.deliveryInfo.deliverType!==3&&order.shippingMethod!==2&&order.multiPkgStatus===0&&!order.hasWaybillToken}}">查看物流</navigator>
+                <view catchtap="onTapBtnLogistic" class="weui-btn weui-btn_mini weui-btn_default" data-orderid="{{order.orderId}}" hoverStopPropagation="{{true}}" wx:if="{{order.allowOperateBtns.logistic&&order.hasExpressInfo&&!order.isWestore&&order.orderInfo.deliveryInfo.deliverType!==3&&order.shippingMethod!==2&&order.multiPkgStatus===0&&order.hasWaybillToken}}">查看物流</view>
+                <view catchtap="onTapBtnLogistic" class="weui-btn weui-btn_mini weui-btn_default" data-orderid="{{order.orderId}}" wx:if="{{order.allowOperateBtns.logistic&&!order.hasExpressInfo&&!order.isWestore&&order.orderInfo.deliveryInfo.deliverType!==3&&order.shippingMethod!==2&&order.multiPkgStatus===0}}">查看物流</view>
+                <view catchtap="onTapBtnLogistic" class="weui-btn weui-btn_mini weui-btn_default" data-orderid="{{order.orderId}}" hoverStopPropagation="{{true}}" wx:if="{{order.allowOperateBtns.logistic&&order.hasExpressInfo&&!order.isWestore&&order.shippingMethod!==2&&order.multiPkgStatus>0}}">查看物流</view>
+                <view catchtap="onTapBtnReceive" class="weui-btn weui-btn_mini weui-btn_primary" data-orderid="{{order.orderId}}" data-shippingmethod="{{order.shippingMethod}}" hoverStopPropagation="{{true}}" wx:if="{{order.allowOperateBtns.receive&&!order.productInAfterSale}}">{{order.shippingMethod===2?'确认提货':'确认收货'}}</view>
+                <view catchtap="onTapBtnCancel" class="weui-btn weui-btn_mini weui-btn_default" data-is="{{order.isGroupBuyOrder}}" data-orderid="{{order.orderId}}" hoverStopPropagation="{{true}}" wx:if="{{order.allowOperateBtns.cancel}}">取消订单</view>
+                <view catchtap="onTapBtnPay" class="weui-btn weui-btn_mini weui-btn_primary" data-orderid="{{order.orderId}}" hoverStopPropagation="{{true}}" wx:if="{{order.allowOperateBtns.pay}}">付款</view>
+                <view catchtap="onTapShowCouponCode" class="weui-btn weui-btn_mini weui-btn_primary" data-orderid="{{order.orderId}}" hoverStopPropagation="{{true}}" wx:if="{{order.showVerifyCodeBtn}}">查看券码</view>
+                <view catchtap="onTapComment" class="weui-btn weui-btn_mini weui-btn_primary" data-orderid="{{order.orderId}}" hoverStopPropagation="{{true}}" wx:if="{{order.allowOperateBtns.comment}}">评价</view>
+            </view>
+            <view class="cps-footer" wx:if="{{order.isCpsOrder}}">
+                <view class="icon-miniprogram"></view>
+                <view class="cps-shop-name">{{order.amsOrderDetail.sourceName}}</view>
+            </view>
+        </view>
+        <view class="mod-round-box no-padding" wx:if="{{currentTab==='afterSale'}}" wx:for="{{afterSaleOrders}}" wx:for-index="idx" wx:for-item="order" wx:key="orderId">
+            <view bindtap="onTapAfterSaleOrder" data-order="{{order}}">
+                <view class="order-info__meta weui-flex">
+                    <view class="weui-flex__item">售后单号：{{order.orderId}}</view>
+                    <view class="{{true?'global-tips_theme':'global-tips_desc'}} bolder"> {{order.isOfflineRefund?'线下退款':order.complaintOrderId?order.newStatusTxt:order.statusText}} </view>
+                </view>
+                <view class="order-product__item">
+                    <view class="weui-flex">
+                        <view class="order-product__hd">
+                            <view class="order-product__thumb">
+                                <pictureDisplay positionId="10" productId="{{order.refundProductInfo.productId}}" src="{{order.refundProductInfo.extInfo.thumbImg}}" width="{{64}}"></pictureDisplay>
+                            </view>
+                        </view>
+                        <view class="order-product__bd weui-flex__item">
+                            <view class="product-info__main">
+                                <text class="group-purchase__icon" wx:if="{{order.refundProductInfo.groupbuyId}}">
+                  拼
+                </text> {{order.refundProductInfo.extInfo.title}} </view>
+                            <view class="product-info__extra">{{order.refundProductInfo.saleParamText}}</view>
+                        </view>
+                        <view class="order-product__ft">
+                            <view class="price-value_std">￥{{order.refundProductInfo.productPriceText}}</view>
+                            <view class="product-info__sub">×{{order.details.num}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="order-info__meta weui-flex">
+                    <view class="weui-flex__item">
+                        <view class="global-tips_desc">{{order.createTimeShortText}}</view>
+                    </view>
+                    <text>{{order.refundType}}，退款金额</text>
+                    <text class="price-value_std">¥{{order.amountText}}</text>
+                </view>
+            </view>
+        </view>
+        <view class="weui-loading__wrp" wx:if="{{showBottomLoading}}">
+            <view class="loading wx_dot_loading">底部loading</view>
+        </view>
+        <view class="weui-loadmore weui-loadmore_line" wx:if="{{isBottomEnd&&currentTab!=='3'&&orders.length>0||currentTab==='afterSale'&&afterSaleOrders.length>0}}"></view>
+    </view>
+    <cancelDialog bindupdate="cancelOrder" dialogOpen="{{cancelReasonDialogOpen}}" isUsingComponent="{{isComponent}}"></cancelDialog>
+    <dialog buttons="{{dialog.buttons}}" content="{{dialog.content}}" open="{{dialog.open}}" title="{{dialog.title}}"></dialog>
+</view>

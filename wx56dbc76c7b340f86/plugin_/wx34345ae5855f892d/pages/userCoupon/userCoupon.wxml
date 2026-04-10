@@ -1,0 +1,26 @@
+<view class="page">
+    <navbar backgroundColor="{{navBgColor}}" bind:onTapHomeBtn="onTapHomeBtn" title="{{navbar.title}}" type="{{showHomeIcon?'home':'back'}}"></navbar>
+    <view class="page__bd">
+        <view class="coupon-list" wx:if="{{coupons.length}}">
+            <view class="coupon-card normal-card" wx:for="{{coupons}}" wx:key="index">
+                <view class="coupon-card__hd">
+                    <view class="price-value price-value_primary font-size-{{item.discountContent.length}}">
+                        <view wx:if="{{item.isDiscount}}">
+                            <text>{{item.numberContent}}</text>
+                            <text style="font-size:14px;margin-left:2px">折</text>
+                        </view>
+                        <view wx:else> {{item.discountContent}} </view>
+                    </view>
+                </view>
+                <view class="coupon-card__bd">
+                    <view class="coupon-card__desc">{{item.couponItemDesc}}</view>
+                    <view class="coupon-card__tips"> {{item.countDownExpireTime||item.useExpireTimeTxt}} </view>
+                </view>
+                <view class="coupon-card__ft">
+                    <view bindtap="onTapUseCoupon" class="weui-btn weui-btn_mini weui-btn_primary" data-index="{{index}}"> 使用 </view>
+                </view>
+            </view>
+        </view>
+        <view class="empty-tips" wx:else>暂无优惠券</view>
+    </view>
+</view>

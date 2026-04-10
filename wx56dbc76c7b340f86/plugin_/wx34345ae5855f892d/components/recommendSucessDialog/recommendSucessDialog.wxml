@@ -1,0 +1,10 @@
+<halfScreenDialog bindclose="onClose" needScroll="{{false}}" open="{{dialogOpen}}">
+    <view class="openstore-dialog" slot="content">
+        <view class="openstore-dialog__icon"></view>
+        <view class="openstore-dialog__title">恭喜成为{{name}}的推荐官</view>
+        <view class="openstore-dialog__desc"> 前往“小商店助手”推荐此店商品，推荐成功后将赚取对应的佣金。 </view>
+        <view bindtap="handleManageClick" class="openstore-dialog__button ">
+            <button class="weui-btn weui-btn_primary" disabled="{{openStoreDisable}}">去推荐</button>
+        </view>
+    </view>
+</halfScreenDialog>

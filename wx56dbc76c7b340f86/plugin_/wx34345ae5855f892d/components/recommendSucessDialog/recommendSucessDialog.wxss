@@ -1,0 +1,68 @@
+.openstore-dialog {
+    -webkit-box-pack: center;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-justify-content: center;
+    justify-content: center
+}
+
+.openstore-dialog__title {
+    font-size: 34rpx;
+    font-weight: 500;
+    margin-top: 64rpx
+}
+
+.openstore-dialog__desc {
+    color: rgba(0,0,0,.3);
+    font-size: 28rpx;
+    margin-top: 24rpx;
+    text-align: center
+}
+
+.openstore-dialog__desc wx-text {
+    color: #576b95
+}
+
+.openstore-dialog__button {
+    -webkit-box-pack: center;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    height: 80rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-top: 144rpx;
+    width: 332rpx
+}
+
+.openstore-dialog__button wx-button {
+    background-color: #ff6146;
+    border-radius: 16rpx;
+    color: #fff;
+    height: 80rpx;
+    width: 332rpx
+}
+
+.openstore-dialog__protocol {
+    color: rgba(0,0,0,.5);
+    font-size: 28rpx;
+    margin-top: 32rpx;
+    text-align: center
+}
+
+.openstore-dialog__protocol .agree-checxbox {
+    margin-top: -3rpx;
+    -webkit-transform: scale(.9);
+    transform: scale(.9)
+}
+
+.openstore-dialog__protocol wx-text {
+    color: #576b95
+}

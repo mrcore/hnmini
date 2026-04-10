@@ -1,0 +1,34 @@
+<view class="page {{isShowBuyBar?'pb-tabandspecialbar':'pb-default'}}">
+    <navbar backgroundColor="var(--weui-BG-0)" bindback="onTapNavBack" type="back">
+        <mp-searchbar bindblur="searchInputBlur" bindclear="searchInputClear" cancel="{{false}}" extClass="search-header" focus="{{!isFromComp}}" slot="right" value="{{keyword}}"></mp-searchbar>
+    </navbar>
+    <view class="page__bd">
+        <view class="history__area" wx:if="{{!isFromComp&&showSearchRecord&&searchRecords.length}}">
+            <view class="history__hd weui-flex">
+                <view class="weui-flex__item">历史</view>
+                <view bindtap="onTapDeleteBtn" class="weui-icon-delete"></view>
+            </view>
+            <view class="history__bd">
+                <view bindtap="onTapKeyWord" class="history__tag" data-keyword="{{item}}" hoverClass="tap-highlight" wx:for="{{searchRecords}}" wx:key="index">{{item}}</view>
+            </view>
+        </view>
+        <view class="filter-wrap" style="top:{{bottom-1}}px">
+            <navtab bindselect="onSelectTab" selected="{{currentTab}}" tabs="{{navtab}}" wx:if="{{searchProducts.length>1}}"></navtab>
+        </view>
+        <productList bindtapProduct="onTapProduct" loading="{{isLoadingTop}}" pageName="search" positionId="5" products="{{searchProducts}}" wx:if="{{!isOfflineStore&&searchProducts.length}}"></productList>
+        <shelfGoodItem bindopenSkuPop="onOpenSkuPop" bindupdate="onUpdateProductInCart" buyListLen="{{buyListLen}}" data-id="{{product.productKey.productId}}" productData="{{product}}" wx:if="{{searchProducts.length&&isOfflineStore}}" wx:for="{{searchProducts}}" wx:for-index="productIdx" wx:for-item="product" wx:key="index"></shelfGoodItem>
+        <view class="empty-tips" wx:if="{{showNoResTips}}">暂无搜索结果</view>
+        <view class="products-recommand__title" wx:if="{{defaultProducts.length&&showDefaultProducts}}">本店其他商品</view>
+        <productList bindtapProduct="onTapProduct" isMoreProduct="{{true}}" loading="{{isLoadingTop}}" nowProductCnt="{{searchProductIds.length}}" pageName="search" positionId="6" products="{{defaultProducts}}" wx:if="{{!isOfflineStore&&defaultProducts.length&&showDefaultProducts}}"></productList>
+        <view class="tessssst">
+            <shelfGoodItem bindopenSkuPop="onOpenSkuPop" bindupdate="onUpdateProductInCart" buyListLen="{{buyListLen}}" data-id="{{product.productKey.productId}}" productData="{{product}}" wx:if="{{defaultProducts.length&&showDefaultProducts&&isOfflineStore}}" wx:for="{{defaultProducts}}" wx:for-index="productIdx" wx:for-item="product" wx:key="index"></shelfGoodItem>
+        </view>
+    </view>
+    <view class="page__ft" wx:if="{{isOfflineStore}}">
+        <shopBarWithCart bindupdate="onCartListUpdate" id="shopBarWithCart" isSearchPage="{{true}}"></shopBarWithCart>
+    </view>
+    <view class="wrap-backtop" style="opacity:{{showTopComp?100:0}}">
+        <backToTop></backToTop>
+    </view>
+</view>
+<skuPop bindclose="onSkuDialogClose" bindreload="onSkuPopLoadProduct" bindupdate="onSkuDialogUpdate" productId="{{sku.productId}}" productSkus="{{sku.productSkus}}" selectedSku="{{sku.selectedSku}}" show="{{sku.skuPopOpen}}" title="{{sku.title}}" wx:if="{{isOfflineStore}}"></skuPop>

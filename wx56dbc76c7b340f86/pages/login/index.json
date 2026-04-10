@@ -1,0 +1,15 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "hna-button": "components/hnaButton/hnaButton",
+    "van-checkbox": "../../miniprogram_npm/vant-weapp/checkbox/index",
+    "dialog": "../../components/dialog/dialog",
+    "navigationBar": "components/navigationBar/index",
+    "privacy-popup": "components/privacy/privacyPopup",
+    "risk-control": "components/riskControl/index"
+  },
+  "navigationBarBackgroundColor": "#f4f4f4",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#f4f4f4",
+  "backgroundTextStyle": "light"
+}

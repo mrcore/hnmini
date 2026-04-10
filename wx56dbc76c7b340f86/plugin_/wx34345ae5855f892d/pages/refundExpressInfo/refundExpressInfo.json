@@ -1,0 +1,14 @@
+{
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "",
+  "backgroundColor": "#FFFFFF",
+  "navigationStyle": "custom",
+  "backgroundColorTop": "#FFFFFF",
+  "backgroundColorBottom": "#FFFFFF",
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar",
+    "mp-searchbar": "../../components/searchBar/searchBar",
+    "dialog": "../../components/dialog/dialog"
+  }
+}

@@ -1,0 +1,3 @@
+Object.defineProperty(exports, "__esModule", {
+  value: !0
+}), exports.clickStreamReportCgis = exports.ignoreList = exports.ignoreReportCgi = exports.cacheList = void 0, exports.cacheList = ["GetUserCenter", "GetShopCenter", "GetShopCat", "GetAllDeliveryCompany", "GetAddressInfoOfUserCenter"], exports.ignoreReportCgi = ["WxaProductCommReport", "ReportClickStream", "GetPluginVerInfo"], exports.ignoreList = ["GetKFInfo", "AsyncRefreshUserPos", "GetPayScorePermissionsStatus", "GetServerEnv", "GetAfterSaleHistory", "GetUploadTempImgAuth"], exports.clickStreamReportCgis = ["ReportGuideTicketClick", "GetProduct", "GenOrder", "SubmitOrder", "GetProductHalfPage"];

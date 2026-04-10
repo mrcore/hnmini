@@ -1,0 +1,32 @@
+.retry-box {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-box-align: center;
+    -webkit-box-pack: center;
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-justify-content: center;
+    justify-content: center
+}
+
+.retry-icon {
+    background-color: rgba(0,0,0,.03);
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='24' height='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7.622 1.748c4.505-1.97 9.946-.842 13.267 3.115 4.037 4.812 3.41 11.985-1.4 16.023l-.004-.005-1.94-5.9a.487.487 0 0 1 .836-.466l2.194 2.615A9.754 9.754 0 0 0 8.489 3.146l-.867-1.398zM4.86 3.464l.004.005 1.94 5.9a.487.487 0 0 1-.836.466L3.775 7.22a9.754 9.754 0 0 0 12.086 13.984l.867 1.398c-4.505 1.97-9.946.842-13.267-3.115-4.037-4.812-3.41-11.985 1.4-16.023z' fill='%23000' opacity='.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: 48rpx 48rpx;
+    border-radius: 50%;
+    height: 112rpx;
+    width: 112rpx
+}
+
+.retry-tips {
+    color: var(--weui-FG-2);
+    font-size: 24rpx;
+    margin-top: 16rpx
+}

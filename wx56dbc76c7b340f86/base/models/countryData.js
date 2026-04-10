@@ -1,0 +1,2006 @@
+Object.defineProperty(exports, "__esModule", {
+  value: !0
+}), exports.default = void 0;
+var e = [{
+  areaCode: "355",
+  code: "AL",
+  pinyin: "aerbaniya",
+  shortCut: "aebny",
+  name: "阿尔巴尼亚",
+  weight: 0,
+  nameEn: "Albania",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "213",
+  code: "DZ",
+  pinyin: "aerjiliya",
+  shortCut: "aejly",
+  name: "阿尔及利亚",
+  weight: 0,
+  nameEn: "Algeria",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "93",
+  code: "AF",
+  pinyin: "afuhan",
+  shortCut: "afh",
+  name: "阿富汗",
+  weight: 0,
+  nameEn: "Afghanistan",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "54",
+  code: "AR",
+  pinyin: "agenting",
+  shortCut: "agt",
+  name: "阿根廷",
+  weight: 0,
+  nameEn: "Argentina",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "971",
+  code: "AE",
+  pinyin: "alabolianheqiuzhangguo",
+  shortCut: "alblhqzg",
+  name: "阿拉伯联合酋长国",
+  weight: 0,
+  nameEn: "United Arab Emirates",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "297",
+  code: "AW",
+  pinyin: "alubadao",
+  shortCut: "albd",
+  name: "阿鲁巴岛",
+  weight: 0,
+  nameEn: "Aruba",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "968",
+  code: "OM",
+  pinyin: "aman",
+  shortCut: "am",
+  name: "阿曼",
+  weight: 0,
+  nameEn: "Oman",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "994",
+  code: "AZ",
+  pinyin: "asaibaijiang",
+  shortCut: "asbj",
+  name: "阿塞拜疆",
+  weight: 0,
+  nameEn: "Azerbaijan",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "353",
+  code: "IE",
+  pinyin: "aierlan",
+  shortCut: "ael",
+  name: "爱尔兰",
+  weight: 0,
+  nameEn: "Ireland",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "20",
+  code: "EG",
+  pinyin: "aiji",
+  shortCut: "aj",
+  name: "埃及",
+  weight: 0,
+  nameEn: "Egypt",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "251",
+  code: "ET",
+  pinyin: "aisaiebiya",
+  shortCut: "aseby",
+  name: "埃塞俄比亚",
+  weight: 0,
+  nameEn: "Ethiopia",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "372",
+  code: "EE",
+  pinyin: "aishaniya",
+  shortCut: "asny",
+  name: "爱沙尼亚",
+  weight: 0,
+  nameEn: "Estonia",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "244",
+  code: "AO",
+  pinyin: "angela",
+  shortCut: "agl",
+  name: "安哥拉",
+  weight: 0,
+  nameEn: "Angola",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "1264",
+  code: "AI",
+  pinyin: "anguila",
+  shortCut: "agl",
+  name: "安圭拉",
+  weight: 0,
+  nameEn: "Anguilla",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "1268",
+  code: "AG",
+  pinyin: "antiguahebabuda",
+  shortCut: "atghbbd",
+  name: "安提瓜和巴布达",
+  weight: 0,
+  nameEn: "Antigua and Barbuda",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "61",
+  code: "AU",
+  pinyin: "aodaliya",
+  shortCut: "adly",
+  name: "澳大利亚",
+  weight: 0,
+  nameEn: "Australia",
+  hot: 0,
+  order: 2
+}, {
+  areaCode: "43",
+  code: "AT",
+  pinyin: "aodili",
+  shortCut: "adl",
+  name: "奥地利",
+  weight: 0,
+  nameEn: "Austria",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "853",
+  code: "MO",
+  pinyin: "aomen",
+  shortCut: "am",
+  name: "澳门地区",
+  weight: 0,
+  nameEn: "Macau",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "1809",
+  code: "BB",
+  pinyin: "babaduosi",
+  shortCut: "bbds",
+  name: "巴巴多斯",
+  weight: 0,
+  nameEn: "Barbados",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "675",
+  code: "PG",
+  pinyin: "babuyaxinjinaya",
+  shortCut: "bbyxjny",
+  name: "巴布亚新几内亚",
+  weight: 0,
+  nameEn: "Papua New Guinea",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "1809",
+  code: "BS",
+  pinyin: "bahama",
+  shortCut: "bhm",
+  name: "巴哈马",
+  weight: 0,
+  nameEn: "Bahamas",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "92",
+  code: "PK",
+  pinyin: "bajisitan",
+  shortCut: "bjst",
+  name: "巴基斯坦",
+  weight: 0,
+  nameEn: "Pakistan",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "595",
+  code: "PY",
+  pinyin: "balagui",
+  shortCut: "blg",
+  name: "巴拉圭",
+  weight: 0,
+  nameEn: "Paraguay",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "970",
+  code: "PS",
+  pinyin: "balesitan",
+  shortCut: "blst",
+  name: "巴勒斯坦",
+  weight: 0,
+  nameEn: "Palestine",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "973",
+  code: "BH",
+  pinyin: "balin",
+  shortCut: "bl",
+  name: "巴林",
+  weight: 0,
+  nameEn: "Bahrain",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "507",
+  code: "PA",
+  pinyin: "banama",
+  shortCut: "bnm",
+  name: "巴拿马",
+  weight: 0,
+  nameEn: "Panama",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "55",
+  code: "BR",
+  pinyin: "baxi",
+  shortCut: "bx",
+  name: "巴西",
+  weight: 0,
+  nameEn: "Brazil",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "375",
+  code: "BY",
+  pinyin: "baieluosi",
+  shortCut: "bels",
+  name: "白俄罗斯",
+  weight: 0,
+  nameEn: "Belarus",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "1441",
+  code: "BM",
+  pinyin: "baimuda",
+  shortCut: "bmd",
+  name: "百慕大",
+  weight: 0,
+  nameEn: "Bermuda",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "359",
+  code: "BG",
+  pinyin: "baojialiya",
+  shortCut: "bjly",
+  name: "保加利亚",
+  weight: 0,
+  nameEn: "Bulgaria",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "229",
+  code: "BJ",
+  pinyin: "beining",
+  shortCut: "bn",
+  name: "贝宁",
+  weight: 0,
+  nameEn: "Benin",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "32",
+  code: "BE",
+  pinyin: "bilishi",
+  shortCut: "bls",
+  name: "比利时",
+  weight: 0,
+  nameEn: "Belgium",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "51",
+  code: "PE",
+  pinyin: "bilu",
+  shortCut: "bl",
+  name: "秘鲁",
+  weight: 0,
+  nameEn: "Peru",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "354",
+  code: "IS",
+  pinyin: "bingdao",
+  shortCut: "bd",
+  name: "冰岛",
+  weight: 0,
+  nameEn: "Iceland",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "267",
+  code: "BW",
+  pinyin: "bociwana",
+  shortCut: "bcwn",
+  name: "博茨瓦纳",
+  weight: 0,
+  nameEn: "Botswana",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "1809",
+  code: "PR",
+  pinyin: "boduolige",
+  shortCut: "bdlg",
+  name: "波多黎各",
+  weight: 0,
+  nameEn: "Puerto Rico",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "48",
+  code: "PL",
+  pinyin: "bolan",
+  shortCut: "bl",
+  name: "波兰",
+  weight: 0,
+  nameEn: "Poland",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "591",
+  code: "BO",
+  pinyin: "boliweiya",
+  shortCut: "blwy",
+  name: "玻利维亚",
+  weight: 0,
+  nameEn: "Bolivia",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "501",
+  code: "BZ",
+  pinyin: "bolizi",
+  shortCut: "blz",
+  name: "伯利兹",
+  weight: 0,
+  nameEn: "Belize",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "975",
+  code: "BT",
+  pinyin: "budan",
+  shortCut: "bd",
+  name: "不丹",
+  weight: 0,
+  nameEn: "Bhutan",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "226",
+  code: "BF",
+  pinyin: "bujilafasuo",
+  shortCut: "bjlfs",
+  name: "布基纳法索",
+  weight: 0,
+  nameEn: "Burkina Faso",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "257",
+  code: "BI",
+  pinyin: "bulongdi",
+  shortCut: "bld",
+  name: "布隆迪",
+  weight: 0,
+  nameEn: "Burundi",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "850",
+  code: "KD",
+  pinyin: "chaoxian",
+  shortCut: "cx",
+  name: "朝鲜",
+  weight: 0,
+  nameEn: "Korea (North)",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "240",
+  code: "GQ",
+  pinyin: "chidaojinaya",
+  shortCut: "cdjny",
+  name: "赤道几内亚",
+  weight: 0,
+  nameEn: "Equatorial Guinea",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "45",
+  code: "DK",
+  pinyin: "danmai",
+  shortCut: "dm",
+  name: "丹麦",
+  weight: 0,
+  nameEn: "Denmark",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "349",
+  code: "DE",
+  pinyin: "deguo",
+  shortCut: "dg",
+  name: "德国",
+  weight: 0,
+  nameEn: "Germany",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "670",
+  code: "TL",
+  pinyin: "dongdiwen",
+  shortCut: "dd",
+  name: "东帝汶",
+  weight: 0,
+  nameEn: "East Timor",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "228",
+  code: "TG",
+  pinyin: "duoge",
+  shortCut: "dg",
+  name: "多哥",
+  weight: 0,
+  nameEn: "Togo",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "593",
+  code: "EC",
+  pinyin: "eguaduoer",
+  shortCut: "egde",
+  name: "厄瓜多尔",
+  weight: 0,
+  nameEn: "Ecuador",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "7",
+  code: "RU",
+  pinyin: "eluosi",
+  shortCut: "els",
+  name: "俄罗斯",
+  weight: 0,
+  nameEn: "Russian Federation",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "33",
+  code: "FR",
+  pinyin: "faguo",
+  shortCut: "fg",
+  name: "法国",
+  weight: 0,
+  nameEn: "France",
+  hot: 0,
+  order: 3
+}, {
+  areaCode: "298",
+  code: "FO",
+  pinyin: "faluoqundao",
+  shortCut: "flqd",
+  name: "法罗群岛",
+  weight: 0,
+  nameEn: "Faroe Islands",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "594",
+  code: "GF",
+  pinyin: "fazhuguiyana",
+  shortCut: "fsgyn",
+  name: "法属圭亚那",
+  weight: 0,
+  nameEn: "Franch Guiana",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "379",
+  code: "VA",
+  pinyin: "fandigang",
+  shortCut: "fdg",
+  name: "梵蒂冈",
+  weight: 0,
+  nameEn: "Vatican City",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "679",
+  code: "FJ",
+  pinyin: "feiji",
+  shortCut: "fj",
+  name: "斐济",
+  weight: 0,
+  nameEn: "Fiji",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "63",
+  code: "PH",
+  pinyin: "feilvbin",
+  shortCut: "flb",
+  name: "菲律宾",
+  weight: 0,
+  nameEn: "Philippines",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "358",
+  code: "FI",
+  pinyin: "fenlan",
+  shortCut: "fl",
+  name: "芬兰",
+  weight: 0,
+  nameEn: "Finland",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "238",
+  code: "CV",
+  pinyin: "fodejiao",
+  shortCut: "fdj",
+  name: "佛得角",
+  weight: 0,
+  nameEn: "Cape Verde",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "220",
+  code: "GM",
+  pinyin: "gangbiya",
+  shortCut: "gby",
+  name: "冈比亚",
+  weight: 0,
+  nameEn: "Gambia",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "242",
+  code: "CG",
+  pinyin: "gangguo",
+  shortCut: "gg",
+  name: "刚果",
+  weight: 0,
+  nameEn: "Congo",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "1473",
+  code: "GD",
+  pinyin: "gelinnada",
+  shortCut: "glnd",
+  name: "格林纳达",
+  weight: 0,
+  nameEn: "Grenada",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "299",
+  code: "GL",
+  pinyin: "gelinglandao",
+  shortCut: "glld",
+  name: "格陵兰岛",
+  weight: 0,
+  nameEn: "Greenland",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "995",
+  code: "GE",
+  pinyin: "gelujiya",
+  shortCut: "gljy",
+  name: "格鲁吉亚",
+  weight: 0,
+  nameEn: "Georgia",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "57",
+  code: "CO",
+  pinyin: "gelunbiya",
+  shortCut: "glby",
+  name: "哥伦比亚",
+  weight: 0,
+  nameEn: "Colombia",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "506",
+  code: "CR",
+  pinyin: "gesidalijia",
+  shortCut: "gsdlj",
+  name: "哥斯达黎加",
+  weight: 0,
+  nameEn: "Costa Rica",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "53",
+  code: "CU",
+  pinyin: "guba",
+  shortCut: "gb",
+  name: "古巴",
+  weight: 0,
+  nameEn: "Cuba",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "671",
+  code: "GU",
+  pinyin: "guandao",
+  shortCut: "gd",
+  name: "关岛",
+  weight: 0,
+  nameEn: "Guam",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "592",
+  code: "GY",
+  pinyin: "guiyana",
+  shortCut: "gyn",
+  name: "圭亚那",
+  weight: 0,
+  nameEn: "Guyana",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "509",
+  code: "HT",
+  pinyin: "haidi",
+  shortCut: "hd",
+  name: "海地",
+  weight: 0,
+  nameEn: "Haiti",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "82",
+  code: "KR",
+  pinyin: "hanguo",
+  shortCut: "hg",
+  name: "韩国",
+  weight: 0,
+  nameEn: "Korea (South)",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "31",
+  code: "NL",
+  pinyin: "helan",
+  shortCut: "hl",
+  name: "荷兰",
+  weight: 0,
+  nameEn: "Netherlands",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "382",
+  code: "ME",
+  pinyin: "heishan",
+  shortCut: "hs",
+  name: "黑山",
+  weight: 0,
+  nameEn: "Montenegro",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "504",
+  code: "HN",
+  pinyin: "hongdoulasi",
+  shortCut: "hdls",
+  name: "洪都拉斯",
+  weight: 0,
+  nameEn: "Honduras",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "253",
+  code: "DJ",
+  pinyin: "jibuti",
+  shortCut: "jbt",
+  name: "吉布提",
+  weight: 0,
+  nameEn: "Djibouti",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "996",
+  code: "KG",
+  pinyin: "jierjisisitan",
+  shortCut: "jejsst",
+  name: "吉尔吉斯斯坦",
+  weight: 0,
+  nameEn: "Kyrgyzstan",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "686",
+  code: "KI",
+  pinyin: "jilibasi",
+  shortCut: "jlbs",
+  name: "基里巴斯",
+  weight: 0,
+  nameEn: "Kiribati",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "224",
+  code: "GN",
+  pinyin: "jinaya",
+  shortCut: "jny",
+  name: "几内亚",
+  weight: 0,
+  nameEn: "Guinea",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "245",
+  code: "GW",
+  pinyin: "jinayabishao",
+  shortCut: "jnybs",
+  name: "几内亚比绍",
+  weight: 0,
+  nameEn: "Guinea-Bissau",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "233",
+  code: "GH",
+  pinyin: "jiana",
+  shortCut: "jn",
+  name: "加纳",
+  weight: 0,
+  nameEn: "Ghana",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "1",
+  code: "CA",
+  pinyin: "jianada",
+  shortCut: "jnd",
+  name: "加拿大",
+  weight: 0,
+  nameEn: "Canada",
+  hot: 1,
+  order: 6
+}, {
+  areaCode: "241",
+  code: "GA",
+  pinyin: "jiapeng",
+  shortCut: "jp",
+  name: "加蓬",
+  weight: 0,
+  nameEn: "Gabon",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "855",
+  code: "KH",
+  pinyin: "jianpuzhai",
+  shortCut: "jbz",
+  name: "柬埔寨",
+  weight: 0,
+  nameEn: "Cambodia",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "263",
+  code: "ZW",
+  pinyin: "jinbabuwei",
+  shortCut: "jbbw",
+  name: "津巴布韦",
+  weight: 0,
+  nameEn: "Zimbabwe",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "237",
+  code: "CM",
+  pinyin: "kamailong",
+  shortCut: "kml",
+  name: "喀麦隆",
+  weight: 0,
+  nameEn: "Cameroon",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "974",
+  code: "QA",
+  pinyin: "kataer",
+  shortCut: "kte",
+  name: "卡塔尔",
+  weight: 0,
+  nameEn: "Qatar",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "385",
+  code: "HR",
+  pinyin: "keluodiya",
+  shortCut: "kldy",
+  name: "克罗地亚",
+  weight: 0,
+  nameEn: "Croatia",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "269",
+  code: "KM",
+  pinyin: "kemoluo",
+  shortCut: "kml",
+  name: "科摩罗",
+  weight: 0,
+  nameEn: "Comoros",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "225",
+  code: "CI",
+  pinyin: "ketediwa",
+  shortCut: "ktdw",
+  name: "科特迪瓦",
+  weight: 0,
+  nameEn: "Cote D'Ivoire",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "965",
+  code: "KW",
+  pinyin: "keweite",
+  shortCut: "kwt",
+  name: "科威特",
+  weight: 0,
+  nameEn: "Kuwait",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "254",
+  code: "KE",
+  pinyin: "kenniya",
+  shortCut: "kny",
+  name: "肯尼亚",
+  weight: 0,
+  nameEn: "Kenya",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "682",
+  code: "CK",
+  pinyin: "kekequndao",
+  shortCut: "kkqd",
+  name: "库克群岛",
+  weight: 0,
+  nameEn: "Cook Island",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "371",
+  code: "LV",
+  pinyin: "latuoweiya",
+  shortCut: "ltwy",
+  name: "拉脱维亚",
+  weight: 0,
+  nameEn: "Latvia",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "266",
+  code: "LS",
+  pinyin: "laisuotuo",
+  shortCut: "lst",
+  name: "莱索托",
+  weight: 0,
+  nameEn: "Lesotho",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "856",
+  code: "LO",
+  pinyin: "laowo",
+  shortCut: "lw",
+  name: "老挝",
+  weight: 0,
+  nameEn: "Laos",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "961",
+  code: "LB",
+  pinyin: "libanen",
+  shortCut: "lbn",
+  name: "黎巴嫩",
+  weight: 0,
+  nameEn: "Lebanon",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "231",
+  code: "LR",
+  pinyin: "libiliya",
+  shortCut: "lbly",
+  name: "利比里亚",
+  weight: 0,
+  nameEn: "Liberia",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "218",
+  code: "LY",
+  pinyin: "libiya",
+  shortCut: "lby",
+  name: "利比亚",
+  weight: 0,
+  nameEn: "Libya",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "370",
+  code: "LT",
+  pinyin: "litaowan",
+  shortCut: "ltw",
+  name: "立陶宛",
+  weight: 0,
+  nameEn: "Lithuania",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "423",
+  code: "LI",
+  pinyin: "liezhidunshideng",
+  shortCut: "lzdsd",
+  name: "列支敦士登",
+  weight: 0,
+  nameEn: "Liechtenstein",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "262",
+  code: "RE",
+  pinyin: "liuniwangdao",
+  shortCut: "lnwd",
+  name: "留尼旺岛",
+  weight: 0,
+  nameEn: "Reunion",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "352",
+  code: "LU",
+  pinyin: "lusenbao",
+  shortCut: "lsb",
+  name: "卢森堡",
+  weight: 0,
+  nameEn: "Luxembourg",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "250",
+  code: "RW",
+  pinyin: "luwangda",
+  shortCut: "lwd",
+  name: "卢旺达",
+  weight: 0,
+  nameEn: "Rwanda",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "40",
+  code: "RO",
+  pinyin: "luomaniya",
+  shortCut: "lmny",
+  name: "罗马尼亚",
+  weight: 0,
+  nameEn: "Romania",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "261",
+  code: "MG",
+  pinyin: "madajiasijia",
+  shortCut: "mdjsj",
+  name: "马达加斯加",
+  weight: 0,
+  nameEn: "Madagascar",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "441624",
+  code: "IM",
+  pinyin: "maendao",
+  shortCut: "med",
+  name: "马恩岛",
+  weight: 0,
+  nameEn: "Isle of Man",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "960",
+  code: "MV",
+  pinyin: "maerdaifu",
+  shortCut: "medf",
+  name: "马尔代夫",
+  weight: 0,
+  nameEn: "Maldives",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "356",
+  code: "MT",
+  pinyin: "maerta",
+  shortCut: "met",
+  name: "马耳他",
+  weight: 0,
+  nameEn: "Malta",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "265",
+  code: "MW",
+  pinyin: "malawei",
+  shortCut: "mlw",
+  name: "马拉维",
+  weight: 0,
+  nameEn: "Malawi",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "60",
+  code: "MY",
+  pinyin: "malaixiya",
+  shortCut: "mlxy",
+  name: "马来西亚",
+  weight: 0,
+  nameEn: "Malaysia",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "223",
+  code: "ML",
+  pinyin: "mali",
+  shortCut: "ml",
+  name: "马里",
+  weight: 0,
+  nameEn: "Mali",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "389",
+  code: "MK",
+  pinyin: "maqidun",
+  shortCut: "mqd",
+  name: "马其顿",
+  weight: 0,
+  nameEn: "Macedonia",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "596",
+  code: "MQ",
+  pinyin: "matinike",
+  shortCut: "mtnk",
+  name: "马提尼克",
+  weight: 0,
+  nameEn: "Martinique",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "230",
+  code: "MU",
+  pinyin: "maoliqiusi",
+  shortCut: "mlqs",
+  name: "毛里求斯",
+  weight: 0,
+  nameEn: "Mauritius",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "222",
+  code: "MR",
+  pinyin: "maolitaniya",
+  shortCut: "mltny",
+  name: "毛里塔尼亚",
+  weight: 0,
+  nameEn: "Mauritania",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "1",
+  code: "US",
+  pinyin: "meiguo",
+  shortCut: "mg",
+  name: "美国",
+  weight: 0,
+  nameEn: "United States",
+  hot: 1,
+  order: 4
+}, {
+  areaCode: "976",
+  code: "MN",
+  pinyin: "menggu",
+  shortCut: "mg",
+  name: "蒙古",
+  weight: 0,
+  nameEn: "Mongolia",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "880",
+  code: "BD",
+  pinyin: "mengjialaguo",
+  shortCut: "mjlg",
+  name: "孟加拉国",
+  weight: 0,
+  nameEn: "Bangladesh",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "1664",
+  code: "MS",
+  pinyin: "mengtesailate",
+  shortCut: "mtslt",
+  name: "蒙特塞拉特",
+  weight: 0,
+  nameEn: "Montserrat",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "95",
+  code: "MM",
+  pinyin: "miandian",
+  shortCut: "md",
+  name: "缅甸",
+  weight: 0,
+  nameEn: "Myanmar",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "373",
+  code: "MD",
+  pinyin: "moerduowa",
+  shortCut: "medw",
+  name: "摩尔多瓦",
+  weight: 0,
+  nameEn: "Moldova",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "210",
+  code: "MA",
+  pinyin: "moluoge",
+  shortCut: "mlg",
+  name: "摩洛哥",
+  weight: 0,
+  nameEn: "Morocco",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "377",
+  code: "MC",
+  pinyin: "monage",
+  shortCut: "mng",
+  name: "摩纳哥",
+  weight: 0,
+  nameEn: "Monaco",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "258",
+  code: "MZ",
+  pinyin: "mosangbike",
+  shortCut: "msbk",
+  name: "莫桑比克",
+  weight: 0,
+  nameEn: "Mozambique",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "52",
+  code: "MX",
+  pinyin: "moxige",
+  shortCut: "mxg",
+  name: "墨西哥",
+  weight: 0,
+  nameEn: "Mexico",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "264",
+  code: "NA",
+  pinyin: "namibiya",
+  shortCut: "nmby",
+  name: "纳米比亚",
+  weight: 0,
+  nameEn: "Namibia",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "27",
+  code: "ZA",
+  pinyin: "nanfei",
+  shortCut: "nf",
+  name: "南非",
+  weight: 0,
+  nameEn: "South Africa",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "674",
+  code: "NR",
+  pinyin: "naolu",
+  shortCut: "nl",
+  name: "瑙鲁",
+  weight: 0,
+  nameEn: "Nauru",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "977",
+  code: "NP",
+  pinyin: "niboer",
+  shortCut: "nbe",
+  name: "尼泊尔",
+  weight: 0,
+  nameEn: "Nepal",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "505",
+  code: "NI",
+  pinyin: "nijialagua",
+  shortCut: "njlg",
+  name: "尼加拉瓜",
+  weight: 0,
+  nameEn: "Nicaragua",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "227",
+  code: "NE",
+  pinyin: "nirier",
+  shortCut: "nre",
+  name: "尼日尔",
+  weight: 0,
+  nameEn: "Niger",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "234",
+  code: "NG",
+  pinyin: "niriliya",
+  shortCut: "nrly",
+  name: "尼日利亚",
+  weight: 0,
+  nameEn: "Nigeria",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "683",
+  code: "NU",
+  pinyin: "niuaidao",
+  shortCut: "nad",
+  name: "纽埃岛",
+  weight: 0,
+  nameEn: "Niue",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "6723",
+  code: "NF",
+  pinyin: "nuofukedao",
+  shortCut: "nfkd",
+  name: "诺福克岛",
+  weight: 0,
+  nameEn: "Norfolk Island",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "47",
+  code: "NO",
+  pinyin: "nuowei",
+  shortCut: "nw",
+  name: "挪威",
+  weight: 0,
+  nameEn: "Norway",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "680",
+  code: "PW",
+  pinyin: "palao",
+  shortCut: "pl",
+  name: "帕劳",
+  weight: 0,
+  nameEn: "Palau",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "239",
+  code: "ST",
+  pinyin: "pulinxibi",
+  shortCut: "plxb",
+  name: "普林西比",
+  weight: 0,
+  nameEn: "Sao Tome and Principe",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "351",
+  code: "PT",
+  pinyin: "putaoya",
+  shortCut: "pty",
+  name: "葡萄牙",
+  weight: 0,
+  nameEn: "Portugal",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "81",
+  code: "JP",
+  pinyin: "riben",
+  shortCut: "rb",
+  name: "日本",
+  weight: 0,
+  nameEn: "Japan",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "46",
+  code: "SE",
+  pinyin: "ruidian",
+  shortCut: "rd",
+  name: "瑞典",
+  weight: 0,
+  nameEn: "Sweden",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "41",
+  code: "CH",
+  pinyin: "ruishi",
+  shortCut: "rs",
+  name: "瑞士",
+  weight: 0,
+  nameEn: "Switzerland",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "503",
+  code: "SV",
+  pinyin: "saerwaduo",
+  shortCut: "sewd",
+  name: "萨尔瓦多",
+  weight: 0,
+  nameEn: "El Salvador",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "381",
+  code: "RS",
+  pinyin: "saierweiya",
+  shortCut: "sewy",
+  name: "塞尔维亚",
+  weight: 0,
+  nameEn: "Serbia",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "232",
+  code: "SL",
+  pinyin: "sailaliang",
+  shortCut: "slla",
+  name: "塞拉利昂",
+  weight: 0,
+  nameEn: "Sierra Leone",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "221",
+  code: "SN",
+  pinyin: "sainajiaer",
+  shortCut: "snje",
+  name: "塞内加尔",
+  weight: 0,
+  nameEn: "Senegal",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "357",
+  code: "CY",
+  pinyin: "saipulusi",
+  shortCut: "spls",
+  name: "塞浦路斯",
+  weight: 0,
+  nameEn: "Cyprus",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "248",
+  code: "SC",
+  pinyin: "saisheer",
+  shortCut: "sse",
+  name: "塞舌尔",
+  weight: 0,
+  nameEn: "Seychelles",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "966",
+  code: "SA",
+  pinyin: "shatealabo",
+  shortCut: "stalb",
+  name: "沙特阿拉伯",
+  weight: 0,
+  nameEn: "Saudi Arabia",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "6724",
+  code: "CX",
+  pinyin: "shengdandao",
+  shortCut: "sdd",
+  name: "圣诞岛",
+  weight: 0,
+  nameEn: "Christmas Islands",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "290",
+  code: "SH",
+  pinyin: "shenghelena",
+  shortCut: "shln",
+  name: "圣赫勒拿",
+  weight: 0,
+  nameEn: "Saint Helena",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "1809",
+  code: "LC",
+  pinyin: "shengluxiya",
+  shortCut: "slxy",
+  name: "圣卢西亚",
+  weight: 0,
+  nameEn: "Saint Lucia",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "378",
+  code: "SM",
+  pinyin: "shengmalinuo",
+  shortCut: "smln",
+  name: "圣马力诺",
+  weight: 0,
+  nameEn: "San Marino",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "94",
+  code: "LK",
+  pinyin: "sililanka",
+  shortCut: "sllk",
+  name: "斯里兰卡",
+  weight: 0,
+  nameEn: "Sri Lanka",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "386",
+  code: "SI",
+  pinyin: "siluowenniya",
+  shortCut: "slwny",
+  name: "斯洛文尼亚",
+  weight: 0,
+  nameEn: "Slovenia",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "268",
+  code: "SZ",
+  pinyin: "siweishilan",
+  shortCut: "swsl",
+  name: "斯威士兰",
+  weight: 0,
+  nameEn: "Swaziland",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "249",
+  code: "SD",
+  pinyin: "sudan",
+  shortCut: "sd",
+  name: "苏丹",
+  weight: 0,
+  nameEn: "Sudan",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "597",
+  code: "SR",
+  pinyin: "sulinan",
+  shortCut: "sln",
+  name: "苏里南",
+  weight: 0,
+  nameEn: "Suriname",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "677",
+  code: "SB",
+  pinyin: "suoluomenqundao",
+  shortCut: "slmqd",
+  name: "所罗门群岛",
+  weight: 0,
+  nameEn: "Solomon Islands",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "252",
+  code: "SO",
+  pinyin: "suomali",
+  shortCut: "sml",
+  name: "索马里",
+  weight: 0,
+  nameEn: "Somalia",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "992",
+  code: "TJ",
+  pinyin: "tajikesitan",
+  shortCut: "tjkst",
+  name: "塔吉克斯坦",
+  weight: 0,
+  nameEn: "Tajikistan",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "66",
+  code: "TH",
+  pinyin: "taiguo",
+  shortCut: "tg",
+  name: "泰国",
+  weight: 0,
+  nameEn: "Thailand",
+  hot: 1,
+  order: 5
+}, {
+  areaCode: "886",
+  code: "TW",
+  pinyin: "taiwan",
+  shortCut: "tw",
+  name: "台湾地区",
+  weight: 0,
+  nameEn: "Taiwan",
+  hot: 1,
+  order: 3
+}, {
+  areaCode: "255",
+  code: "TZ",
+  pinyin: "tansangniya",
+  shortCut: "tsny",
+  name: "坦桑尼亚",
+  weight: 0,
+  nameEn: "Tanzania",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "676",
+  code: "TO",
+  pinyin: "tangjia",
+  shortCut: "tj",
+  name: "汤加",
+  weight: 0,
+  nameEn: "Tonga",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "90",
+  code: "TR",
+  pinyin: "tuerqi",
+  shortCut: "teq",
+  name: "土耳其",
+  weight: 0,
+  nameEn: "Turkey",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "993",
+  code: "TM",
+  pinyin: "tukumansitan",
+  shortCut: "tkmst",
+  name: "土库曼斯坦",
+  weight: 0,
+  nameEn: "Turkmenistan",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "216",
+  code: "TN",
+  pinyin: "tunisi",
+  shortCut: "tns",
+  name: "突尼斯",
+  weight: 0,
+  nameEn: "Tunisia",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "688",
+  code: "TV",
+  pinyin: "tuwalu",
+  shortCut: "twl",
+  name: "图瓦卢",
+  weight: 0,
+  nameEn: "Tuvalu",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "678",
+  code: "VU",
+  pinyin: "wanuatu",
+  shortCut: "wnat",
+  name: "瓦努阿图",
+  weight: 0,
+  nameEn: "Vanuatu",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "502",
+  code: "GT",
+  pinyin: "weidimala",
+  shortCut: "wdml",
+  name: "危地马拉",
+  weight: 0,
+  nameEn: "Guatemala",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "58",
+  code: "VE",
+  pinyin: "weinaruila",
+  shortCut: "wnrl",
+  name: "委内瑞拉",
+  weight: 0,
+  nameEn: "Venezuela",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "673",
+  code: "BN",
+  pinyin: "wenlai",
+  shortCut: "wl",
+  name: "文莱",
+  weight: 0,
+  nameEn: "Brunei",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "256",
+  code: "UG",
+  pinyin: "wuganda",
+  shortCut: "wgd",
+  name: "乌干达",
+  weight: 0,
+  nameEn: "Uganda",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "380",
+  code: "UA",
+  pinyin: "wukelan",
+  shortCut: "wkl",
+  name: "乌克兰",
+  weight: 0,
+  nameEn: "Ukraine",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "598",
+  code: "UY",
+  pinyin: "wulagui",
+  shortCut: "wlg",
+  name: "乌拉圭",
+  weight: 0,
+  nameEn: "Uruguay",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "998",
+  code: "UZ",
+  pinyin: "wuzibiekesitan",
+  shortCut: "wzbkst",
+  name: "乌兹别克斯坦",
+  weight: 0,
+  nameEn: "Uzbekistan",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "34",
+  code: "ES",
+  pinyin: "xibanya",
+  shortCut: "xby",
+  name: "西班牙",
+  weight: 0,
+  nameEn: "Spain",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "30",
+  code: "GR",
+  pinyin: "xila",
+  shortCut: "xl",
+  name: "希腊",
+  weight: 0,
+  nameEn: "Greece",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "852",
+  code: "HK",
+  pinyin: "xianggang",
+  shortCut: "xg",
+  name: "香港地区",
+  weight: 0,
+  nameEn: "Hong Kong",
+  hot: 1,
+  order: 2
+}, {
+  areaCode: "65",
+  code: "SG",
+  pinyin: "xinjiapo",
+  shortCut: "xjp",
+  name: "新加坡",
+  weight: 0,
+  nameEn: "Singapore",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "64",
+  code: "NZ",
+  pinyin: "xinxilan",
+  shortCut: "xxl",
+  name: "新西兰",
+  weight: 0,
+  nameEn: "New Zealand",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "36",
+  code: "HU",
+  pinyin: "xiongyali",
+  shortCut: "xyl",
+  name: "匈牙利",
+  weight: 0,
+  nameEn: "Hungary",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "963",
+  code: "SY",
+  pinyin: "xuliya",
+  shortCut: "xly",
+  name: "叙利亚",
+  weight: 0,
+  nameEn: "Syria",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "1809",
+  code: "JM",
+  pinyin: "yamaijia",
+  shortCut: "ymj",
+  name: "牙买加",
+  weight: 0,
+  nameEn: "Jamaica",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "374",
+  code: "AM",
+  pinyin: "yameiniya",
+  shortCut: "ymny",
+  name: "亚美尼亚",
+  weight: 0,
+  nameEn: "Armenia",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "967",
+  code: "YE",
+  pinyin: "yemen",
+  shortCut: "ym",
+  name: "也门",
+  weight: 0,
+  nameEn: "Yemen",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "39",
+  code: "IT",
+  pinyin: "yidali",
+  shortCut: "ydl",
+  name: "意大利",
+  weight: 0,
+  nameEn: "Italy",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "964",
+  code: "IQ",
+  pinyin: "yilake",
+  shortCut: "ylk",
+  name: "伊拉克",
+  weight: 0,
+  nameEn: "Iraq",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "98",
+  code: "IR",
+  pinyin: "yilang",
+  shortCut: "yl",
+  name: "伊朗",
+  weight: 0,
+  nameEn: "Iran",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "972",
+  code: "IL",
+  pinyin: "yiselie",
+  shortCut: "ysl",
+  name: "以色列",
+  weight: 0,
+  nameEn: "Israel",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "91",
+  code: "IN",
+  pinyin: "yindu",
+  shortCut: "yd",
+  name: "印度",
+  weight: 0,
+  nameEn: "India",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "62",
+  code: "ID",
+  pinyin: "yindunixiya",
+  shortCut: "ydnxy",
+  name: "印度尼西亚",
+  weight: 0,
+  nameEn: "Indonesia",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "44",
+  code: "UK",
+  pinyin: "yingguo",
+  shortCut: "yg",
+  name: "英国",
+  weight: 0,
+  nameEn: "United Kingdom",
+  hot: 0,
+  order: 5
+}, {
+  areaCode: "962",
+  code: "JO",
+  pinyin: "yuedan",
+  shortCut: "yd",
+  name: "约旦",
+  weight: 0,
+  nameEn: "Jordan",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "84",
+  code: "VN",
+  pinyin: "yuenan",
+  shortCut: "yn",
+  name: "越南",
+  weight: 0,
+  nameEn: "Vietnam",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "260",
+  code: "ZM",
+  pinyin: "zanbiya",
+  shortCut: "zby",
+  name: "赞比亚",
+  weight: 0,
+  nameEn: "Zambia",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "235",
+  code: "TD",
+  pinyin: "zhade",
+  shortCut: "zd",
+  name: "乍得",
+  weight: 0,
+  nameEn: "Chad",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "350",
+  code: "GI",
+  pinyin: "zhibuluotuo",
+  shortCut: "zblt",
+  name: "直布罗陀",
+  weight: 0,
+  nameEn: "Gibraltar",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "56",
+  code: "CL",
+  pinyin: "zhili",
+  shortCut: "zl",
+  name: "智利",
+  weight: 0,
+  nameEn: "Chile",
+  hot: 0,
+  order: 6
+}, {
+  areaCode: "236",
+  code: "CF",
+  pinyin: "zhongfei",
+  shortCut: "zf",
+  name: "中非",
+  weight: 0,
+  nameEn: "Central African Republic",
+  hot: 0,
+  order: 6
+}, {
+  threeCode: "AAA",
+  areaCode: "86",
+  code: "CN",
+  pinyin: "zhongguo",
+  shortCut: "zg",
+  name: "中国",
+  weight: 0,
+  nameEn: "China",
+  hot: 1,
+  order: 1
+}];
+exports.default = e;

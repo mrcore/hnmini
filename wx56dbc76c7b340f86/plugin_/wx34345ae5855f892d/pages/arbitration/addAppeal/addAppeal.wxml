@@ -1,0 +1,22 @@
+<view class="page pb-bar">
+    <navbar backgroundColor="#FFF" title="{{navbar.title}}" type="back"></navbar>
+    <view class="page__bd">
+        <view class="weui-cells weui-cells_after-title" style="margin-bottom: 12px;">
+            <view class="weui-cell bottom_line {{form.desc.errMsg?'weui-cell_warn':''}}">
+                <view class="weui-cell__bd">
+                    <textarea bindinput="onInputText" class="weui-textarea" data-name="desc" maxlength="-1" placeholder="{{formDesc}}" placeholderClass="phcolor" value="{{form.desc.value||''}}"></textarea>
+                    <view class="weui-textarea-counter">{{form.desc.value?form.desc.value.length:0}}/500</view>
+                </view>
+            </view>
+            <uploadpic bindupdate="onUpdatePicList" error="{{form.pic_url_list.errMsg}}" label="上传图片" limit="9" realAppid="{{realAppid}}"></uploadpic>
+        </view>
+        <view class="page-ft_fixed the-end">
+            <view class="page-ft__content">
+                <view class="weui-flex__item page-ft__tips">
+                    <text class="global-tips_warn" wx:if="{{submitErrMsg}}">{{submitErrMsg}}</text>
+                </view>
+                <view bindtap="onTapSubmitBtn" class="weui-btn weui-btn_primary {{submitBtnDisabled?'weui-btn_disabled':''}}" type="primary">提交</view>
+            </view>
+        </view>
+    </view>
+</view>

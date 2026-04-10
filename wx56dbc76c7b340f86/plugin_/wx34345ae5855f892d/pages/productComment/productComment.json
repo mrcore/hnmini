@@ -1,0 +1,13 @@
+{
+  "navigationBarBackgroundColor": "#EDEDED",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "",
+  "navigationStyle": "custom",
+  "backgroundColorTop": "#FFFFFF",
+  "backgroundColorBottom": "#FFFFFF",
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar",
+    "commentItem": "commentItem/commentItem",
+    "pictureDisplay": "../../components/pictureDisplay/pictureDisplay"
+  }
+}

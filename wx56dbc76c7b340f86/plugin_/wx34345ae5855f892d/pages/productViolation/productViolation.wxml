@@ -1,0 +1,2 @@
+<productViolationPage data="{{data}}" wx:if="{{type==='productViolation'}}"></productViolationPage>
+<mpClosePage data="{{data}}" wx:if="{{type==='mpClose'}}"></mpClosePage>

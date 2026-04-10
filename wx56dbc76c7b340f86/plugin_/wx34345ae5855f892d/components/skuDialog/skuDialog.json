@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {
+    "halfScreenDialog": "../halfScreenDialog/halfScreenDialog",
+    "countCtrl": "../countCtrl/countCtrl",
+    "pictureDisplay": "../pictureDisplay/pictureDisplay"
+  }
+}

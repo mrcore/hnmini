@@ -1,0 +1,11 @@
+<view class="productViolation">
+    <navigationBar bind:onTapHomeBtn="onTapHomeBtn" bindback="onTapBack" type="{{showHomeIcon?'home':'back'}}"></navigationBar>
+    <view class="productViolation_icon">
+        <view class="weui-icon-outlined-warning"></view>
+    </view>
+    <view class="productViolation_title"> 已停止访问该页面 </view>
+    <view class="productViolation_detail"> 当前小程序已关闭交易组件功能，可前往小程序主页使用其他服务。 </view>
+    <view class="productViolation_btn">
+        <button bind:tap="onTapHomeBtn" class="weui-btn weui-btn_default">返回主页</button>
+    </view>
+</view>

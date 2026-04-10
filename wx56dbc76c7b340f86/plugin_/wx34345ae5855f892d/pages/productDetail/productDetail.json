@@ -1,0 +1,28 @@
+{
+  "navigationBarBackgroundColor": "#EDEDED",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "商品详情",
+  "navigationStyle": "custom",
+  "backgroundColor": "#FFFFFF",
+  "backgroundColorTop": "#FFFFFF",
+  "backgroundColorBottom": "#FFFFFF",
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar",
+    "skuDialog": "../../components/skuDialog/skuDialog",
+    "authorizeDialog": "../../components/authorizeDialog/authorizeDialog",
+    "retry": "../../components/retry/retry",
+    "couponDialog": "../../components/couponDialog/couponDialog",
+    "insuranceDialog": "../../components/insuranceDialog/insuranceDialog",
+    "videoPicture": "../../components/videoPicture/index",
+    "shopBarWithCart": "../../components/shopBarWithCart/shopBarWithCart",
+    "countCtrl": "../../components/countCtrl/countCtrl",
+    "goodsNotFoundTip": "../../components/goodsOffShelfTip/goodsOffShelfTip",
+    "pictureDisplay": "../../components/pictureDisplay/pictureDisplay",
+    "deliverGoodsDialog": "../../components/deliverGoodsDialog/deliverGoodsDialog",
+    "shareDialog": "../../components/shareDialog/shareDialog",
+    "groupBuyBar": "../../components/groupBuyBar/groupBuyBar",
+    "commentItem": "../productComment/commentItem/commentItem",
+    "goodsRecommend": "../../components/goodsRecommend/goodsRecommend",
+    "pickUpAddressDialog": "../../components/pickUpAddressDialog/pickUpAddressDialog"
+  }
+}

@@ -1,0 +1,33 @@
+<view class="page">
+    <navbar backgroundColor="var(--weui-BG-2)" bind:onTapHomeBtn="onTapHomeBtn" type="{{showHomeIcon?'home':'back'}}"></navbar>
+    <view class="page__bd qrcode-verify">
+        <view class="qrcode-verify__bd">
+            <view class="qrcode-img__wrp">
+                <image class="qrcode-img" mode="widthFix" src="{{orderCouponcodeInfo.qrcodeurl}}"></image>
+            </view>
+            <view class="qrcode-text" wx:if="{{shippingMethod!=='2'}}">
+                <text class="text">{{orderCouponcodeInfo.couponcodeId}}</text>
+            </view>
+            <view class="qrcode-desc__area">
+                <view class="qrcode-desc">为保障你的权益，前往门店消费前，请勿随意将券码提供给商家或他人。</view>
+            </view>
+        </view>
+        <view class="qrcode-verify__ft" wx:if="{{!showHomeIcon}}">
+            <view bind:tap="closeQrCode" class="weui-btn weui-btn_default">关闭</view>
+        </view>
+        <navigator class="qrcode-verify__ft" hoverClass="none" openType="exit" target="miniProgram" wx:if="{{showHomeIcon}}">
+            <view class="weui-btn weui-btn_default">关闭</view>
+        </navigator>
+    </view>
+</view>
+<halfScreenDialog bindclose="onClose" closable="{{false}}" extClass="capture-dialog" needScroll="{{false}}" open="{{dialogOpen}}">
+    <view class="title-area" slot="title">
+        <view class="qrcode-info-icon"></view>
+    </view>
+    <view class="tips-dialog__content" slot="content">
+        <view class="">为保障你的权益，前往门店消费前，请勿随意将券码提供给商家或他人。</view>
+    </view>
+    <view class="auth-msg__opr" slot="footer">
+        <view bindtap="hideDialog" class="weui-btn weui-btn_default">知道了</view>
+    </view>
+</halfScreenDialog>

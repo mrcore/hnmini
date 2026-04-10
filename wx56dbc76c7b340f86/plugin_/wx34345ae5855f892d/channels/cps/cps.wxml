@@ -1,0 +1,40 @@
+<view class="page pb-specialbar'" data-weui-theme="light">
+    <navbar backgroundColor="{{navBgColor}}" title="{{navbar.title}}" type="slot">
+        <view bindtap="close" class="channel-nav__btn {{navClass}}" slot="left">
+            <view class="{{isPush?'weui-icon-btn_goback':'weui-icon-btn_close'}}"></view>
+        </view>
+        <view bindtap="onTapShopName" class="channel-nav__btn right {{navClass}}" slot="right">
+            <image bindtap="" class="channel-nav__btn-avatar" mode="aspectFill" src="{{shopInfo.headImg}}"></image>
+            <view class="channel-nav__btn-text">{{shopInfo.name}}</view>
+        </view>
+    </navbar>
+    <view class="page-loading__wrp" wx:if="{{isLoading}}">
+        <view class="page-loading__icon"></view>
+    </view>
+    <retry bindretry="loadProduct" wx:if="{{initError}}"></retry>
+    <view class="page__hd" wx:else>
+        <swiper class="product-swiper" indicatorDot="{{true}}">
+            <swiper-item itemId="{{index}}" wx:for="{{productInfo.headSwiper}}" wx:key="*this">
+                <image class="product-image loading-placeholder" data-src="{{item.src}}" mode="aspectFill" src="{{item.src}}"></image>
+            </swiper-item>
+        </swiper>
+    </view>
+    <view class="page__bd">
+        <view class="cps-detail__box">
+            <text class="price-value_std price-value_large price-value_primary" wx:if="{{productInfo.salePriceText[0]!==productInfo.salePriceText[1]}}">￥{{productInfo.salePriceText[0]}}-{{productInfo.salePriceText[1]}}</text>
+            <text class="price-value_std price-value_large price-value_primary" wx:else>￥{{productInfo.salePriceText[0]}}</text>
+            <view class="product-name"> {{productInfo.info.title}} </view>
+        </view>
+    </view>
+    <view class="page-ft_fixed the-end">
+        <view class="page-ft__content special-shape_cps">
+            <view class="weui-flex__item"></view>
+            <view bindtap="onTapBtnBuy" class="weui-btn weui-btn_primary" wx:if="{{isLoading}}">
+                <text>去{{productInfo.platformName}}购买</text>
+            </view>
+            <navigator appId="{{amsProductAppId}}" bindfail="naviToAmsProductAppFail" bindsuccess="naviToAmsProductAppSuccess" class="weui-btn weui-btn_primary" hoverClass="none" path="{{amsProductDetailPage}}" target="miniProgram" wx:else>
+                <text>去{{productInfo.platformName}}购买</text>
+            </navigator>
+        </view>
+    </view>
+</view>

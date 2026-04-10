@@ -1,0 +1,25 @@
+<halfScreenDialog closeIcon="{{closeIcon}}" extClass="no-padding" fullScreen="{{fullScreen}}" leftAnimate="{{leftAnimate}}" needScroll="false" open="{{dialogOpen}}">
+    <view class="dialog__title" slot="title">{{dialogTitle}}</view>
+    <view class="select-time__content {{fullScreen?'fullScreen':''}}" slot="content">
+        <scroll-view class="choose-day__list" scrollY="true">
+            <view bind:tap="onTapChangeRow" class="choose-day__item {{selectedRowIdx===index?'selected':''}}" mark:idx="{{index}}" wx:for="{{options}}" wx:for-item="row"> {{row.rowLabel}} </view>
+        </scroll-view>
+        <scroll-view class="choose-time__list {{fullScreen?'fullScreen':''}}" scrollY="true">
+            <radio-group bindchange="onTapChooseItem">
+                <view class="weui-cells_radio">
+                    <label class="weui-cell weui-cell_active weui-check__label" wx:for="{{options[selectedRowIdx].optionItemList}}">
+                        <view class="weui-cell__bd">
+                            <text class="time">{{item.timeText}}</text>
+                            <text class="price-value_regular">{{item.feeText}}</text>
+                            <text>{{item.appendText}}</text>
+                        </view>
+                        <view class="weui-cell__ft">
+                            <radio checked="{{selectedTimestamp===item.timestamp}}" class="weui-check" id="{{index}}" value="{{item.timestamp}}"></radio>
+                            <view class="weui-icon-checked"></view>
+                        </view>
+                    </label>
+                </view>
+            </radio-group>
+        </scroll-view>
+    </view>
+</halfScreenDialog>

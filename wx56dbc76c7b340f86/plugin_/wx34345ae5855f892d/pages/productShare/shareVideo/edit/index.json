@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "backgroundColor": "#000000",
+  "backgroundColorTop": "#ededed",
+  "backgroundColorBottom": "#000000",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "edit-text": "editText/index",
+    "navbar": "../../../../components/navigationBar/navigationBar"
+  }
+}

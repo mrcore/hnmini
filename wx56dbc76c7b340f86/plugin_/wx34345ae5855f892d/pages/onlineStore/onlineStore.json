@@ -1,0 +1,25 @@
+{
+  "navigationBarBackgroundColor": "#EDEDED",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "首页",
+  "navigationStyle": "custom",
+  "backgroundColor": "#EDEDED",
+  "backgroundColorTop": "#EDEDED",
+  "backgroundColorBottom": "#EDEDED",
+  "usingComponents": {
+    "tabbar": "../../components/tabbar/tabbar",
+    "retry": "../../components/retry/retry",
+    "userCenter": "../userCenter/userCenter",
+    "shoppingCart": "../shoppingCart/shoppingCart",
+    "navbar": "../../components/navigationBar/navigationBar",
+    "homeContent": "../homeContent/homeContent",
+    "category": "../category/category",
+    "agreementDialog": "../../components/agreementDialog/agreementDialog",
+    "authorizeDialog": "../../components/authorizeDialog/authorizeDialog",
+    "shopInfoDialog": "../../components/shopInfoDialog/shopInfoDialog"
+  },
+  "componentGenerics": {
+    "home-decoration": true,
+    "category-decoration": true
+  }
+}

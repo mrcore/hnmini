@@ -1,0 +1,9 @@
+{
+  "navigationBarBackgroundColor": "#FF6146",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#EDEDED",
+  "backgroundColorTop": "#EDEDED",
+  "backgroundColorBottom": "#EDEDED",
+  "disableScroll": true,
+  "usingComponents": {}
+}

@@ -1,0 +1,24 @@
+
+<wxs module="fn">
+module.exports = ({
+  ellipsis: (function(s, len) {
+    if (s.length > len) {
+      return ('...' + s.slice(s.length - len))
+    } else {
+      return (s)
+    }
+  }),
+  toDistanceStr: (function(x) {
+    if (!x) {
+      x = 0
+    };
+    if (x < 1000) {
+      return (x.toString() + '米')
+    };
+    if (x < 10 * 1000) {
+      return ((x / 1000).toFixed(1) + '公里')
+    };
+    return ('\x3e10公里')
+  }),
+});
+</wxs>

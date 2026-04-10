@@ -1,0 +1,12 @@
+<view class="wrapper" style="{{bgColor}}">
+    <view class="page-loading__wrp" wx:if="{{isLoading}}">
+        <view class="page-loading__icon"></view>
+    </view>
+    <view class="goods-item__image_wrap" style="background-color: {{bgColor}}">
+        <image class="goods-item__image" mode="heightFix" src="{{posterImgSrc}}" style="height:{{posterImgHeight}}"></image>
+        <view class="btn_wrp">
+            <view class="border"></view>
+            <view bindtap="saveImage" class="btn">保存海报</view>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,15 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "dialog": "../../../components/dialog/dialog",
+    "navigationBar": "components/navigationBar/index",
+    "van-toast": "../../../miniprogram_npm/vant-weapp/toast/index",
+    "van-icon": "../../../miniprogram_npm/vant-weapp/icon/index",
+    "privacy-popup": "components/privacy/privacyPopup",
+    "risk-control": "components/riskControl/index"
+  },
+  "navigationBarBackgroundColor": "#f4f4f4",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#f4f4f4",
+  "backgroundTextStyle": "light"
+}

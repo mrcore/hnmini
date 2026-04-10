@@ -1,0 +1,153 @@
+.coupon-code {
+    padding: 0!important;
+    position: relative
+}
+
+.coupon-code .info-container__title {
+    padding: 24px 16px 0
+}
+
+.coupon-code-info {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    padding: 20px 16px
+}
+
+.qrcode-img__wrp {
+    margin-bottom: 16px;
+    position: relative
+}
+
+.qrcode-img__wrp .mask {
+    opacity: .5
+}
+
+.qrcode-img {
+    display: block;
+    height: 128px;
+    width: 128px
+}
+
+.qrcode-id {
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    line-height: 20px;
+    margin-bottom: 8px
+}
+
+.copy_code {
+    color: var(--weui-LINK);
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 400;
+    margin-left: 8px;
+    vertical-align: middle
+}
+
+.code-info-simple {
+    width: 100%
+}
+
+.code-info-simple .weui-flex__item {
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center
+}
+
+.animation__wrp {
+    max-height: 999px;
+    -webkit-transition: max-height .75s,opacity .35s;
+    transition: max-height .75s,opacity .35s
+}
+
+.hide-animation__wrp {
+    box-sizing: border-box;
+    max-height: 20px;
+    opacity: 0
+}
+
+.qrcode-used-icon {
+    background-image: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj48Y2lyY2xlIGZpbGw9IiNGRkYiIGN4PSIyNCIgY3k9IjI0IiByPSIyNCIvPjxwYXRoIGQ9Ik0yNCA0YzExLjA0NiAwIDIwIDguOTU0IDIwIDIwcy04Ljk1NCAyMC0yMCAyMFM0IDM1LjA0NiA0IDI0IDEyLjk1NCA0IDI0IDRabTguODQ2IDEzLjA4LTExLjIgMTEuMTk5LTUuNTMtNS41MzJMMTQgMjQuODYybDYuMjM4IDYuMjQyLjEyNy4xMTdhMiAyIDAgMCAwIDIuNy0uMTE2bDExLjkwNi0xMS45LTIuMTI1LTIuMTI1WiIgZmlsbD0iIzA3QzE2MCIvPjwvZz48L3N2Zz4=);
+    height: 49px;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    -webkit-transform: translate(-50%,-50%);
+    transform: translate(-50%,-50%);
+    width: 49px
+}
+
+.coupon-code__mask {
+    -webkit-filter: blur(10px);
+    filter: blur(10px)
+}
+
+.coupon-code-mask {
+    background-color: #fff;
+    border-radius: 8px;
+    opacity: .75
+}
+
+.coupon-code-mask,.coupon-code-mask-content {
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.coupon-code-mask-content {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    box-sizing: border-box;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    padding: 64px 32px 56px
+}
+
+.coupon-code-mask-content .info-text {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
+    flex: 1;
+    font-size: 17px;
+    height: 100%;
+    margin-top: 24px;
+    text-align: center
+}
+
+.noStore_addr {
+    border-top: 2rpx solid rgba(0,0,0,.03);
+    color: #000;
+    font-family: PingFang SC;
+    font-size: 30rpx;
+    font-weight: 500;
+    margin: 0 16px;
+    padding: 20px 0
+}
+
+.text-tips-channels {
+    color: rgba(0,0,0,.3)
+}
+
+.text-addr-channels {
+    color: rgba(0,0,0,.55)
+}
+
+.info-container__subtext {
+    color: rgba(0,0,0,.55);
+    font-size: 14px;
+    font-weight: 400;
+    margin-top: 4px
+}

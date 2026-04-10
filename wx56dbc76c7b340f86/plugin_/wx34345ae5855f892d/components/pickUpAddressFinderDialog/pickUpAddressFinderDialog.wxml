@@ -1,0 +1,12 @@
+
+<wxs module="fn">
+module.exports = ({
+  ellipsis: (function(s, len) {
+    if (s.length > len) {
+      return ('...' + s.slice(s.length - len))
+    } else {
+      return (s)
+    }
+  }),
+});
+</wxs>

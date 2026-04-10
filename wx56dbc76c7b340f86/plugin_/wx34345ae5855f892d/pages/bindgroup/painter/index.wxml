@@ -1,0 +1,3 @@
+<view class="wrapper">
+    <painter bind:imgOK="onImgOK" class="painting" palette="{{paintPallette}}" setImgScreenWidth="{{posterImgStyle}}"></painter>
+</view>

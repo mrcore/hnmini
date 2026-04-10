@@ -1,0 +1,21 @@
+<view name="compliant-entrance">
+    <view>
+        <view class="page__bd" style="background-color: var(--weui-BG-2);">
+            <view class="complaint">
+                <view class="body-title">请在订单详情页发起投诉</view>
+                <view class="complaint-wrapper">
+                    <view class="complaint-wrapper__title">1. 轻触商品信息内的申请退款按钮，商家会在48小时内处理。</view>
+                    <view class="complaint-wrapper__img apply-img"></view>
+                </view>
+                <view class="complaint-wrapper">
+                    <view class="complaint-wrapper__title">2. 若商家拒绝退款，可在5天内前往售后单申请平台介入。</view>
+                    <view class="complaint-wrapper__img complaint-img"></view>
+                </view>
+                <view class="complaint-btns">
+                    <view bind:tap="onTapGoAftersale" class="weui-btn weui-btn_primary complaint-btns__aftersale">查看售后单</view>
+                    <view bind:tap="onTapCancel" class="weui-btn weui-btn_default complaint-btns__cancel">我知道了</view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

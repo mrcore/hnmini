@@ -1,0 +1,3 @@
+<view bind:tap="onTapToTop" class="top-wrap" style="display:{{isDispaly}}">
+    <image class="top-img" lazyLoad="false" mode="aspectFit" src="../../styles/image/top.svg"></image>
+</view>

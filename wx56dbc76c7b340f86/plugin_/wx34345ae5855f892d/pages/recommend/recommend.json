@@ -1,0 +1,15 @@
+{
+  "navigationBarBackgroundColor": "#EDEDED",
+  "navigationBarTextStyle": "white",
+  "navigationBarTitleText": "",
+  "navigationStyle": "custom",
+  "backgroundColorTop": "#EDEDED",
+  "backgroundColorBottom": "#EDEDED",
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar",
+    "halfScreenDialog": "../../components/halfScreenDialog/halfScreenDialog",
+    "openStoreDialog": "../../components/openStoreDialog/openStoreDialog",
+    "recommendSuccessDialog": "../../components/recommendSucessDialog/recommendSucessDialog",
+    "productList": "../../components/productList/productList"
+  }
+}

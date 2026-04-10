@@ -1,0 +1,80 @@
+<template name="orderInfoExpressTemplate">
+    <block wx:if="{{!orderDetail.instantFastMailInfo}}">
+        <view class="order-info__meta weui-flex" wx:if="{{hasExpressInfo&&expressType===3&&orderDetail.multiPkgStatus===0}}">
+            <view class="meta-info__label global-tips_desc">物流信息</view>
+            <view class="weui-flex__item">本单无需物流</view>
+        </view>
+        <block wx:if="{{hasExpressInfo&&expressType!==3||orderDetail.multiPkgStatus>0}}">
+            <view class="order-info__meta weui-flex" wx:if="{{isLoadingExpressInfo}}">
+                <view class="meta-info__label global-tips_desc">物流信息</view>
+                <view class="weui-flex__item">加载中...</view>
+            </view>
+            <block wx:else>
+                <view class="order-info__meta weui-flex" wx:if="{{loadExpressInfoError}}">
+                    <view class="meta-info__label global-tips_desc">物流信息</view>
+                    <view class="weui-flex__item">未找到物流信息</view>
+                </view>
+                <block wx:else>
+                    <block wx:if="{{orderDetail.shippingMethod===1}}">
+                        <view bind:tap="onGoWxaOrderDetail" class="order-info__meta weui-flex" wx:if="{{realAppid==='wx77af438b3505c00e'}}">
+                            <view class="meta-info__label global-tips_desc">物流信息</view>
+                            <view class="weui-flex__item">前往商家小程序查看配送详情</view>
+                        </view>
+                        <view bind:tap="onGoWxaOrderDetail" class="order-info__meta weui-flex" wx:else>
+                            <view class="meta-info__label global-tips_desc">商家自送</view>
+                            <view class="weui-flex__item">预计送达时间为 {{orderDetail.offlineDeliveryTime}}</view>
+                        </view>
+                    </block>
+                    <block wx:if="{{orderDetail.shippingMethod===0||orderDetail.multiPkgStatus>0}}">
+                        <navigator appId="{{!expressInfoSummary.invalidDelivery?expressMiniprogramAppid:''}}" class="order-info__meta weui-flex" hoverClass="none" path="{{expressInfoSummary.jumpPath}}" target="miniProgram" wx:if="{{!orderDetail.hasWaybillToken&&expressInfoSummary.navi}}">
+                            <view class="meta-info__label global-tips_desc">物流信息</view>
+                            <view class="weui-flex__item relative__wrp" id="orderInfoMetaConetent">
+                                <block wx:if="{{expressInfoSummary.overflowTextInfo&&!expressInfoSummary.overflowTextInfo.overflow}}"> 【{{expressInfoSummary.title}}】 {{expressInfoSummary.content[0]}} <text class="link"> 查看详情</text>
+                                </block>
+                                <block wx:if="{{expressInfoSummary.overflowTextInfo&&expressInfoSummary.overflowTextInfo.overflow}}"> {{expressInfoSummary.overflowTextInfo.text}}...<text class="link"> 查看详情</text>
+                                </block>
+                            </view>
+                        </navigator>
+                        <view bindtap="onTapExpressInfo" class="order-info__meta weui-flex" wx:else>
+                            <view class="meta-info__label global-tips_desc">物流信息</view>
+                            <view class="weui-flex__item relative__wrp" id="orderInfoMetaConetent">
+                                <block wx:if="{{expressInfoSummary.overflowTextInfo&&!expressInfoSummary.overflowTextInfo.overflow}}"> {{expressInfoSummary.title}}<text class="link"> 查看详情</text>
+                                </block>
+                                <block wx:if="{{expressInfoSummary.overflowTextInfo&&expressInfoSummary.overflowTextInfo.overflow}}"> {{expressInfoSummary.overflowTextInfo.text}}... <text class="link"> 查看详情</text>
+                                </block>
+                            </view>
+                        </view>
+                    </block>
+                </block>
+            </block>
+        </block>
+        <view class="order-info__meta weui-flex">
+            <view class="meta-info__label global-tips_desc">收货人</view>
+            <view class="weui-flex__item">{{orderDetail.addressText.userName}} {{orderDetail.addressText.telNumber}}</view>
+        </view>
+        <view class="order-info__meta weui-flex">
+            <view class="meta-info__label global-tips_desc">收货地址</view>
+            <view class="weui-flex__item">{{orderDetail.addressText.detail||'-'}}</view>
+        </view>
+    </block>
+    <view class="info-container__wrp express-info" wx:else>
+        <view class="order-info__meta weui-flex" wx:if="{{orderDetail.fastMailInfoSummary.title}}">
+            <view class="meta-info__label global-tips_desc">物流信息</view>
+            <view class="weui-flex__item">{{orderDetail.fastMailInfoSummary.title}} {{orderDetail.fastMailInfoSummary.content[0]}}</view>
+        </view>
+        <block wx:if="{{!orderDetail.fastMailInfoSummary.showShopLocation}}">
+            <view class="order-info__meta weui-flex">
+                <view class="meta-info__label global-tips_desc">收货人</view>
+                <view class="weui-flex__item">{{orderDetail.receiverName||'-'}} {{orderDetail.receiverPhoneNumber}}</view>
+            </view>
+            <view class="order-info__meta weui-flex">
+                <view class="meta-info__label global-tips_desc">收货地址</view>
+                <view class="weui-flex__item">{{orderDetail.receiverAddress||'-'}}</view>
+            </view>
+        </block>
+        <view class="order-info__meta weui-flex" wx:else>
+            <view class="meta-info__label global-tips_desc">商家地址</view>
+            <view class="weui-flex__item">{{orderDetail.storeName||'-'}} {{orderDetail.storeAddress}}</view>
+        </view>
+    </view>
+</template>

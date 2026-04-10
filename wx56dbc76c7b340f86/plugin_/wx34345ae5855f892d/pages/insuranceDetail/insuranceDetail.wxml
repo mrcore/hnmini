@@ -1,0 +1,80 @@
+<view class="page pb-default">
+    <navbar backgroundColor="#FFF" bind:onTapHomeBtn="onTapHomeBtn" delta="{{navbar.delta}}" title="{{navbar.title}}" type="{{showHomeIcon?'home':'back'}}"></navbar>
+    <view class="page__hd">
+        <view class="order-status__wrp">
+            <view class="order-status__main">{{insuranceData.statusStr}}</view>
+            <view class="order-status__desc" wx:if="{{insuranceData.status===1}}">保险将在卖家发货后生效</view>
+            <view class="order-status__desc" wx:if="{{insuranceData.status===4}}">保险已于{{insuranceData.effectStartTimeText}}开始生效</view>
+            <view class="order-status__desc" wx:if="{{insuranceData.status===5}}">保障期90天，保险已过期</view>
+            <view class="order-status__desc" wx:if="{{insuranceData.status===6}}">将在7个工作日内完成理赔</view>
+            <view class="order-status__desc" wx:if="{{insuranceData.status===7}}">已于{{insuranceData.reportFinishTimeText}}完成理赔</view>
+        </view>
+    </view>
+    <view class="page__bd">
+        <view wx:if="{{insuranceData.showFailReason}}">
+            <view class="page-area__title">失败原因</view>
+            <view class="page-area__wrp page-area__gap">
+                <view>{{insuranceData.reason}}</view>
+            </view>
+            <view class="insurance-refund page-area__gap" wx:if="{{insuranceData.refundCompany&&insuranceData.refundId}}">
+                <view>{{insuranceData.refundCompany}}</view>
+                <view>{{insuranceData.refundId}}</view>
+                <view bindtap="onTapEditExpressInfo" class="global-link">再次填写</view>
+            </view>
+        </view>
+        <view wx:if="{{insuranceData.status===7}}">
+            <view class="page-area__title">理赔明细</view>
+            <view class="page-area__wrp">
+                <view class="order-info__meta weui-flex">
+                    <view class="meta-info__label global-tips_desc">理赔金额</view>
+                    <view class="weui-flex__item">{{insuranceData.amountText}}元</view>
+                </view>
+                <view class="order-info__meta weui-flex">
+                    <view class="meta-info__label global-tips_desc">金额去向</view>
+                    <view class="weui-flex__item">微信支付零钱</view>
+                </view>
+            </view>
+        </view>
+        <view class="page-area__title">理赔流程</view>
+        <view class="page-area__title-desc">请保留好退款凭证</view>
+        <view class="page-area__wrp page-area__gap">
+            <view class="processor-list_verticle">
+                <view class="processor-item" wx:for="{{steps}}">
+                    <view class="processor-circle {{true?'':'highlight'}}"></view>
+                    <view class="processor-line"></view>
+                    <view class="processor-content">{{item.text}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="page-area__title">保障内容</view>
+        <view class="page-area__wrp page-area__gap">
+            <view>如订单在卖家发货90天内且未确认收货前发生退换货，系统审核通过后，保险公司将按照理赔标准给与赔付。 <navigator class="global-link" hoverClass="none" url="{{'plugin-private://wx34345ae5855f892d/pages/insuranceQa/insuranceQa?sourcePage=insuranceDetail&type='+insuranceData.type}}">查看条款</navigator>
+            </view>
+        </view>
+        <view class="order-info__base">
+            <view class="order-info__meta weui-flex">
+                <view class="meta-info__label global-tips_desc">保险单号</view>
+                <view class="weui-flex__item">{{insuranceData.insuranceId}}</view>
+            </view>
+            <view class="order-info__meta weui-flex" wx:if="{{insuranceData.showAmount}}">
+                <view class="meta-info__label global-tips_desc">保障额度</view>
+                <view class="weui-flex__item">预计可赔付{{insuranceData.amountText}}元</view>
+            </view>
+            <view class="order-info__meta weui-flex">
+                <view class="meta-info__label global-tips_desc">保费</view>
+                <view class="weui-flex__item">
+                    <text wx:if="{{insuranceData.type===2}}">卖家赠送</text>
+                    <text class="price-value_std" wx:if="{{insuranceData.type===1}}">¥{{insuranceData.feeText}}</text>
+                </view>
+            </view>
+            <view class="order-info__meta weui-flex">
+                <view class="meta-info__label global-tips_desc">保险公司</view>
+                <view class="weui-flex__item">{{insuranceData.insureName}}</view>
+            </view>
+        </view>
+        <view class="weui-flex grid-opr__wrp">
+            <navigator appId="{{insuranceData.insureWxaAppid}}" class="weui-flex__item grid-opr__item global-link" path="{{insuranceData.insureWxaPath}}" target="miniProgram">
+                <view class="weui-icon-message grid-opr__icon"></view>保险公司客服 </navigator>
+        </view>
+    </view>
+</view>

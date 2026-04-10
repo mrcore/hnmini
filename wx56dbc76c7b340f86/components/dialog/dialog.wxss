@@ -1,0 +1,192 @@
+.dialog-wrap {
+    height: 100%;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 99999999
+}
+
+.dialog-bg {
+    background-color: rgba(0,0,0,.3);
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: -1
+}
+
+.dialog-main {
+    background: #fff;
+    border-radius: 12rpx;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    -webkit-transform: translate(-50%,-50%);
+    transform: translate(-50%,-50%);
+    width: 80%;
+    z-index: 1
+}
+
+.dialog-close {
+    position: absolute;
+    right: 0rpx;
+    top: 40rpx;
+    width: 80rpx;
+    z-index: 2
+}
+
+.dialog-hd {
+    font-size: 34rpx;
+    font-weight: 700;
+    min-height: 60rpx;
+    padding: 24rpx 40rpx 0;
+    position: relative;
+    text-align: center
+}
+
+.dialog-hd .close-icon {
+    height: 48rpx;
+    position: absolute;
+    right: 40rpx;
+    width: 48rpx
+}
+
+.dialog-hd .title {
+    text-align: center
+}
+
+.dialog-bd {
+    color: #1e1e1f;
+    font-size: 28rpx;
+    font-weight: 300;
+    margin-top: 34rpx;
+    max-height: 400rpx;
+    overflow-y: scroll;
+    padding: 0 40rpx 40rpx;
+    word-break: break-all
+}
+
+.dialog-foot {
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    padding: 0 40rpx 40rpx
+}
+
+.dialog-foot,.dialog-wrap .btn {
+    display: -webkit-flex;
+    display: flex
+}
+
+.dialog-wrap .btn {
+    -webkit-align-items: center;
+    align-items: center;
+    border-radius: 64rpx;
+    font-size: 32rpx;
+    height: 88rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    width: 48%
+}
+
+.dialog-wrap .btns-1 .btn {
+    margin: 0;
+    width: 100%
+}
+
+.dialog-wrap .no-btn {
+    background-color: #fdf3f3;
+    color: #e1514c
+}
+
+.dialog-wrap .ok-btn {
+    background-color: #e1514c;
+    color: #fff
+}
+
+.dialog-wrap .btn .icon {
+    display: inline-block;
+    height: 32rpx;
+    vertical-align: middle;
+    width: 32rpx
+}
+
+.dialogCls-1 .dialog-foot {
+    padding: 0
+}
+
+.dialogCls-1 .btn {
+    border-radius: 0
+}
+
+.dialog-text {
+    word-break: break-all
+}
+
+.dialog-wrap .disabled {
+    background-color: rgba(225,81,76,.5);
+    color: #fff
+}
+
+.dialog-remind {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    font-size: 28rpx;
+    line-height: 28rpx;
+    margin-top: 20rpx
+}
+
+.check-word {
+    margin-left: 14rpx
+}
+
+.apply-for-refund-error-dialog .btn {
+    border-radius: 64rpx
+}
+
+.bind-coupon-dialog .dialog-main {
+    background: linear-gradient(1turn,#fff 80%,#ffe0e0);
+    border-radius: 24rpx
+}
+
+.bind-coupon-dialog .btn {
+    border-radius: 64rpx
+}
+
+.plus-dialog .dialog-main {
+    background-image: linear-gradient(2deg,#fffbf6 30%,#f6e8d7);
+    background-position: top;
+    background-repeat: no-repeat;
+    background-size: 100%;
+    position: relative
+}
+
+.plus-dialog .dialog-main::after {
+    background-image: url(https://uat-app.hnair.com/app_web_nightly/package/img/bg_member_dialog-a741b4fb90.png);
+    background-repeat: no-repeat;
+    background-size: 100%;
+    content: "";
+    height: 256rpx;
+    left: -48rpx;
+    position: absolute;
+    right: -48rpx;
+    top: -84rpx;
+    z-index: -1
+}
+
+.plus-dialog .no-btn {
+    background: #f8eddf;
+    color: #5a3a0d
+}
+
+.plus-dialog .ok-btn {
+    background-image: linear-gradient(135deg,#a27d51,#764813);
+    color: #fff
+}

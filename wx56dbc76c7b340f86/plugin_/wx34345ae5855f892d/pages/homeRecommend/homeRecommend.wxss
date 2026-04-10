@@ -1,0 +1,25 @@
+.product_list_module {
+    border: 1px solid #000
+}
+
+.product_list_module .module_title {
+    font-size: 20px
+}
+
+.product_list_module .product_list {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap
+}
+
+.product_list_module .col_2 .product_list_item wx-image {
+    height: 160px;
+    width: 160px
+}
+
+.product_list_module .col_3 .product_list_item wx-image {
+    height: 100px;
+    width: 100px
+}

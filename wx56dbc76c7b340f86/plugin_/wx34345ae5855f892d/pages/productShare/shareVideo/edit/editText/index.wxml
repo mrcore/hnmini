@@ -1,0 +1,16 @@
+<view class="edit-text-dialog">
+    <mp-half-screen-dialog bindclose="handleClose" extClass="edit-text-com no-padding fixed-height" open="{{showEditText}}">
+        <view slot="title">
+            <view class="edit-text-header">
+                <view class="edit-header-title">编辑文字</view>
+                <view bindtap="handleConfirm" class="edit-header-done"></view>
+            </view>
+        </view>
+        <view slot="content">
+            <view class="edit-text-reason" wx:if="{{showEditText}}">
+                <input adjustPosition="{{false}}" autoFocus="{{true}}" bindblur="formInputChange" bindinput="formInputChange" class="weui-textarea" placeholderStyle="color:rgba(0,0,0,0.3);" value="{{reason}}"></input>
+                <span class="edit-text-tip {{textLen>32?'error':''}}">{{textLen}}/32</span>
+            </view>
+        </view>
+    </mp-half-screen-dialog>
+</view>

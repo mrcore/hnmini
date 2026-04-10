@@ -1,0 +1,11 @@
+{
+  "component": true,
+  "usingComponents": {
+    "van-overlay": "../../miniprogram_npm/vant-weapp/overlay/index",
+    "van-transition": "../../miniprogram_npm/vant-weapp/transition/index",
+    "dialog": "../dialog/dialog",
+    "mp-html": "components/mp-html/index",
+    "privacy-popup": "components/privacy/privacyPopup",
+    "risk-control": "components/riskControl/index"
+  }
+}

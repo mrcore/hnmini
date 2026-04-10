@@ -1,0 +1,11 @@
+{
+  "navigationBarBackgroundColor": "#EDEDED",
+  "navigationBarTextStyle": "black",
+  "navigationStyle": "custom",
+  "disableScroll": true,
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar",
+    "wxshopLink": "../../components/wxshopLink/wxshopLink"
+  }
+}

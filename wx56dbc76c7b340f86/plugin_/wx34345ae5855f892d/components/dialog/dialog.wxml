@@ -1,0 +1,17 @@
+<view bindtap="close" class="weui-mask {{!open?'weui-mask_hidden':''}}" wx:if="{{mask}}"></view>
+<view bindtap="close" class="weui-dialog__wrp {{extClass}}" wx:if="{{open}}">
+    <view catchtap="stopEvent" class="weui-dialog">
+        <view class="weui-dialog__hd">
+            <view class="weui-dialog__title">{{title}} <slot name="title"></slot>
+            </view>
+        </view>
+        <view class="weui-dialog__bd">{{content}} <slot></slot>
+        </view>
+        <view class="weui-dialog__ft">
+            <block wx:if="{{btns&&btns.length}}">
+                <view bindtap="buttonTap" class="weui-dialog__btn {{item.className}} {{item.extClass}}" data-index="{{index}}" wx:for="{{btns}}" wx:key="text">{{item.text}}</view>
+            </block>
+            <slot name="footer" wx:else></slot>
+        </view>
+    </view>
+</view>

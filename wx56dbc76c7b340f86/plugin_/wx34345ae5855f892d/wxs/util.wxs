@@ -1,0 +1,9 @@
+function filterShareFriends(scene) {
+  if (scene === 1177 || scene === 1195) {
+    return (false)
+  };
+  return (true)
+};
+module.exports = ({
+  filterShareFriends: filterShareFriends,
+});

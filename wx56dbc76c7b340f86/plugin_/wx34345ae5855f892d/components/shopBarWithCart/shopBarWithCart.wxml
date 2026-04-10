@@ -1,0 +1,89 @@
+<view class="offline-store__ft {{extClass}} {{open?'show-layer':''}} {{isSearchPage?'bottom':''}}" style="{{shoppingCartNum>0?'':'display: none;'}}" wx:if="{{productId||buyList.length||banList.length}}">
+    <view bindtap="toggleLayer" catchtouchmove="preventScroll" class="half-screen__mask"></view>
+    <view class="special-shape {{open?'half-radius':'full-radius'}}">
+        <view class="half-screen__layer pb-specialbar" style="padding-bottom: 0">
+            <view catchtouchmove="preventScroll" class="hs-layer__hd">
+                <view class="layer-fold__empty"></view>
+                <view bindtap="toggleLayer" class="layer-fold__btn">
+                    <view class="layer-fold__arrow"></view>
+                </view>
+                <view bindtap="onTapClearShopBarAll" class="lay-fold_clear">
+                    <view class="weui-icon-delete"></view>
+                    <view class="clear-txt">清空</view>
+                </view>
+            </view>
+            <scroll-view bounces="{{false}}" catchtouchmove="scrollviewtouchmove" class="hs-layer__bd" enhanced="{{true}}" scrollY="{{scrollviewHeight>maxShopCartHeight-240}}" showScrollbar="{{false}}" style="height: {{scrollviewHeight}}rpx; max-height: {{maxShopCartHeight-240}}rpx; min-height: 180rpx; ">
+                <view id="hs-layer__bd-inner">
+                    <view class="good-list">
+                        <view catch:tap="goToProductDetail" class="good-item good-item_small" data-spuid="{{item.productId}}" wx:for="{{buyList}}" wx:key="skuId">
+                            <view class="good-item__hd">
+                                <image class="good-item__image" mode="aspectFill" src="{{item.thumbImg}}"></image>
+                            </view>
+                            <view class="good-item__bd">
+                                <view class="good-item-left" hoverClass="none" hoverStopPropagation="false">
+                                    <view class="good-item__name">{{item.title}}</view>
+                                    <view class="good-item__sku" wx:if="{{item.saleParam}}">{{item.saleParamText}}</view>
+                                    <view class="price">￥{{item.salePriceText}}</view>
+                                </view>
+                                <view class="cart-item__extra align-right" wx:if="{{item.stockNum>0&&item.cnt>item.stockNum}}">
+                                    <text class="global-tips_warn">库存仅剩{{item.stockNum}}件</text>
+                                </view>
+                                <view class="cart-item__extra align-right" wx:if="{{item.stockNum===0}}">
+                                    <text class="global-tips_warn">库存不足</text>
+                                </view>
+                                <view class="cart-item__extra align-right" wx:if="{{item.ctrlTip}}">
+                                    <text class="global-tips_warn">{{item.ctrlTip}}</text>
+                                </view>
+                                <view class="good-item__extra {{item.saleParam?'has-sku':'no-sku'}}">
+                                    <countCtrl bindunvalidate="onProductCntUnvalidate" bindupdate="onProductCntChange" class="{{item.isOffShelf?'disabled_cnt':''}}" count="{{item.cnt}}" data-index="{{index}}" extClass="brand-small" limit="{{item.stockNum}}" lockUpdateProp="{{item.locked}}" updateCountCtrlCachedValue="{{item.updateCountCtrlCachedValue}}" wx:if="{{item.cnt>0}}"></countCtrl>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="ban-title" wx:if="{{banList&&banList.length}}">失效商品</view>
+                    <view class="good-list" wx:if="{{banList&&banList.length}}">
+                        <view class="good-item good-item_small" wx:for="{{banList}}" wx:key="skuId">
+                            <view class="good-item__hd">
+                                <image class="good-item__image" mode="aspectFill" src="{{item.thumbImg}}"></image>
+                            </view>
+                            <view class="good-item__bd good-item-ban__bd">
+                                <view class="good-item-ban__left">
+                                    <view class="good-item__banname">{{item.title}}</view>
+                                    <view class="good-item__ban">没了</view>
+                                </view>
+                                <view bindtap="deleteProduct" class="good-item-ban__right" data-index="{{index}}">
+                                    <image class="deleted"></image>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </scroll-view>
+        </view>
+        <view class="page-ft__content">
+            <view class="weui-flex__item align-center">
+                <view bindtap="toggleLayer" class="tab-shop__item">
+                    <view class="tab-shop__icon"></view>
+                    <view class="badge" wx:if="{{shoppingCartNum>0}}">{{shoppingCartNum}}</view>
+                </view>
+                <view bindtap="toggleLayer" class="price__wrp">
+                    <view class="price__inner">
+                        <view class="price__row">
+                            <text class="price-value_std price-value_primary price-value_middle">￥{{chargeDetail.productPrice}}</text>
+                        </view>
+                        <view class="price__row_coupon">
+                            <text class="global-tips_desc">已优惠 </text>
+                            <text class="price-value_std global-tips_desc">¥{{chargeDetail.shopCoupon}}</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="weui-btn_buy {{false?'weui-btn_loading':''}} {{isSelectProduct?'checkedBg':'uncheckedBg'}}" wx:if="{{!(buyList.length&&buyList.length<=MAX_SKU_NUM)}}">
+                <view class="{{isSelectProduct?'buy':'buy_uncheck'}}">去结算</view>
+            </view>
+            <navigateWithData bindbeforenavigate="onTapNavigator" class="weui-btn_buy {{false?'weui-btn_loading':''}} {{isSelectProduct?'checkedBg':'uncheckedBg'}}" hoverClass="none" url="plugin-private://wx34345ae5855f892d/pages/payOrder/payOrder" wx:else>
+                <view class="{{isSelectProduct?'buy':'buy_uncheck'}}">去结算</view>
+            </navigateWithData>
+        </view>
+    </view>
+</view>

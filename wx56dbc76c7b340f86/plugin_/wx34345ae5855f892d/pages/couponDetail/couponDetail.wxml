@@ -1,0 +1,66 @@
+<view class="page pb-default">
+    <navbar backgroundColor="var(--weui-BG-0)" type="slot">
+        <view bindtap="onTapHomeBtn" class="shop-info" slot="left">
+            <image alt class="shop-head__img" mode="aspectFill" src="{{shopInfo.headImg}}"></image>
+            <text class="shop-head__name">{{shopInfo.name}}</text>
+        </view>
+    </navbar>
+    <view class="page__bd">
+        <template is="{{couponTpl.tplName}}" data="{{couponTpl:couponTpl}}"></template>
+    </view>
+    <view class="products-recommand__title" wx:if="{{couponTpl.errMsg}}">更多商品推荐</view>
+    <view class="products-recommand__title" wx:if="{{couponTpl.couponInfo&&(couponTpl.couponInfo.useScope==='product'||couponTpl.couponInfo.useScope==='shop')}}">适用商品</view>
+    <commonProductList class="reach_bottom" filterCps="{{true}}" wx:if="{{couponTpl.couponInfo&&couponTpl.couponInfo.useScope==='shop'||couponTpl.errMsg}}"></commonProductList>
+    <couponProductList class="reach_bottom" couponTpl="{{couponTpl}}" wx:if="{{couponTpl.couponInfo&&couponTpl.couponInfo.useScope==='product'}}"></couponProductList>
+</view>
+<template name="invalidCouponTpl">
+    <view class="empty-tips">{{couponTpl.errMsg}}</view>
+</template>
+<template name="defaultCouponTpl">
+    <view class="coupon-card">
+        <view class="coupon-card__main">
+            <view class="coupon-card__title">
+                <text class="coupon-card__title-before" wx:if="{{couponTpl.couponInfo.discountType==='fee'}}">立减</text>
+                <text class="coupon-card__strong price-value">{{couponTpl.couponInfo.discountContent}}</text>
+            </view>
+            <view class="coupon-card__desc">{{couponTpl.couponInfo.discountCondition}}</view>
+            <view class="coupon-card__desc">{{couponTpl.couponInfo.validTimeText}}</view>
+        </view>
+        <view class="coupon-card__extra">
+            <button bindtap="receiveCoupon" class="weui-btn weui-btn_trasparent" wx:if="{{couponTpl.couponInfo.checkCoupon.canReceive}}">领券</button>
+            <button bindtap="goToUse" class="weui-btn weui-btn_trasparent" wx:else>立即使用</button>
+        </view>
+    </view>
+</template>
+<template name="singleProductCouponTpl">
+    <view class="coupon-card_product">
+        <image bindtap="onTapProduct" class="coupon-card_product__banner" data-id="{{couponTpl.productData.productId}}" mode="aspectFill" src="{{couponTpl.productData.img}}"></image>
+        <view class="coupon-card_product__bd">
+            <view bindtap="onTapProduct" class="coupon-card_product__title" data-id="{{couponTpl.productData.productId}}">{{couponTpl.productData.info.title}}</view>
+            <view wx:if="{{couponTpl.productData.showDiscountPrice}}">
+                <view class="coupon-card_product__meta">
+                    <view class="coupon-card_product__label">券后</view>
+                    <view class="coupon-card_product__value">
+                        <text class="price-value_std">¥{{couponTpl.productData.discountPriceText}}</text>
+                        <text wx:if="{{!couponTpl.productData.onlyOnePrice}}">起</text>
+                    </view>
+                </view>
+                <view class="coupon-card_product__meta">
+                    <view class="coupon-card_product__label">原价</view>
+                    <view class="coupon-card_product__value">
+                        <text class="old-price light">¥{{couponTpl.productData.originalPriceText}}</text>
+                    </view>
+                </view>
+            </view>
+            <view wx:else>
+                <view class="price-value_regular">¥{{couponTpl.productData.originalPriceText}}</view>
+            </view>
+            <button bindtap="receiveCoupon" class="weui-btn weui-btn_trasparent" wx:if="{{couponTpl.couponInfo.checkCoupon.canReceive}}">领券</button>
+            <button bindtap="goToUse" class="weui-btn weui-btn_trasparent" wx:else>立即使用</button>
+            <view class="coupon-card_product__desc">
+                <text> {{couponTpl.couponInfo.discountCondition}} </text>
+                <text> {{couponTpl.couponInfo.validTimeText}} </text>
+            </view>
+        </view>
+    </view>
+</template>

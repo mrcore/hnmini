@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {
+    "countCtrl": "../countCtrl/countCtrl",
+    "skuPop": "../skuPop/skuPop",
+    "pictureDisplay": "../pictureDisplay/pictureDisplay"
+  }
+}

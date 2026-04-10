@@ -1,0 +1,3 @@
+Object.defineProperty(exports, "__esModule", {
+  value: !0
+}), exports.clickAdd = exports.failCancel = exports.completeEMIT = exports.beforeUploadEMIT = exports.beyondMultipleEMIT = exports.onChangeEMIT = void 0, exports.onChangeEMIT = "onChange", exports.beyondMultipleEMIT = "beyondMultiple", exports.beforeUploadEMIT = "beforeUpload", exports.completeEMIT = "complete", exports.failCancel = "cancel", exports.clickAdd = "clickAdd";

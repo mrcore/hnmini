@@ -1,0 +1,50 @@
+<view class="offline_pay_succ_page">
+    <view class="pay_result_bg">
+        <view class="tips-title">
+            <image class="done-icon" src="../../styles/image/done.svg"></image>支付完成</view>
+        <view class="tips-subtitle">
+            <text class="order-price">￥{{orderInfo.orderPrice}}</text> 支付给 {{shopName}}</view>
+    </view>
+    <view class="group-card">
+        <view class="title">{{groupInfo.title}}</view>
+        <view class="subtitle">购物咨询 · 上新通知 · 优惠折扣 · 限时抢购</view>
+        <view class="preview-card">
+            <view class="group_head_img">
+                <image class="group_icon" src="https://res.wx.qq.com/op_res/lHj8ZeFnbFB08DvWcPmqYh6BhhPmCXbQrE8MNteDtM1EXhMz0wrW6OWGQToHCWZIQSvv28gxdyUyWCLI4jIzkg"></image>
+                <image class="shop_head_img" src="{{groupInfo.headImg}}"></image>
+            </view>
+            <view class="preview-info">
+                <view class="group-name">{{groupInfo.name}}</view>
+                <view class="group-desc">{{groupInfo.desc}}</view>
+            </view>
+        </view>
+        <view bind:tap="onTapJoinGroup" class="join-group">
+            <view class="join-group-btn">加入群聊</view>
+        </view>
+    </view>
+    <view class="order-card" wx:if="{{showOrderInfo}}">
+        <view class="title">订单详情</view>
+        <view class="order-info">
+            <view class="row">
+                <view class="label">订单编号</view>
+                <view class="value">{{orderInfo.orderId}}</view>
+            </view>
+            <view class="row">
+                <view class="label">下单时间</view>
+                <view class="value">{{orderInfo.createTimeText}}</view>
+            </view>
+            <view class="row">
+                <view class="label">支付方式</view>
+                <view class="value">{{orderInfo.payMethod}}</view>
+            </view>
+            <view class="row">
+                <view class="label">支付时间</view>
+                <view class="value">{{orderInfo.payTimeText}}</view>
+            </view>
+            <view class="row">
+                <view class="label">交易单号</view>
+                <view class="value">{{orderInfo.outTradeNo}}</view>
+            </view>
+        </view>
+    </view>
+</view>

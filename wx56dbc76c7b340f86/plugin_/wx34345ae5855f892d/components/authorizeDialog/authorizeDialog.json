@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "halfScreenDialog": "../halfScreenDialog/halfScreenDialog",
+    "agreementDialog": "../agreementDialog/agreementDialog"
+  }
+}

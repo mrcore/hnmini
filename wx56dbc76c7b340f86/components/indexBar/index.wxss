@@ -1,0 +1,145 @@
+.index-bar {
+    color: #444d54;
+    position: relative
+}
+
+.index-bar-search {
+    border-top: 2rpx solid #ededed;
+    box-shadow: 0 4rpx 8rpx rgba(0,0,0,.1);
+    display: -webkit-flex;
+    display: flex;
+    font-size: 32rpx;
+    font-weight: 300;
+    height: 112rpx;
+    padding: 32rpx
+}
+
+.index-bar-search-icon {
+    margin-right: 16rpx
+}
+
+.index-bar-search-delete-icon,.index-bar-search-icon {
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+    height: 38rpx;
+    width: 38rpx
+}
+
+.index-bar-search-delete-icon {
+    margin-left: 16rpx
+}
+
+.index-bar-search-input {
+    -webkit-flex-grow: 1;
+    flex-grow: 1
+}
+
+.index-bar-hot {
+    font-size: 28rpx;
+    font-weight: 300;
+    padding: 0 50rpx 0 32rpx
+}
+
+.index-bar-hot-title {
+    margin: 24rpx 0
+}
+
+.index-bar-hot-content {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap
+}
+
+.index-bar-hot-content-item {
+    border: 2rpx solid #ededed;
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+    margin-bottom: 16rpx;
+    margin-left: 5rpx;
+    margin-right: 5rpx;
+    padding: 16rpx 0;
+    text-align: center;
+    width: 212rpx
+}
+
+.index-bar-list-group-title {
+    background-color: #ededed;
+    font-size: 32rpx;
+    padding-left: 32rpx
+}
+
+.index-bar-list-group-content {
+    padding: 0 50rpx 0 64rpx
+}
+
+.index-bar-list-group-item {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    margin-top: 32rpx
+}
+
+.index-bar-list-group-item-title {
+    -webkit-flex-grow: 1;
+    flex-grow: 1;
+    font-weight: 300;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.index-bar-list-group-item-name {
+    font-size: 48rpx;
+    margin-right: 32rpx
+}
+
+.index-bar-list-group-item-detail {
+    font-size: 28rpx
+}
+
+.index-bar-list-group-item-code {
+    font-size: 32rpx;
+    font-weight: 300
+}
+
+.index-bar-nav {
+    color: #c1c1c1;
+    font-size: 20rpx;
+    font-weight: 500;
+    position: absolute;
+    right: 0;
+    text-align: center;
+    top: 160rpx;
+    width: 50rpx
+}
+
+.index-bar-nav-item-wrap {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    height: 38rpx;
+    -webkit-justify-content: center;
+    justify-content: center
+}
+
+.index-bar-nav-item {
+    height: 32rpx;
+    line-height: 32rpx;
+    text-align: center;
+    width: 32rpx
+}
+
+.index-bar-nav-item-active {
+    background-color: #e1514c;
+    border-radius: 50%;
+    color: #fff
+}
+
+.index-bar-search-result-content {
+    padding: 0 50rpx 0 32rpx
+}

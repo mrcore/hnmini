@@ -1,0 +1,15 @@
+{
+  "navigationBarBackgroundColor": "#EDEDED",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "个人中心",
+  "backgroundColor": "#EDEDED",
+  "navigationStyle": "custom",
+  "backgroundColorTop": "#EDEDED",
+  "backgroundColorBottom": "#EDEDED",
+  "enablePullDownRefresh": false,
+  "disableScroll": true,
+  "component": true,
+  "usingComponents": {
+    "authorizeDialog": "../../components/authorizeDialog/authorizeDialog"
+  }
+}

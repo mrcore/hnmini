@@ -1,0 +1,24 @@
+{
+  "navigationBarBackgroundColor": "#EDEDED",
+  "navigationBarTextStyle": "white",
+  "navigationBarTitleText": "首页",
+  "navigationStyle": "custom",
+  "backgroundColor": "#EDEDED",
+  "backgroundColorTop": "#EDEDED",
+  "backgroundColorBottom": "#EDEDED",
+  "disableScroll": true,
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "agreementDialog": "../../components/agreementDialog/agreementDialog",
+    "authorizeDialog": "../../components/authorizeDialog/authorizeDialog",
+    "offlineStore": "../offlineStore/offlineStore",
+    "onlineStore": "../onlineStore/onlineStore",
+    "fugouCouponDialog": "../../components/fugouCouponDialog/fugouCouponDialog",
+    "offline": "../offline/offline",
+    "offlineBlock": "../../components/offlineBlock/offlineBlock"
+  },
+  "componentGenerics": {
+    "home-decoration": true,
+    "category-decoration": true
+  }
+}

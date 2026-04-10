@@ -1,0 +1,27 @@
+.product-item__thumb {
+    bottom: 0;
+    height: auto;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: auto
+}
+
+.good-item__image {
+    border-radius: 8rpx;
+    height: 160rpx;
+    width: 160rpx
+}
+
+.good-item-thumb__image {
+    border-radius: 8rpx;
+    height: 96rpx;
+    width: 96rpx
+}
+
+.good-item-thumb__bigimage {
+    border-radius: 8rpx;
+    height: 192rpx;
+    width: 192rpx
+}

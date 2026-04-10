@@ -1,0 +1,5 @@
+<view class="paint-body" style="{{painterBodyStyle}}">
+    <canvas canvasId="k-canvas" id="canvasp" style="{{painterStyle}}" type="2d" wx:if="{{caniuse}}"></canvas>
+    <canvas canvasId="k-canvas" id="canvasp" style="{{painterStyle}}" wx:else></canvas>
+    <image binderror="loadError" bindload="loadImage" class="generatedImage" mode="widthFix" src="{{outputPic}}" style="{{setImgScreenWidth}}"></image>
+</view>

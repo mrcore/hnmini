@@ -1,0 +1,99 @@
+.global-tips_strong {
+    color: var(--weui-FG-0)
+}
+
+.global-tips_desc {
+    color: var(--weui-FG-1)
+}
+
+.global-tips_warn {
+    color: var(--weui-RED)
+}
+
+.global-tips_theme {
+    color: var(--weui-BRAND)
+}
+
+.global-link {
+    color: var(--weui-LINK)
+}
+
+.align-center {
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center
+}
+
+.align-start {
+    -webkit-box-align: start;
+    -webkit-align-items: flex-start;
+    align-items: flex-start
+}
+
+.align-right {
+    text-align: right
+}
+
+.align-middle {
+    vertical-align: middle
+}
+
+.line-through {
+    text-decoration: line-through
+}
+
+.bolder {
+    font-weight: 600
+}
+
+.font-medium {
+    font-weight: 500
+}
+
+wx-image {
+    background-color: var(--weui-BG-1)
+}
+
+wx-image.loading-placeholder {
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='48' height='48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill-rule='evenodd' opacity='.04'%3E%3Cpath d='M17.84 0c4.01 0 7.44 3.497 7.44 7.368v4.629h6.009c1.21 0 2.222.9 2.379 2.086l.016.163.607 9.52-.007-.008c-12.711 1.929-22.416 11.235-22.617 22.443l-.003.355c0 .334.013.683.036 1.058l.026.384H2.4a2.398 2.398 0 0 1-2.4-2.4v-.076l.005-.076 1.992-31.2a2.403 2.403 0 0 1 2.231-2.243l.164-.005 6.008-.001V7.368c0-3.794 3.295-7.228 7.2-7.364zm16.725 28.054 1.111 17.392a2.4 2.4 0 0 1-2.24 2.547l-.077.004h-.078l-20.763.001c1.158-10.1 10.405-18.219 22.047-19.944zM17.84 2.88c-2.406 0-4.56 2.195-4.56 4.488v4.629h9.12V7.368c0-2.227-2.032-4.362-4.354-4.483z' fill-rule='nonzero'/%3E%3Cpath d='m46.55 22.856.069-.022c.593-.177.979-.662.979-1.236 0-.578-.386-1.063-.972-1.236l-.077-.024c-3.293-.9-3.612-4.063-3.645-4.723a1.29 1.29 0 0 0-1.306-1.217c-.7 0-1.262.524-1.308 1.25-.029.627-.348 3.79-3.624 4.686l-.084.024c-.598.177-.982.662-.982 1.24 0 .574.384 1.059.994 1.241l.053.017c3.295.9 3.614 4.063 3.645 4.72a1.292 1.292 0 0 0 1.306 1.222c.7 0 1.262-.525 1.308-1.252.031-.627.35-3.79 3.643-4.69'/%3E%3C/g%3E%3C/svg%3E");
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: 48px 48px
+}
+
+.icon-20 {
+    height: 40rpx;
+    margin-right: 8rpx;
+    width: 40rpx
+}
+
+.placeholder {
+    color: var(--weui-FG-2)
+}
+
+wx-icon {
+    vertical-align: middle
+}
+
+.empty-tips {
+    color: var(--weui-FG-2);
+    font-size: 32rpx;
+    padding: 356rpx 40rpx;
+    text-align: center
+}
+
+.empty-tips .empty-tips__text {
+    margin-bottom: 16rpx
+}
+
+.empty-tips .empty-tips__text+.weui-btn {
+    margin-top: 48rpx
+}
+
+.agreenment__content {
+    padding: 8px 24px 24px
+}
+
+.agreenment__content .p {
+    margin-bottom: 10px
+}

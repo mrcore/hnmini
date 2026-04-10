@@ -1,0 +1,14 @@
+{
+  "navigationStyle": "custom",
+  "backgroundColor": "#ededed",
+  "backgroundColorTop": "#ededed",
+  "backgroundColorBottom": "#ededed",
+  "usingComponents": {
+    "tabs": "components/tabs/tabs",
+    "share-text": "shareText/index",
+    "painterbox": "components/painter/index",
+    "posterContainer": "components/posterContainer/index",
+    "share-video": "shareVideo/index",
+    "navbar": "../../components/navigationBar/navigationBar"
+  }
+}

@@ -1,0 +1,9 @@
+<view class="productViolation">
+    <navigationBar bind:onTapHomeBtn="onTapHomeBtn" bindback="onTapBack" type="{{showHomeIcon?'home':'back'}}"></navigationBar>
+    <view class="productViolation_icon">
+        <view class="weui-icon-outlined-warning"></view>
+    </view>
+    <view class="productViolation_title"> 此商品违规无法查看 </view>
+    <view class="productViolation_detail"> 由用户投诉并经平台审核，{{reasonDescription}}，查看<span bind:tap="onTapTipLink" class="productViolation_a">对应规则</span>
+    </view>
+</view>

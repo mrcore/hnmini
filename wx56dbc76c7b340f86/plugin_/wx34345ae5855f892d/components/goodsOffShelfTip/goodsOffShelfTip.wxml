@@ -1,0 +1,7 @@
+<view class="tip-wrapper">
+    <view class="shop-icon">
+        <image src="./minishopLogoIcon.svg"></image>
+    </view>
+    <view class="title">你访问的商品已下架</view>
+    <button bind:tap="toHomePage" class="go-home-btn">去首页逛逛</button>
+</view>

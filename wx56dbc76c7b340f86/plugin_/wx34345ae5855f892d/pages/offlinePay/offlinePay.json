@@ -1,0 +1,15 @@
+{
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#EDEDED",
+  "backgroundColorTop": "#EDEDED",
+  "disableScroll": true,
+  "navigationStyle": "custom",
+  "backgroundColorBottom": "#EDEDED",
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar",
+    "dialog": "../../components/dialog/dialog",
+    "halfScreenDialog": "../../components/halfScreenDialog/halfScreenDialog",
+    "keyboard": "../../components/financialKeyboard/financialKeyboard"
+  }
+}

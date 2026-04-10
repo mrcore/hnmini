@@ -1,0 +1,24 @@
+{
+  "navigationBarBackgroundColor": "#FFF",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "订单详情",
+  "navigationStyle": "custom",
+  "backgroundColor": "#FFF",
+  "backgroundColorTop": "#EDEDED",
+  "backgroundColorBottom": "#EDEDED",
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar",
+    "dialog": "../../components/dialog/dialog",
+    "actionSheet": "../../components/actionSheet/actionSheet",
+    "selectcellDialog": "../../components/selectcellDialog/selectcellDialog",
+    "fugouCouponDialog": "../../components/fugouCouponDialog/fugouCouponDialog",
+    "cancelDialog": "../../components/cancelDialog/cancelDialog",
+    "pictureDisplay": "../../components/pictureDisplay/pictureDisplay",
+    "openStoreDialog": "../../components/openStoreDialog/openStoreDialog",
+    "recommendSucessDialog": "../../components/recommendSucessDialog/recommendSucessDialog",
+    "halfScreenDialog": "../../components/halfScreenDialog/halfScreenDialog",
+    "couponCode": "couponCode/couponCode",
+    "groupBuy": "groupBuy/groupBuy",
+    "overflowText": "overflowText/overflowText"
+  }
+}

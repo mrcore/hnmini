@@ -1,0 +1,3 @@
+<view bindtap="handleTapSubmitOrderBtn">
+    <slot></slot>
+</view>

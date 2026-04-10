@@ -1,0 +1,3 @@
+<view class="coupons">
+    <view class="coupons__tag" id="{{item.couponKey.couponId}}" wx:for="{{formatCoupons}}" wx:for-index="idx"> {{item.homeShortDesc}} </view>
+</view>

@@ -1,0 +1,28 @@
+<halfScreenDialog extClass="no-padding" needScroll="{{false}}" open="{{dialogOpen}}">
+    <view class="desc-dialog__content" slot="content">
+        <view class="desc-group">
+            <view class="desc-group__hd">
+                <text class="desc-group__title font-medium">增值服务</text>
+            </view>
+            <view class="desc-group__bd">
+                <view wx:for="{{showServices}}" wx:key="index">
+                    <view class="desc-item" wx:if="{{item==='insurance'}}">
+                        <view class="desc-item__icon icon-other"></view>
+                        <view class="desc-item__main">
+                            <view class="desc-item__title font-medium">运费险 <navigator class="weui-icon-outlined-help" hoverClass="none" url="{{'plugin-private://wx34345ae5855f892d/pages/insuranceQa/insuranceQa?sourcePage=productDetail&type=2'}} "></navigator>
+                            </view>
+                            <view class="desc-item__desc">卖家赠送退换运费险，赔付退换货产生的部分运费。</view>
+                        </view>
+                    </view>
+                    <view class="desc-item" wx:if="{{item==='couponCode'}}">
+                        <view class="desc-item__icon icon-other"></view>
+                        <view class="desc-item__main">
+                            <view class="desc-item__title font-medium">过期自动退</view>
+                            <view class="desc-item__desc">对于未消费的兑换券，超过有效期后将自动退款至原付款账户。</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</halfScreenDialog>

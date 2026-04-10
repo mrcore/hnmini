@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "服务大厅",
+  "usingComponents": {
+    "navigationBar": "components/navigationBar/index",
+    "dialog": "components/dialog/dialog",
+    "van-dialog": "../../miniprogram_npm/vant-weapp/dialog/index",
+    "privacy-popup": "components/privacy/privacyPopup",
+    "risk-control": "components/riskControl/index"
+  }
+}

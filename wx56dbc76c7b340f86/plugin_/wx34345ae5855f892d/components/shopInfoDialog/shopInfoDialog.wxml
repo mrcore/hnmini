@@ -1,0 +1,58 @@
+<view style="z-index: 99999;position: relative;">
+    <halfScreenDialog closeDown="true" extClass="hide-ft no-padding" needScroll="{{false}}" open="{{showStoreInfo}}">
+        <view slot="title">
+            <view bindtap="toggleLayer" class="layer-fold__btn">
+                <view class="layer-fold__arrow"></view>
+            </view>
+        </view>
+        <view class="half-dialog__content_meta-info" slot="content">
+            <view class="weui-flex store-card_line">
+                <view class="weui-cell__hd">
+                    <image class="store-card__avatar" mode="aspectFill" src="{{shopInfo.headImg}}"></image>
+                </view>
+                <view class="weui-flex__item">
+                    <view class="store-card__name {{payScoreAuth?'':'item-center'}}">{{shopInfo.name}}</view>
+                    <navigator appId="wxa96fca4289267627" bindfail="onTapPayScoreFail" bindsuccess="onTapPayScoreSuccess" class="shop-head-nav__payscore" hoverClass="none" path="{{payscorePath}}" target="miniProgram" wx:if="{{payScoreAuth}}">
+                        <view class="shop-head__payscore">
+                            <view class="icon__payscore"></view>
+                            <text>店长支付分</text>
+                            <view class="weui-icon-arrow"></view>
+                        </view>
+                    </navigator>
+                </view>
+            </view>
+            <view class="weui-flex flex-center" wx:if="{{offlineStoreInfo.openDuration}}">
+                <view class="weui-flex__hd">
+                    <view class="icon-store-open" wx:if="{{true}}"></view>
+                    <view class="icon-store-close" wx:else></view>
+                </view>
+                <view class="weui-flex__item">{{offlineStoreInfo.openDuration}}</view>
+            </view>
+            <view bind:tap="onTapCall" class="weui-flex flex-center" hoverClass="bg-highlight" wx:if="{{offlineStoreInfo.telNum}}">
+                <view class="weui-flex__hd">
+                    <view class="icon-call"></view>
+                </view>
+                <view class="weui-flex__item">{{offlineStoreInfo.telNum}}</view>
+            </view>
+            <view bind:tap="onTapOpenMap" class="weui-flex flex-start" hoverClass="bg-highlight" wx:if="{{offlineStoreInfo.addressDesc}}">
+                <view class="weui-flex__hd">
+                    <view class="icon-position"></view>
+                </view>
+                <view class="weui-flex__item">
+                    <view>{{offlineStoreInfo.addressDesc}}</view>
+                    <view class="tips">{{offlineStoreInfo.addressInfo.provinceName}} {{offlineStoreInfo.addressInfo.cityName}} {{offlineStoreInfo.addressInfo.countyName}}</view>
+                </view>
+            </view>
+            <view class="weui-flex {{showDeliveryTime&&showPickupTime?'flex-start':'flex-center'}}" wx:if="{{showExpressInfo}}">
+                <view class="weui-flex__hd">
+                    <view class="icon-time"></view>
+                </view>
+                <view class="weui-flex__item">
+                    <view wx:if="{{showDeliveryTime}}">配送：{{deliveryTime}}</view>
+                    <view wx:if="{{showPickupTime}}">自提：{{pickupTime}}</view>
+                </view>
+            </view>
+            <view class="store-card__desc" wx:if="{{announcement&&checkResult!==1}}"> {{announcement}} </view>
+        </view>
+    </halfScreenDialog>
+</view>

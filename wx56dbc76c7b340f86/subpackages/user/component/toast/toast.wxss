@@ -1,0 +1,12 @@
+.toast_content_box {
+    background-color: rgba(0,0,0,.6);
+    border-radius: 8rpx;
+    color: #fff;
+    font-size: 28rpx;
+    left: 50%;
+    padding: 20rpx 40rpx;
+    position: fixed;
+    top: 50%;
+    -webkit-transform: translate(-50%,-50%);
+    transform: translate(-50%,-50%)
+}

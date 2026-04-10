@@ -1,0 +1,20 @@
+<view class="mod-box">
+    <view class="weui-flex product-info__wrp bottom_line">
+        <pictureDisplay class="image-item" className="good-item-thumb__image" positionId="16" productId="{{productInfo.productId}}" src="{{productInfo.headImg}}" width="{{48}}"></pictureDisplay>
+        <view class="weui-flex weui-flex__item product-info__desc">
+            <view>{{productInfo.title}}</view>
+            <view class="sale-param-text weui-flex">
+                <text class="sale-param-text-item text-color-1 small-text" wx:for="{{productInfo.saleParam}}">{{item}}</text>
+            </view>
+        </view>
+    </view>
+    <view bindtap="onTapOpenComment" class="text-color-2 open-comment__text" wx:if="{{!expand}}">你的评价，可帮助到更多人做选择</view>
+    <view bind:tap="onTapInputComment" class="comment-content__wrp" wx:else>
+        <view class="content-text-input">
+            <textarea bind:blur="onCommentBlur" bind:input="onCommentInput" class="weui-textarea" disableDefaultPadding="{{true}}" focus="{{setFocus}}" height="{{60}}" maxlength="{{400}}" placeholder="你的评价，可帮助到更多人做选择" placeholderStyle="color: rgba(0, 0, 0, 0.3)" value="{{comment}}" wx:if="{{setFocus}}"></textarea>
+            <view class="weui-textarea" wx:elif="{{comment}}">{{comment}}</view>
+            <view class="weui-textarea text-color-2" wx:else>你的评价，可帮助到更多人做选择</view>
+        </view>
+        <upload allowVideo="{{false}}" bind:cancel="onFileCancel" bind:clickAdd="catchUploadTap" bind:complete="onFileComplete" bind:onChange="onFileChange" catchtap="doNothing" fileList="{{fileList}}" multiple="{{8}}" showType="littlePicture" uploadMode="{{canUseC2CInfo.uploadMode}}"></upload>
+    </view>
+</view>

@@ -1,0 +1,10 @@
+<halfScreenDialog extClass="no-padding fixed-height bg-gray" ignoreSafeArea="{{ignoreSafeArea}}" open="{{dialogOpen}}">
+    <view slot="title">优惠券</view>
+    <view slot="content">
+        <view class="coupon-dialog__inner">
+            <view class="coupon-dialog__item" wx:for="{{coupons}}">
+                <couponItem bindupdate="updateCouponReceiveStatus" info="{{item}}" productId="{{productId}}" scene="{{2}}" ticket="{{ticket}}"></couponItem>
+            </view>
+        </view>
+    </view>
+</halfScreenDialog>

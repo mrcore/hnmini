@@ -1,0 +1,41 @@
+<view class="page">
+    <navbar backgroundColor="{{currentTab!=='3'?navBgColor:'transparent'}}" class="home-navbar" type="slot">
+        <view bind:tap="onTapShowStoreInfo" class="{{isHalfPage?'half-screen':''}} {{payScoreAuth?'shop-info__payscore':'shop-info'}} {{scrollClass}} {{payScoreAuth&&currentTab==='0'?'payscore':''}}" slot="left">
+            <block wx:if="{{currentTab==='3'}}">
+                <image alt class="shop-head__img" mode="aspectFill" src="{{shopInfo.headImg}}"></image>
+                <view class="shop-head__name__wrp">
+                    <view class="shop-head__name" style="color: {{navTextColor}};transition: color 0.03s;"> {{shopInfo.name}} </view>
+                </view>
+            </block>
+            <view class="shop-cart__nav-title" wx:elif="{{currentTab==='1'}}">分类</view>
+            <block wx:elif="{{currentTab!=='2'}}">
+                <image alt class="shop-head__img" mode="aspectFill" src="{{shopInfo.headImg}}"></image>
+                <view class="shop-head__name__wrp">
+                    <view class="shop-head__name" style="color: {{navTextColor}};transition: color 0.03s;"> {{shopInfo.name}} </view>
+                    <view class="shop-head-nav__payscore" wx:if="{{payScoreAuth}}">
+                        <view class="shop-head__payscore">
+                            <view class="icon__payscore"></view>
+                            <text class="payscore__text" style="color: {{navTextColor}};transition: color 0.03s;">店长支付分</text>
+                        </view>
+                    </view>
+                </view>
+            </block>
+            <view class="shop-cart__nav-title" wx:else>购物袋</view>
+        </view>
+        <navigator hoverClass="tap-highlight" slot="right" url="plugin-private://wx34345ae5855f892d/pages/searchProduct/searchProduct" wx:if="{{currentTab==='0'||currentTab==='1'}}">
+            <view class="weui-icon-search" style="color: {{navTextColor}}"></view>
+        </navigator>
+    </navbar>
+    <block wx:if="{{currentTab==='0'}}">
+        <homeContent acct="{{acct}}" billboardsInfo="{{billboardsInfo}}" bindhasLiveRoom="onHasLiveRoom" bindshowDialog="onTapShowStoreInfo" liveBgOpacity="{{liveBgOpacity}}" wx:if="{{!isDecorationHome||acct}}"></homeContent>
+        <home-decoration bind:pluginevent="updateShopPlugin" wx:else></home-decoration>
+    </block>
+    <block wx:if="{{currentTab==='1'}}">
+        <category wx:if="{{!isDecorationCate||acct}}"></category>
+        <category-decoration bind:pluginevent="updateShopPlugin" wx:else></category-decoration>
+    </block>
+    <shoppingCart bindupdateShoppingCartCount="onUpdateShoppingCartCount" id="shoppingCart" showNav="{{false}}" wx:if="{{currentTab==='2'}}"></shoppingCart>
+    <userCenter headImg="{{userInfo.headImg}}" nickName="{{userInfo.nickName}}" offlineStoreInfo="{{offlineStoreInfo}}" wx:if="{{currentTab==='3'}}"></userCenter>
+    <shopInfoDialog announcement="{{billboardsInfo.announcement}}" checkResult="{{billboardsInfo.checkResult}}" offlineStoreInfo="{{offlineStoreInfo}}" offlineTemplate="{{offlineTemplate}}" payScoreAuth="{{payScoreAuth}}" payscorePath="{{payscorePath}}" shopInfo="{{shopInfo}}" showStoreInfo="{{showStoreInfo}}" wx:if="{{showStoreInfo}}"></shopInfoDialog>
+    <tabbar bindselect="onSelectTab" selected="{{currentTab}}" tabs="{{tabbar}}" wx:if="{{showTabbar}}"></tabbar>
+</view>

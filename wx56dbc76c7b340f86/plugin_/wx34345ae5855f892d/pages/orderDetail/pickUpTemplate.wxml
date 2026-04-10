@@ -1,0 +1,72 @@
+<template name="pickUpTemplate">
+    <view class="info-container__wrp pickup__wrp">
+        <view bind:tap="onGoWxaOrderDetail" class="weui-flex weui-cell_access" hoverClass="none" wx:if="{{realAppid==='wx77af438b3505c00e'}}">
+            <view class="weui-cell__bd weui-flex">
+                <view class="weui-flex__item">
+                    <view class="weui-cell__info">
+                        <view class="weui-cell__info-main text__medium">前往商家小程序查看自提点</view>
+                    </view>
+                </view>
+            </view>
+            <view class="weui-cell__ft"></view>
+        </view>
+        <view class="weui-cell__bd weui-flex" wx:elif="{{orderDetail.isWestore&&!hasExpressInfo}}">
+            <view class="weui-flex__item">
+                <view class="weui-cell__info">
+                    <view class="weui-cell__info-main text__medium">请前往门店自提</view>
+                    <view class="weui-cell__info-extra placeholder">商家已经完成备货，请前往TIT创意园B4-Westore完成取货，可提前通过客服联系商家。</view>
+                </view>
+            </view>
+        </view>
+        <view class="{{showPickUpMask?'coupon-code__mask':''}}" wx:elif="{{retailerAddressInfo.addressInfo}}">
+            <block wx:if="{{orderDetail.orderInfo&&orderDetail.orderInfo.pickupCodeInfo&&orderDetail.orderType!==1||orderDetail.offlinePickupTime}}">
+                <view class="global-tips_desc_title" wx:if="{{orderDetail.status===30||orderDetail.status===20}}">提货码</view>
+                <view class="code-info weui-flex" wx:if="{{orderDetail.status===30||orderDetail.status===20}}">
+                    <view class="code-text text__large">{{orderDetail.orderInfo.pickupCodeInfo.pickupCode}}</view>
+                    <view class="global-tips_desc" wx:if="{{orderDetail.pickupBookType===2}}">请等待商家通知提货</view>
+                    <view class="global-tips_desc" wx:if="{{orderDetail.pickupBookType!==2}}">请于{{orderDetail.offlinePickupTime}} 前提货</view>
+                    <view bind:tap="onTapTogglePickupCode" class="global-link" wx:if="{{orderDetail.status===30||orderDetail.status===20}}">查看二维码</view>
+                </view>
+                <view class="code-info-simple weui-flex" wx:elif="{{orderDetail.orderInfo.pickupCodeInfo.pickupCode}}">
+                    <view class="weui-flex weui-flex__item">
+                        <view class="text__medium">取货码：</view>
+                        <view class="text__delete">{{orderDetail.orderInfo.pickupCodeInfo.pickupCode}}</view>
+                    </view>
+                    <view class="text-tips" wx:if="{{orderDetail.status===100&&orderDetail.extBuffer.autoConfirm}}">自动确认收货</view>
+                    <view class="text-tips" wx:elif="{{orderDetail.status===100}}">已提货</view>
+                    <view class="text-tips" wx:elif="{{orderDetail.status===200}}">已失效</view>
+                </view>
+                <view class="code-info-simple weui-flex" wx:elif="{{orderDetail.offlinePickupTime}}">
+                    <view class="weui-flex weui-flex__item">
+                        <view class="text__medium">自提时间：{{orderDetail.offlinePickupTime}}</view>
+                    </view>
+                </view>
+            </block>
+            <view catchtap="onRetailerAddressTap" class="shop_address__wrp weui-flex weui-cell_access top-line" hoverClass="none-highlight">
+                <view class="weui-cell__bd weui-flex">
+                    <view class="weui-flex__item">
+                        <view class="weui-cell__info">
+                            <view class="weui-cell__info-main text__medium">自提点：{{pickupAddressListMap[orderDetail.orderInfo.deliveryInfo.pickupAddressId].name||retailerAddressInfo.name}}</view>
+                            <view class="pickup-addr__extra placeholder {{isFromChannels?'pickup-addr-channels-fix':''}}" wx:if="{{pickupAddressListMap[orderDetail.orderInfo.deliveryInfo.pickupAddressId]}}">{{pickupAddressListMap[orderDetail.orderInfo.deliveryInfo.pickupAddressId].addressInfo.countyName}}{{pickupAddressListMap[orderDetail.orderInfo.deliveryInfo.pickupAddressId].addressInfo.detailInfo||pickupAddressListMap[orderDetail.orderInfo.deliveryInfo.pickupAddressId].addressInfo.detail}}{{pickupAddressListMap[orderDetail.orderInfo.deliveryInfo.pickupAddressId].addressInfo.houseNumber||''}}<span class="pickup-addr__access"></span>
+                            </view>
+                            <view class="pickup-addr__extra placeholder {{isFromChannels?'pickup-addr-channels-fix':''}}" wx:else>{{retailerAddressInfo.addressInfo.countyName}}{{retailerAddressInfo.addressInfo.detailInfo||retailerAddressInfo.addressInfo.detail}}{{retailerAddressInfo.addressInfo.houseNumber||''}}<span class="pickup-addr__access"></span>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <view catchtap="onCall" class="weui-cell__ft phone-call__btn" data-tel="{{retailerAddressInfo.addressInfo.telNumber}}"></view>
+            </view>
+        </view>
+        <block wx:if="{{showPickUpMask}}">
+            <view class="coupon-code-mask"></view>
+            <view class="coupon-code-mask-content weui-flex">
+                <view class="qrcode-info-icon"></view>
+                <view class="info-text">提货前，请注意保管券码截图信息，以防被他人冒用。</view>
+                <view bind:tap="onTapTogglePickUpCodeMask" class="weui-btn weui-btn_primary">知道了</view>
+            </view>
+        </block>
+    </view>
+    <view bind:tap="onTapTogglePickupCode" class="full-screen__wrp" wx:if="{{showFullScreenImg===2}}">
+        <image class="img-item" src="{{orderDetail.orderInfo.pickupCodeInfo.qrcodeUrl}}"></image>
+    </view>
+</template>

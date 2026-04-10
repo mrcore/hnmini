@@ -1,0 +1,1 @@
+<productList addCartIcon="{{addCartIcon}}" bindaddCart="onAddCart" isMoreProduct="{{true}}" loading="{{isLoadingTop}}" pageName="{{'couponDetail'}}" products="{{productList}}" wx:if="{{productList.length}}"></productList>

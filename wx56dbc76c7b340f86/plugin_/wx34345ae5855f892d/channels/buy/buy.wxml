@@ -1,0 +1,26 @@
+
+<wxs module="stdFormat">
+function formatTime(timestamp) {
+  var time = getDate(timestamp);
+  var now = getDate();
+  var dateText;
+  if (now.getDate() === time.getDate()) {
+    dateText = '今天'
+  };
+  now.setDate(now.getDate() + 1);
+  if (now.getDate() === time.getDate()) {
+    dateText = '明天'
+  };
+  if (!dateText) {
+    dateText = [time.getMonth() + 1, time.getDate()].join('.')
+  };
+  var hour = '' + time.getHours();
+  var min = '' + time.getMinutes();
+  if (hour.length < 2) hour = '0' + hour;;
+  if (min.length < 2) min = '0' + min;;
+  return (dateText + ' ' + hour + ':' + min)
+};
+module.exports = ({
+  formatTime: formatTime,
+});
+</wxs>

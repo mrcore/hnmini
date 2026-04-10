@@ -1,0 +1,9 @@
+<view class="weui-cell errorTopTips {{extClass}}" wx:if="{{open}}">
+    <view class="errorTopTips-title">
+        <view class="weui-icon-warn"></view>
+        <view class="errorTopTips-title__text">{{title}}</view>
+    </view>
+    <view class="errorTopTips-content" wx:if="{{content.length>0}}">
+        <view class="errorTopTips-content__item" wx:for="{{content}}" wx:key="item">{{item}}</view>
+    </view>
+</view>

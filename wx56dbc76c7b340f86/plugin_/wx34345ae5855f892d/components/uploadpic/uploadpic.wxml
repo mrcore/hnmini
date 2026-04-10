@@ -1,0 +1,29 @@
+<view class="weui-cell {{error?'weui-cell_warn':''}}">
+    <view class="weui-cell__bd">
+        <view class="weui-uploader">
+            <view class="weui-uploader__hd">
+                <view class="weui-uploader__overview">
+                    <view class="weui-uploader__title">{{label}}（{{picList.length}}/{{limit}}）</view>
+                </view>
+                <view class="weui-uploader__tips" wx:if="{{tips}}"> {{tips}} </view>
+            </view>
+            <view class="weui-uploader__bd">
+                <view class="weui-uploader__files">
+                    <view bindtap="onTapPic" class="weui-uploader__file {{item.loading||item.error?'weui-uploader__file_status':''}}" data-idx="{{index}}" wx:for="{{picList}}" wx:key="*this">
+                        <image class="weui-uploader__img" mode="aspectFill" src="{{item.url}}"></image>
+                        <view class="weui-uploader__file-content" wx:if="{{item.loading}}">
+                            <view class="weui-loading"></view>
+                        </view>
+                        <view class="weui-uploader__file-content" wx:elif="{{item.error}}">
+                            <icon color="#F43530" size="23" type="warn"></icon>
+                        </view>
+                    </view>
+                </view>
+                <view class="weui-uploader__input-box" wx:if="{{picList.length<limit}}">
+                    <view bindtap="onTapUploadPicButton" class="weui-uploader__input">上传</view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+<actionSheet actions="{{actionSheet.actions}}" open="{{actionSheet.open}}" title="{{actionSheet.title}}"></actionSheet>

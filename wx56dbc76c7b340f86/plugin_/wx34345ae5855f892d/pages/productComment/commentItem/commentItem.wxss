@@ -1,0 +1,228 @@
+.weui-flex {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex
+}
+
+.weui-flex__item {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
+    flex: 1;
+    min-width: 0;
+    width: 0
+}
+
+.comment-item__wrp {
+    font-family: PingFang SC
+}
+
+.product-info__desc {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-box-pack: justify;
+    -webkit-box-align: start;
+    -webkit-align-items: flex-start;
+    align-items: flex-start;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin-left: 8px
+}
+
+.product-info__desc .text-color-1 {
+    font-family: PingFang SC;
+    font-size: 14px;
+    font-weight: 400
+}
+
+.sale-param-text-item:first-of-type {
+    padding-right: 4px
+}
+
+.sale-param-text-item+.sale-param-text-item {
+    padding: 0 4px;
+    position: relative
+}
+
+.sale-param-text-item+.sale-param-text-item:after {
+    border-left: 1px solid var(--weui-FG-3);
+    bottom: 0;
+    color: var(--weui-FG-3);
+    content: " ";
+    height: 12px;
+    left: 0;
+    position: absolute;
+    top: 0;
+    top: 4px;
+    -webkit-transform: scaleX(.5);
+    transform: scaleX(.5);
+    -webkit-transform-origin: 0 0;
+    transform-origin: 0 0;
+    width: 1px
+}
+
+.image-item,.images-count_mask {
+    border-radius: 2px;
+    height: 140rpx;
+    width: 140rpx
+}
+
+.image-item__small,.images-count_mask__small {
+    border-radius: 4px;
+    height: 32px;
+    width: 32px
+}
+
+.good-item_images .image-item {
+    margin-left: 5px
+}
+
+.good-item_images .image-item:first-child {
+    margin-left: 0
+}
+
+.image-item {
+    position: relative
+}
+
+.image-item .images-count_mask {
+    background-color: rgba(0,0,0,.3);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 400;
+    left: 0;
+    line-height: 140rpx;
+    position: absolute;
+    text-align: center;
+    top: 0
+}
+
+.comment-item__content {
+    color: var(--weui-FG-0);
+    font-size: 16px;
+    margin-left: 40px;
+    margin-top: 8px;
+    text-align: justify
+}
+
+.comment-item__content.larger-content-space {
+    margin-left: 0
+}
+
+.comment-item__content.larger-content-space .buyer_content {
+    font-size: 14px
+}
+
+.comment-item__content.larger-content-space .image-item {
+    height: 160rpx;
+    margin-left: 8px;
+    width: 160rpx
+}
+
+.comment-item__content.larger-content-space .image-item:first-child {
+    margin-left: 0
+}
+
+.comment-item__content.larger-content-space .image-item .images-count_mask {
+    line-height: 160rpx
+}
+
+.comment-item__content.larger-content-space .images-count_mask {
+    height: 160rpx;
+    width: 160rpx
+}
+
+.buyer_content {
+    color: var(--weui-FG-0);
+    font-family: PingFang SC;
+    font-size: 16px;
+    font-weight: 400
+}
+
+.buyer_content .good-item_images {
+    margin-top: 8px
+}
+
+.seller_content {
+    font-size: 16px;
+    position: relative;
+    text-align: justify
+}
+
+.seller_content .ellipsis_wrp {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%
+}
+
+.seller_content .ellipsisLn_btn {
+    background-color: #fff;
+    bottom: 0;
+    box-shadow: -12px 0 12px #fff;
+    display: inline-block;
+    font-size: 14px;
+    line-height: 20px;
+    position: absolute;
+    right: 0
+}
+
+.seller_content .not-limited-line {
+    -webkit-line-clamp: 999
+}
+
+.seller_content .text_hidden {
+    left: -999px;
+    position: absolute;
+    top: -999px
+}
+
+.seller_content .text {
+    font-size: 16px;
+    font-weight: 400
+}
+
+.text-color-0 {
+    color: var(--weui-FG-0)
+}
+
+.text-color-1 {
+    color: var(--weui-FG-1)
+}
+
+.text-color-2 {
+    color: var(--weui-FG-2)
+}
+
+.small-text {
+    font-size: 12px
+}
+
+.text-style-1 {
+    font-size: 15px;
+    font-weight: 500
+}
+
+.mt20 {
+    margin-top: 20px
+}
+
+.color-brand {
+    color: var(--weui-BRAND)
+}
+
+.sale-param-text {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
+    flex: 1;
+    width: 100%
+}
+
+.sale-param-text-item {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}

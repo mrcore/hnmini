@@ -1,0 +1,71 @@
+<view class="page pb-bar">
+    <navbar backgroundColor="var(--weui-BG-0)" bindback="onTapNavBack" title="{{navbar.title}}" type="back"></navbar>
+    <view class="page-invoice-opening" wx:if="{{!showOpenedInfo}}">
+        <view class="page__bd">
+            <errorTopTips content="{{errorTipTipsMsg.content}}" open="{{errorTipTipsMsg.open}}" title="{{errorTipTipsMsg.title}}"></errorTopTips>
+            <view class="mod-round-box weui-cell invoice-introduce">
+                <view class="invoice-introduce__title">增值税普通发票</view>
+                <view class="invoice-introduce__desc">目前仅支持增值税普通电子发票，如需纸质发票请自行联系商家。</view>
+            </view>
+            <view class="mod-round-box weui-cell weui-flex invoice-box">
+                <view class="invoice-box__hd">
+                    <view class="title">抬头</view>
+                    <view bindtap="onTapWxNativeInvoice" class="desc" wx:if="{{supportChooseInvoiceTitle}}">使用微信发票填写</view>
+                </view>
+                <view class="invoice-form">
+                    <view class="invoice-form-container">
+                        <view class="invoice-radio">
+                            <view bindtap="radioChange" class="weui-cell weui-check__label {{activeItemsIndex===idx?'active':''}}" data-id="{{idx}}" wx:for="{{items}}" wx:for-index="idx" wx:key="{{item.value}}">
+                                <view class="weui-cell__hd"></view>
+                                <view class="weui-cell__bd">{{item.name}}</view>
+                            </view>
+                        </view>
+                        <view class="invoice-form-content">
+                            <view class="weui-cell {{item.isWarn?'isWarn':''}}" wx:for="{{items[activeItemsIndex].formPreset}}" wx:for-index="idx" wx:key="{{idx}}">
+                                <view class="weui-cell__hd">
+                                    <label class="title">{{item.title}}</label>
+                                </view>
+                                <view class="weui-cell__bd">
+                                    <input bindinput="inputChange" class="weui-input desc" data-title="{{item.title}}" placeholder="{{item.placeHolder}}" placeholderStyle="var(--weui-FG-2)" type="{{item.type||'text'}}" value="{{item.text}}"></input>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="page-ft_fixed the-end">
+            <view class="page-ft__content invoice-ft-box">
+                <button bindtap="onTapBtnSubmit" class="weui-btn weui-btn_primary sure-btn">确定</button>
+            </view>
+        </view>
+    </view>
+    <view class="page-invoice-opened" wx:else>
+        <view class="page__bd">
+            <view class="mod-round-box weui-cell invoice-status">
+                <view class="invoice-introduce__title">{{openedStatusInfo.title}}</view>
+                <view class="invoice-introduce__desc"> {{openedStatusInfo.desc}} <text bindtap="onTapContact" class="invoice-introduce__link" wx:if="{{openedStatusInfo.link}}">联系商家</text>
+                </view>
+            </view>
+            <view class="mod-round-box weui-cell weui-flex invoice-box">
+                <view class="invoice-box__hd">
+                    <view class="title">开票信息</view>
+                </view>
+                <view class="invoice-form">
+                    <view class="invoice-form-container">
+                        <view class="invoice-form-content">
+                            <view class="weui-cell" wx:if="{{item.text}}" wx:for="{{items[activeItemsIndex].formPreset}}" wx:for-index="idx" wx:key="{{idx}}">
+                                <view class="weui-cell__hd">
+                                    <label class="title">{{item.title}}</label>
+                                </view>
+                                <view class="weui-cell__bd">
+                                    <view class="weui-input desc {{item.isMoney?'price-value_regular':''}}">{{item.text}}</view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

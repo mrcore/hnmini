@@ -1,0 +1,4 @@
+<view class="page {{!bottomHeight?'pb-bar':'pb-default'}}">
+    <navbar backgroundColor="var(--weui-BG-1)" id="navbar" title="测试插件配置" type="back"></navbar>
+    <view>testplugin</view>
+</view>

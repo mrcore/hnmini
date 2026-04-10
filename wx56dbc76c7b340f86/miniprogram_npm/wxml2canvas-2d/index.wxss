@@ -1,0 +1,5 @@
+.wxml2canvas {
+    left: 9999px;
+    position: fixed;
+    top: -9999px
+}

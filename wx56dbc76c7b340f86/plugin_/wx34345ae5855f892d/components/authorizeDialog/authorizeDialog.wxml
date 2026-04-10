@@ -1,0 +1,12 @@
+<halfScreenDialog bindclose="onClose" needScroll="{{false}}" open="{{dialogOpen}}">
+    <view class="auth-dialog__content" slot="content">
+        <view class="auth-msg__icon"></view>
+        <view class="auth-msg__title">欢迎使用官方购物服务支持的小程序</view>
+        <view class="auth-msg__desc">小程序官方购物服务，提供有保障的购物体验。开始购物即代表你同意<text bindtap="onTapAgreement" class="global-link">《微信小商店功能服务用户协议》</text>
+        </view>
+    </view>
+    <view class="auth-msg__opr" slot="footer">
+        <view bindtap="onTapSetAuth" class="weui-btn weui-btn_primary">开始购物</view>
+    </view>
+</halfScreenDialog>
+<agreementDialog dialogOpen="{{agreementDialog}}"></agreementDialog>

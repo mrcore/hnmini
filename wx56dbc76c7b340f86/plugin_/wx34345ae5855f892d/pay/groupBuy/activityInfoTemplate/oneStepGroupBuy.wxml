@@ -1,0 +1,13 @@
+<template name="oneStepGroupBuy">
+    <view class="flex-list">
+        <view class="label">成团条件</view>
+        <view class="person">{{firstStep.stepConditionDesc}}</view>
+    </view>
+    <view class="flex-list">
+        <view class="label">{{discountType===1?'团购价格':'团购折扣'}}</view>
+        <view class="price-value_std">
+            <text wx:if="{{firstStep.stepDiscountDesc}}">{{firstStep.stepDiscountDesc}}</text>
+            <text>{{firstStep.stepPriceDesc}}</text>
+        </view>
+    </view>
+</template>

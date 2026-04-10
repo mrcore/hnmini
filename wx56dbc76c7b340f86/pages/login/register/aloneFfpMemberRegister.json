@@ -1,0 +1,15 @@
+{
+  "usingComponents": {
+    "van-count-down": "../../../miniprogram_npm/vant-weapp/count-down/index",
+    "van-checkbox": "../../../miniprogram_npm/vant-weapp/checkbox/index",
+    "dialog": "../../../components/dialog/dialog",
+    "van-field": "../../../miniprogram_npm/vant-weapp/field/index",
+    "mp-html": "../../../components/mp-html/index",
+    "van-icon": "../../../miniprogram_npm/vant-weapp/icon/index",
+    "van-toast": "../../../miniprogram_npm/vant-weapp/toast/index",
+    "van-popup": "../../../miniprogram_npm/vant-weapp/popup/index",
+    "privacy-popup": "components/privacy/privacyPopup",
+    "risk-control": "components/riskControl/index"
+  },
+  "navigationBarTitleText": "注册"
+}

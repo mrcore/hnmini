@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "mp-half-screen-dialog": "../../../../../components/halfScreenDialog/halfScreenDialog"
+  }
+}

@@ -1,0 +1,215 @@
+<navbar backgroundColor="#fff" title="" type="back"></navbar>
+<view class="agreement-content">
+    <view class="ct">
+        <text class="strong">中国平安财产保险股份有限公司</text>
+    </view>
+    <view class="ct">
+        <text class="strong">平安网络购物退货运费损失保险条款</text>
+    </view>
+    <view class="h4">
+        <text class="strong">总则</text>
+    </view>
+    <view>
+        <text class="strong">第一条  </text>本保险合同由保险条款、投保单、保险单、保险凭证以及批单组成。凡涉及本保险合同的约定，均应采用书面形式。</view>
+    <view class="h4">
+        <text class="strong">保险标的</text>
+    </view>
+    <view>
+        <text class="strong">第二条 </text> 本保险合同的保险标的为网络购物商品（以下简称“网购商品”）退货所发生的运费。</view>
+    <view>按照被保险人的不同，网购商品退货所发生的运费分为买方或收货方支付的运费和卖方支付的运费。</view>
+    <view> </view>
+    <view class="h4">
+        <text class="strong">投保人和被保险人</text>
+    </view>
+    <view>
+        <text class="strong">第三条</text>  被保险人为实际承担网购运费的一方。</view>
+    <view> </view>
+    <view class="h4">
+        <text class="strong">保险责任</text>
+    </view>
+    <view>
+        <text class="strong">第四条</text>  在保险期间内，当网购行为发生后，因网购商品实物与网上展示不符或投保人与保险人协商一致的其他理由，买方或收货方在买卖双方约定的退货期间内退货，且卖方允许买方或收货方退货并承诺返还货款，保险人按照保险单约定，在保险金额范围内对被保险人实际支出的退货运费进行赔偿。</view>
+    <view> </view>
+    <view class="h4">
+        <text class="strong">责任免除</text>
+    </view>
+    <view>
+        <text class="strong">第五条</text>  <text class="strong">下列原因造成的损失、费用，保险人不负责赔偿：</text>
+    </view>
+    <view>
+        <text class="strong">（一）投保人、被保险人及其代表的故意行为、犯罪行为、恶意串通行为；</text>
+    </view>
+    <view>
+        <text class="strong">（二）战争、敌对行动、军事行为、武装冲突、罢工、骚乱、暴动、恐怖活动；</text>
+    </view>
+    <view>
+        <text class="strong">（三）核辐射、核爆炸、核污染及其他放射性污染；</text>
+    </view>
+    <view>
+        <text class="strong">（四）地震、海啸；</text>
+    </view>
+    <view>
+        <text class="strong">（五）卖方未发货或买方未收到货物或没有发生实际退货物流；</text>
+    </view>
+    <view>
+        <text class="strong">（六）行政行为或司法行为；</text>
+    </view>
+    <view>
+        <text class="strong">（七）买卖双方未就退货达成一致意见发生的退货行为；</text>
+    </view>
+    <view>
+        <text class="strong">（八）因承运方的责任造成的网购物品本身的损失和损坏。</text>
+    </view>
+    <view>
+        <text class="strong">第六条  下列损失、费用，保险人也不负责赔偿：</text>
+    </view>
+    <view>
+        <text class="strong">（一）所购买商品的本身损失、损坏；</text>
+    </view>
+    <view>
+        <text class="strong">（二）任何间接损失；</text>
+    </view>
+    <view>
+        <text class="strong">（三）其他不属于本保险合同责任范围内的损失和费用。</text>
+    </view>
+    <view>
+        <text class="strong"> </text>
+    </view>
+    <view class="h4">
+        <text class="strong">保险金额与免赔额（率）</text>
+    </view>
+    <view>
+        <text class="strong">第七条</text>  保险金额由投保人与保险人协商确定，并在保险单中载明。</view>
+    <view>
+        <text class="strong">第八条</text>  免赔额（率）与赔偿限额由投保人与保险人在订立保险合同时协商确定，并在保险单中载明。</view>
+    <view> </view>
+    <view class="h4">
+        <text class="strong">保险期间</text>
+    </view>
+    <view>
+        <text class="strong">第九条  </text>保险期间由投保人和保险人约定，以保险单载明的起讫时间为准。</view>
+    <view> </view>
+    <view class="h4">
+        <text class="strong">保险费</text>
+    </view>
+    <view>
+        <text class="strong">第十条  </text>保险费依据保险金额与保险费率计算，并于保险单或保险凭证上载明。<em></em>
+    </view>
+    <view class="h4">
+        <text class="strong">保险人义务</text>
+    </view>
+    <view>
+        <text class="strong">第十一条 </text> 本保险合同成立后，保险人应当及时向投保人签发保险单或其他保险凭证。</view>
+    <view>
+        <text class="strong">第十二条 </text>保险人认为被保险人提供的有关索赔的证明和资料不完整的，应当及时一次性通知投保人、被保险人补充提供。</view>
+    <view>
+        <text class="strong">第十三条  </text>保险人收到被保险人的赔偿保险金的请求后，应当及时作出是否属于保险责任的核定；情形复杂的，应当在三十日内作出核定，但保险合同另有约定的除外。</view>
+    <view>保险人应当将核定结果通知被保险人；对属于保险责任的，在与被保险人达成赔偿保险金的协议后十日内，履行赔偿保险金义务。保险合同对赔偿保险金的期限有约定的，保险人应当按照约定履行赔偿保险金的义务。保险人依照前款约定作出核定后，对不属于保险责任的，应当自作出核定之日起三日内向被保险人发出拒绝赔偿保险金通知书，并说明理由。</view>
+    <view>
+        <text class="strong">第十四条  </text>保险人自收到赔偿保险金的请求和有关证明、资料之日起六十日内，对其赔偿保险金的数额不能确定的，应当根据已有证明和资料可以确定的数额先予支付；保险人最终确定赔偿的数额后，应当支付相应的差额。</view>
+    <view> </view>
+    <view class="h4"> <text class="strong">投保人、被保险人义务</text>
+    </view>
+    <view>
+        <text class="strong">第十五条  </text>订立保险合同时，保险人就保险标的或者被保险人的有关情况提出询问的，投保人应当如实告知。</view>
+    <view>投保人故意或者因重大过失未履行前款规定的如实告知义务，足以影响保险人决定是否同意承保或者提高保险费率的，保险人有权解除保险合同。</view>
+    <view>前款规定的合同解除权，自保险人知道有解除事由之日起，超过三十日不行使而消灭。自合同成立之日起超过二年的，保险人不得解除合同；发生保险事故的，保险人应当承担赔偿保险金的责任。</view>
+    <view>
+        <text class="strong">投保人故意不履行如实告知义务的，保险人对于合同解除前发生的保险事故，不承担赔偿保险金的责任，并不退还保险费。</text>
+    </view>
+    <view>
+        <text class="strong">投保人因重大过失未履行如实告知义务，对保险事故的发生有严重影响的，保险人对于合同解除前发生的保险事故，不承担赔偿保险金的责任，但应当退还保险费。</text>
+    </view>
+    <view>保险人在合同订立时已经知道投保人未如实告知的情况的，保险人不得解除合同；发生保险事故的，保险人应当承担赔偿保险金的责任。</view>
+    <view>
+        <text class="strong">第十六条</text>  除另有约定外，投保人应在保险合同成立时交清保险费。<text class="strong">投保人若未按约定交纳保险费，保险人对其交纳保险费前发生的保险事故，不承担保险责任</text>。</view>
+    <view>
+        <text class="strong">第十七条</text>  知道保险事故发生后，被保险人应该：</view>
+    <view>（一）尽力采取必要、合理的措施，防止或减少损失，<text class="strong">否则，对因此扩大的损失，保险人不承担赔偿责任；</text>
+    </view>
+    <view>（二）及时通知保险人，并说明事故发生的原因、经过和损失情况；故意或者因重大过失未及时通知，致使保险事故的性质、原因、损失程度等难以确定的，<text class="strong">保险人对无法确定的部分，不承担赔偿保险金的责任</text>，但保险人通过其他途径已经及时知道或者应当及时知道保险事故发生的除外。</view>
+    <view>
+        <text class="strong">第十八条</text>  被保险人请求赔偿时，应向保险人提供下列证明和资料：</view>
+    <view>（一）索赔申请书；</view>
+    <view>（二）保险单或保险凭证原件；</view>
+    <view>（三）发生退货商品的网络购物交易记录和交易订单编号；</view>
+    <view>（四）网购商品及退回网购商品的物流信息及运单跟踪记录（记录有物流公司的名称、买卖双方信息、运单编号等）；</view>
+    <view>（五）被保险人的第三方支付帐户信息或银行账户信息，（用于保险人向被保险人支付赔款）；</view>
+    <view>（六）投保人、被保险人所能提供的与确认保险事故的性质、原因、损失程度等有关的其他证明和资料；</view>
+    <view>（七）若被保险人委托他人申请的，还应提供授权委托书原件、委托人和受托人的身份证明等相关证明文件。</view>
+    <view>被保险人因特殊原因不能提供以上材料的，应提供其他合法有效的材料。被保险人未履行前款约定的索赔材料提供义务，导致保险人无法核实损失情况的，<text class="strong">保险人对无法核实的部分不承担赔偿责任。</text>
+    </view>
+    <view class="h4">
+        <text class="strong">赔偿处理</text>
+    </view>
+    <view>
+        <text class="strong">第十九条</text>  保险事故发生时，被保险人对保险标的不具有保险利益的，不得向保险人请求赔偿保险金。</view>
+    <view>
+        <text class="strong">第二十条</text>  保险标的发生保险责任范围内的损失，保险人按保险合同约定进行赔偿，保险人以支付保险金的方式赔偿，并将保险金直接支付到被保险人提供的账户。</view>
+    <view>
+        <text class="strong">第二十一条</text>  保险事故发生时，<text class="strong">如果存在重复保险，保险人按照本保险合同的相应保险金额与其他保险合同及本保险合同相应保险金额总和的比例承担赔偿责任。</text>
+    </view>
+    <view>其他保险人应承担的赔偿金额，<text class="strong">本保险人不负责垫付。若被保险人未如实告知导致保险人多支付赔偿金的，保险人有权向被保险人追回多支付的部分。</text>
+    </view>
+    <view>
+        <text class="strong">第二十二条</text>  发生保险责任范围内的损失，应由有关责任方负责赔偿的，保险人自向被保险人赔偿保险金之日起，在赔偿金额范围内行使被保险人对有关责任方请求赔偿的权利，被保险人应当向保险人提供必要的文件和所知道的有关情况。</view>
+    <view>被保险人已经从有关责任方取得赔偿的，保险人赔偿保险金时，<text class="strong">可以相应扣减被保险人已从有关责任方取得的赔偿金额。</text>
+    </view>
+    <view>
+        <text class="strong">保险事故发生后，在保险人未赔偿保险金之前，被保险人放弃对有关责任方请求赔偿权利的，保险人不承担赔偿责任；</text>保险人向被保险人赔偿保险金后，被保险人未经保险人同意放弃对有关责任方请求赔偿权利的，该行为无效；<text class="strong">由于被保险人故意或者因重大过失致使保险人不能行使请求赔偿的权利的，保险人可以扣减或者要求返还相应的保险金。</text>
+    </view>
+    <view>
+        <text class="strong">第二十三条</text>  被保险人向保险人请求赔偿保险金的诉讼时效期间为二年，自其知道或者应当知道保险事故发生之日起计算。 </view>
+    <view> </view>
+    <view class="h4">
+        <text class="strong">争议处理和法律适用</text>
+    </view>
+    <view>
+        <text class="strong">第二十四条</text>  因履行本保险合同发生的争议，由当事人协商解决。协商不成的，提交保险单载明的仲裁机构仲裁；保险单未载明仲裁机构且争议发生后未达成仲裁协议的，依法向人民法院起诉。</view>
+    <view>
+        <text class="strong">第二十五条</text>  与本保险合同有关的以及履行本保险合同产生的一切争议，适用中华人民共和国法律（不包括港澳台地区法律）。</view>
+    <view> </view>
+    <view class="h4">
+        <text class="strong">其它事项</text>
+    </view>
+    <view>
+        <text class="strong">第二十六条  </text>保险合同当事人均可依法解除保险合同。</view>
+    <view>保险责任开始前，投保人要求解除合同的，应当按照合同约定向保险人支付手续费，保险人应当退还保险费。保险责任开始后，投保人要求解除合同的，保险人应当将已收取的保险费，按照日比例扣除自保险责任开始之日起至合同解除之日止应收的部分后，退还投保人。</view>
+    <view>保险人要求解除合同的，保险人应当将已收取的保险费，按照日比例扣除自保险责任开始之日起至合同解除之日止应收的部分后，退还投保人。</view>
+    <view>
+        <text class="strong">第二十七条</text>  <text class="strong">被保险人在未发生保险事故的情况下，谎称发生了保险事故，向保险人提出赔偿保险金的请求的，保险人有权解除保险合同，并不退还保险费。</text>
+    </view>
+    <view>
+        <text class="strong">投保人、被保险人故意制造保险事故的，保险人有权解除保险合同，不承担赔偿保险金的责任，也不退还保险费。</text>
+    </view>
+    <view>
+        <text class="strong">保险事故发生后，投保人、被保险人以伪造、变造的有关证明、资料或者其他证据，编造虚假的事故原因或者夸大损失程度的，保险人对其虚报的部分不承担赔偿保险金的责任。</text>
+    </view>
+    <view>
+        <text class="strong">投保人、被保险人有前三款所列行为之一，致使保险人支付保险金或者支出费用的，应当退回或者赔偿。</text>
+    </view>
+    <view class="h4">释 义</view>
+    <view>
+        <text class="strong">第二十八条</text>
+    </view>
+    <view style="text-decoration: underline;">
+        <view>
+            <text class="strong">买方</text>：是指购买所需商品的购买方；</view>
+        <view>
+            <text class="strong">卖方</text>：是指销售商品的销售方；</view>
+        <view>
+            <text class="strong">网购商品</text>：是指销售的合法商品；</view>
+        <view>
+            <text class="strong">运费</text>：运费是指由于商品退货、换货导致的寄回卖家所产生的运输费用。</view>
+        <view>附件 补充协议（当该补充协议与正文条款相冲突时，该协议优先级高于正文条款）</view>
+        <view>1. 保险标的</view>
+        <view>本保险合同的保险标的为网络购物商品（以下简称“网购商品”）退货所发生的运费。</view>
+        <view>按照被保险人的不同，网购商品退货所发生的运费分为买方或收货方支付的运费。</view>
+        <view>2. 保险金额与免赔额（率）</view>
+        <view>保险金额由投保人与保险人共同确定，并在保险单中载明。</view>
+        <view>免赔额（率）与赔偿限额由投保人与保险人在订立保险合同时共同确定，并在保险单中载明。</view>
+        <view>
+            <text>针对第十八条，被保险人请求赔偿时，由微信系统发起理赔，传入理赔所需信息，完成理赔，所需信息以实际系统对接为准。</text>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,26 @@
+<halfScreenDialog extClass="no-padding auto-fixed-height bg-gray" open="{{dialogOpen}}">
+    <view slot="content">
+        <view class="desc" wx:if="{{couponTpl.couponInfo.checkCoupon.canReceive}}">
+            <text wx:if="{{isFuGou}}">领老客专享优惠券，下单立减</text>
+            <text wx:elif="{{isXinRen}}">欢迎来店，送你新客专享优惠券</text>
+        </view>
+        <view class="coupon-card fugou_container">
+            <view class="coupon-card__main">
+                <view class="coupon-card__title">
+                    <text class="coupon-card__title-before">立减</text>
+                    <text class="coupon-card__strong price-value">{{couponTpl.couponInfo.discountContent}}</text>
+                </view>
+                <view class="coupon-card__desc" wx:if="{{isFuGou}}">老客专享 · 部分商品可用</view>
+                <view class="coupon-card__desc" wx:elif="{{isXinRen}}">新客专享 · 全店通用</view>
+                <view class="coupon-card__desc" wx:if="{{couponTpl.couponInfo.checkCoupon.canReceive}}">领取后7天内有效</view>
+                <view class="coupon-card__desc" wx:else>7天后失效</view>
+            </view>
+            <view class="coupon-card__extra">
+                <button bindtap="receiveCoupon" class="weui-btn receive_btn" wx:if="{{couponTpl.couponInfo.checkCoupon.canReceive}}"> 领券 </button>
+                <navigator class="weui-btn weui-btn_trasparent" url="plugin-private://wx34345ae5855f892d/pages/couponProducts/couponProducts?couponId={{couponTpl.couponInfo.couponId}}" wx:else>
+                    <view>去使用</view>
+                </navigator>
+            </view>
+        </view>
+    </view>
+</halfScreenDialog>

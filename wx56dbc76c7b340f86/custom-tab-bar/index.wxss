@@ -1,0 +1,48 @@
+.tab-bar-container {
+    background: linear-gradient(180deg,rgba(245,246,250,0),#f5f6fa 80%);
+    bottom: 0;
+    color: #a0a1a3;
+    font-family: PingFang SC;
+    font-size: 20rpx;
+    font-weight: 500;
+    left: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    position: fixed;
+    right: 0;
+    width: 100%
+}
+
+.tab-bar {
+    background-image: url("https://m.hnair.com/cms/config/wxlite/coco/static_pics/202502/P020250208565508574389.png");
+    background-position: 0rpx;
+    background-repeat: no-repeat;
+    background-size: 100%;
+    display: -webkit-flex;
+    display: flex;
+    height: 128rpx;
+    padding: 32rpx 0 16rpx;
+    width: 100%
+}
+
+.tab-bar-icon {
+    height: 48rpx;
+    width: 48rpx
+}
+
+.tab-bar-item {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex: 1;
+    flex: 1;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-justify-content: center;
+    justify-content: center;
+    text-align: center
+}
+
+.tab-bar-item wx-view {
+    font-size: 10px
+}

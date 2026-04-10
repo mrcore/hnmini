@@ -1,0 +1,26 @@
+<view>
+    <view>
+        <view wx:for="{{modules}}" wx:for-index="moduleIndex" wx:for-item="module" wx:key="moduleIndex">
+            <view style="{{'margin-bottom:'+module.marginBottom+'px;'}}" wx:if="{{module.type===1}}">
+                <swiper autoplay="{module.autoPlay}}" bindtap="ontapPicList" circular="{{true}}" class="{{module.resizeText}}" data-module_idx="{{moduleIndex}}" indicatorDots="{{module.indicator}}">
+                    <swiper-item wx:for="{{module.items}}" wx:for-item="picListItem" wx:key="index">
+                        <image data-idx="{{index}}" mode="aspectFill" src="{{picListItem.img}}"></image>
+                    </swiper-item>
+                </swiper>
+            </view>
+            <view class="product_list_module" style="{{'margin-bottom:'+module.marginBottom+'px;'}}" wx:if="{{module.type===2}}">
+                <view class="module_title">{{module.title}}</view>
+                <view bindtap="ontapLookMore" data-module_idx="{{moduleIndex}}" wx:if="{{module.items.length>module.num}}">查看更多</view>
+                <view bindtap="onTapProductList" class="{{module.colNumText}} product_list" data-module_idx="{{moduleIndex}}">
+                    <view class="product_list_item" wx:for="{{module.items}}" wx:for-item="productListItem" wx:key="index">
+                        <block wx:if="{{index<module.num}}">
+                            <image data-idx="{{index}}" src="{{productListItem.img}}"></image>
+                            <view data-idx="{{index}}">{{productListItem.title}}</view>
+                            <view data-idx="{{index}}">￥{{productListItem.priceText}}</view>
+                        </block>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

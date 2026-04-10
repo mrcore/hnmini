@@ -1,0 +1,16 @@
+{
+  "navigationBarBackgroundColor": "#FFF",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "订单详情",
+  "navigationStyle": "custom",
+  "backgroundColor": "#FFF",
+  "backgroundColorTop": "#FFF",
+  "backgroundColorBottom": "#FFF",
+  "usingComponents": {
+    "navbar": "../../../components/navigationBar/navigationBar",
+    "countCtrl": "../../../components/countCtrl/countCtrl",
+    "uploadpic": "../../../components/uploadpic/uploadpic",
+    "selectcellDialog": "../../../components/selectcellDialog/selectcellDialog",
+    "pictureDisplay": "../../../components/pictureDisplay/pictureDisplay"
+  }
+}

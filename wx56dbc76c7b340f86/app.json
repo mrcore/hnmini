@@ -1,0 +1,537 @@
+{
+  "entryPagePath": "pages/index/index",
+  "pages": [
+    "pages/index/index",
+    "pages/common/pageH5/pageH5",
+    "pages/common/pay/index",
+    "pages/user/index/index",
+    "pages/user/service/index",
+    "pages/common/airportList/index",
+    "pages/servicehall/index",
+    "pages/flightsts/search",
+    "pages/fly/index/index",
+    "pages/fly/sceduledDetail/index",
+    "pages/fly/history/index",
+    "pages/fly/historyDetail/index",
+    "pages/flight/airportSelect",
+    "pages/flight/priceCalandar",
+    "pages/common/countrySelect/index",
+    "pages/common/provinceSelect/index",
+    "pages/login/index",
+    "pages/login/accountLogin/login",
+    "pages/login/checkRealname/checkRealname",
+    "pages/login/checkRealname/login",
+    "pages/login/wechatLogin/safe",
+    "pages/login/wechatLogin/checkRealname",
+    "pages/login/register/ffpMemberRegister",
+    "pages/common/pageLocal/index",
+    "pages/login/register/aloneFfpMemberRegister",
+    "pages/login/phoneNLogin/login",
+    "plugin_/wx34345ae5855f892d/pages/home/home",
+    "plugin_/wx34345ae5855f892d/pages/productDetail/productDetail",
+    "plugin_/wx34345ae5855f892d/pages/productShare/productShare",
+    "plugin_/wx34345ae5855f892d/pages/productShare/shareVideo/edit/index",
+    "plugin_/wx34345ae5855f892d/pages/cpsProductDetail/cpsProductDetail",
+    "plugin_/wx34345ae5855f892d/pages/payOrder/payOrder",
+    "plugin_/wx34345ae5855f892d/pages/shoppingCart/shoppingCart",
+    "plugin_/wx34345ae5855f892d/pages/orderList/orderList",
+    "plugin_/wx34345ae5855f892d/pages/orderDetail/orderDetail",
+    "plugin_/wx34345ae5855f892d/pages/userCenter/userCenter",
+    "plugin_/wx34345ae5855f892d/pages/addRefund/addRefund",
+    "plugin_/wx34345ae5855f892d/pages/arbitration/addArbitration/addArbitration",
+    "plugin_/wx34345ae5855f892d/pages/arbitration/arbitrationDetail/arbitrationDetail",
+    "plugin_/wx34345ae5855f892d/pages/arbitration/addAppeal/addAppeal",
+    "plugin_/wx34345ae5855f892d/pages/refundDetail/refundDetail",
+    "plugin_/wx34345ae5855f892d/pages/selectCell/selectCell",
+    "plugin_/wx34345ae5855f892d/pages/liveRooms/liveRooms",
+    "plugin_/wx34345ae5855f892d/pages/categoryProductList/categoryProductList",
+    "plugin_/wx34345ae5855f892d/pages/expressInfoList/expressInfoList",
+    "plugin_/wx34345ae5855f892d/pages/refundExpressInfo/refundExpressInfo",
+    "plugin_/wx34345ae5855f892d/pages/searchProduct/searchProduct",
+    "plugin_/wx34345ae5855f892d/pages/insuranceDetail/insuranceDetail",
+    "plugin_/wx34345ae5855f892d/channels/buy/buy",
+    "plugin_/wx34345ae5855f892d/pages/couponDetail/couponDetail",
+    "plugin_/wx34345ae5855f892d/pages/bindgroup/bindgroup",
+    "plugin_/wx34345ae5855f892d/pages/userCoupon/userCoupon",
+    "plugin_/wx34345ae5855f892d/pages/couponProducts/couponProducts",
+    "plugin_/wx34345ae5855f892d/pages/addOnOrder/addOnOrder",
+    "plugin_/wx34345ae5855f892d/pages/insuranceQa/insuranceQa",
+    "plugin_/wx34345ae5855f892d/pages/insuranceAgree/insuranceAgree",
+    "plugin_/wx34345ae5855f892d/channels/cps/cps",
+    "plugin_/wx34345ae5855f892d/pages/offlineStore/offlineStore",
+    "plugin_/wx34345ae5855f892d/channels/coupons/coupons",
+    "plugin_/wx34345ae5855f892d/pages/invoice/invoice",
+    "plugin_/wx34345ae5855f892d/pages/recommend/recommend",
+    "plugin_/wx34345ae5855f892d/pages/offlineTplProductDetail/offlineTplProductDetail",
+    "plugin_/wx34345ae5855f892d/pages/groupDetail/groupDetail",
+    "plugin_/wx34345ae5855f892d/pages/luckyDetail/luckyDetail",
+    "plugin_/wx34345ae5855f892d/c2c/payOrder/payOrder",
+    "plugin_/wx34345ae5855f892d/pages/offlinePay/offlinePay",
+    "plugin_/wx34345ae5855f892d/pages/offlinePaySucc/offlinePaySucc",
+    "plugin_/wx34345ae5855f892d/pages/agreement/agreement",
+    "plugin_/wx34345ae5855f892d/pages/webview/webview",
+    "plugin_/wx34345ae5855f892d/pages/groupPurchase/groupPurchase",
+    "plugin_/wx34345ae5855f892d/pages/qrcodeVerify/qrcodeVerify",
+    "plugin_/wx34345ae5855f892d/pages/addComment/addComment",
+    "plugin_/wx34345ae5855f892d/pages/productComment/productComment",
+    "plugin_/wx34345ae5855f892d/pages/preview/index",
+    "plugin_/wx34345ae5855f892d/pages/productViolation/productViolation",
+    "plugin_/wx34345ae5855f892d/pages/testPluginConfig/testPluginConfig",
+    "plugin_/wx34345ae5855f892d/open/pay/payOrder/payOrder",
+    "plugin_/wx34345ae5855f892d/pages/complaintGuide/complaintGuide"
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "您的位置信息将用于航班查询及预订时始发城市信息的展示"
+    }
+  },
+  "networkTimeout": {
+    "request": 60000
+  },
+  "plugins": {},
+  "tabBar": {
+    "custom": true,
+    "color": "#A0A1A3",
+    "selectedColor": "#E33B35",
+    "borderStyle": "black",
+    "backgroundColor": "#000",
+    "list": [
+      {
+        "text": "首页",
+        "pagePath": "pages/index/index",
+        "iconPath": "images/home/icon_tabbar_homepage_nor@2x.png",
+        "selectedIconPath": "images/home/icon_tabbar_homepage_sel@2x.png"
+      },
+      {
+        "text": "行程",
+        "pagePath": "pages/fly/index/index",
+        "iconPath": "images/home/icon_tabbar_trip_nor@2x.png",
+        "selectedIconPath": "images/home/icon_tabbar_trip_sel@2x.png"
+      },
+      {
+        "text": "服务大厅",
+        "pagePath": "pages/servicehall/index",
+        "iconPath": "images/home/icon_tabbar_service_nor@2x.png",
+        "selectedIconPath": "images/home/icon_tabbar_service_sel@2x.png"
+      },
+      {
+        "text": "我的",
+        "pagePath": "pages/user/index/index",
+        "iconPath": "images/home/icon_tabbar_mine_nor@2x.png",
+        "selectedIconPath": "images/home/icon_tabbar_mine_sel@2x.png"
+      }
+    ]
+  },
+  "renderer": "webview",
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "__usePrivacyCheck__": true,
+  "componentFramework": "exparser",
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "海南航空",
+    "navigationBarTextStyle": "black",
+    "enablePullDownRefresh": true,
+    "navigationStyle": "default"
+  },
+  "subPackages": [
+    {
+      "root": "subpackages/realname/",
+      "name": "realname",
+      "pages": [
+        "pages/city/index",
+        "pages/face/index",
+        "pages/register/lightUserRegister",
+        "pages/test/index",
+        "pages/accountSafeVerify/index",
+        "pages/accountSafeVerify/verify",
+        "pages/accountSafeVerify/createUser"
+      ]
+    },
+    {
+      "root": "subpackages/coupon/",
+      "name": "coupon",
+      "pages": [
+        "pages/mycoupon/mycoupon",
+        "pages/mycoupon/bindCoupon",
+        "pages/selectcoupon/selectcoupon",
+        "pages/instructions/instructions"
+      ]
+    },
+    {
+      "root": "subpackages/sso/",
+      "name": "sso",
+      "pages": [
+        "pages/index"
+      ]
+    },
+    {
+      "root": "subpackages/meal/",
+      "name": "meal",
+      "pages": [
+        "pages/mealPoint/index",
+        "pages/mealResult/mealResult"
+      ]
+    },
+    {
+      "root": "subpackages/activities/",
+      "name": "activities",
+      "pages": [
+        "pages/ticketlist",
+        "pages/entrance/entrance",
+        "pages/tips/index",
+        "pages/officialAccount/index"
+      ]
+    },
+    {
+      "root": "subpackages/settings/",
+      "name": "settings",
+      "pages": [
+        "pages/index",
+        "pages/safesetting",
+        "pages/version"
+      ]
+    },
+    {
+      "root": "subpackages/flyrecord/",
+      "name": "flyrecord",
+      "pages": [
+        "pages/index"
+      ]
+    },
+    {
+      "root": "subpackages/subMessage/",
+      "name": "subMessage",
+      "pages": [
+        "pages/index"
+      ]
+    },
+    {
+      "root": "subpackages/livePlayer/",
+      "name": "livePlayer",
+      "plugins": {},
+      "pages": [
+        "pages/list",
+        "pages/live",
+        "plugin_/wx2b03c6e691cd7370/pages/live-player-plugin",
+        "plugin_/wx2b03c6e691cd7370/wxlive-components/ext-player/address-preview/address-preview",
+        "plugin_/wx2b03c6e691cd7370/wxlive-components/ext-player/complaint-comment/complaint-comment",
+        "plugin_/wx2b03c6e691cd7370/wxlive-components/ext-player/complaint-room/complaint-room"
+      ]
+    },
+    {
+      "root": "subpackages/specialPassenger/",
+      "name": "specialPassenger",
+      "pages": [
+        "pages/index/index",
+        "pages/tripInfoFill/index",
+        "pages/selectFlight/index",
+        "pages/applicationForm/classA/index",
+        "pages/applicationForm/classA/serviceDog",
+        "pages/applicationForm/classB/index",
+        "pages/submitSuccess/index",
+        "pages/tipp/index",
+        "pages/tips/index",
+        "pages/applyStatus/index",
+        "pages/submittedServices/index",
+        "pages/detail/classA/detail",
+        "pages/detail/classA/update",
+        "pages/detail/classB/detail",
+        "pages/detail/classB/update"
+      ]
+    },
+    {
+      "root": "subpackages/cabinPets/",
+      "name": "cabinPets",
+      "pages": [
+        "pages/index"
+      ]
+    },
+    {
+      "root": "subpackages/air/",
+      "name": "air",
+      "pages": [
+        "pages/flight/index",
+        "pages/flight/flightList",
+        "pages/flight/flightItem",
+        "pages/book/index",
+        "pages/book/passenger",
+        "pages/book/contacter",
+        "pages/refund/applyForRefund",
+        "pages/pending/pendingOrder",
+        "pages/payresult/payresult",
+        "pages/changeTheDate/rescheduledUpgrades",
+        "pages/changeTheDate/rescheduledUpgradesDomestic",
+        "pages/changeTheDate/rescheduleFlight",
+        "pages/changeTheDate/confirmRescheduled",
+        "pages/changeTheDate/changeNotice",
+        "pages/insuranceConfirm/index",
+        "pages/increment/serviceList",
+        "pages/increment/tripList",
+        "pages/increment/paidBaggage",
+        "pages/increment/selectMeal",
+        "pages/book/bigPassengerList",
+        "pages/increment/xProducts/productList",
+        "pages/increment/xProducts/productDetail",
+        "pages/increment/xProducts/orderConfirm"
+      ]
+    },
+    {
+      "root": "subpackages/orders/",
+      "name": "orders",
+      "pages": [
+        "pages/list/index",
+        "pages/order_search/index",
+        "pages/result/index",
+        "pages/orderDetail/index",
+        "pages/refundApply/index",
+        "pages/insuranceOption/index",
+        "pages/serveOrderWebPage/index",
+        "pages/baggage/index",
+        "pages/seatOption/index",
+        "pages/incrementDetail/index",
+        "pages/couponDetail/index",
+        "pages/xProductDetail/index"
+      ]
+    },
+    {
+      "root": "subpackages/user/favorPassenger/",
+      "name": "favorPassenger",
+      "pages": [
+        "pages/list",
+        "pages/passenger",
+        "pages/countryCode"
+      ]
+    },
+    {
+      "root": "subpackages/user/favorContact/",
+      "name": "favorContact",
+      "pages": [
+        "pages/list",
+        "pages/areaCode",
+        "pages/contact"
+      ]
+    },
+    {
+      "root": "subpackages/discountTicket/",
+      "name": "discountTicket",
+      "pages": [
+        "pages/index/index",
+        "pages/xDiscount/index"
+      ]
+    },
+    {
+      "root": "subpackages/excessBaggage/",
+      "name": "excessBaggage",
+      "pages": [
+        "pages/index/index",
+        "pages/detail/index",
+        "pages/unpaidList/index",
+        "pages/pay/index",
+        "pages/payresult/index",
+        "pages/refund/index",
+        "pages/otherQuery/index",
+        "pages/otherList/index",
+        "pages/otherDetail/index"
+      ]
+    },
+    {
+      "root": "subpackages/payoutsBaggage/",
+      "name": "payoutsBaggage",
+      "pages": [
+        "pages/index/index",
+        "pages/detail/index",
+        "pages/bankInput/index",
+        "pages/otherBank/index",
+        "pages/journeyList/index",
+        "pages/orderList/index",
+        "pages/apply/index",
+        "pages/search/index",
+        "pages/applyList/index"
+      ]
+    },
+    {
+      "root": "subpackages/grant/",
+      "name": "grant",
+      "pages": [
+        "pages/index/index",
+        "pages/journeyList/index",
+        "pages/authorization/index",
+        "pages/query/index",
+        "pages/orderList/index",
+        "pages/detail/index"
+      ]
+    },
+    {
+      "root": "subpackages/passengerCabin/",
+      "name": "passengerCabin",
+      "pages": [
+        "pages/index/index",
+        "pages/benefitCard/index",
+        "pages/goodsOrder/index",
+        "pages/pay/index",
+        "pages/payResult/index",
+        "pages/orderList/index",
+        "pages/orderDetail/index",
+        "pages/inputInfo/index",
+        "pages/search/index",
+        "pages/confirm/index",
+        "pages/getjourney/index"
+      ]
+    },
+    {
+      "root": "subpackages/pet/",
+      "name": "pet",
+      "pages": [
+        "pages/query/index",
+        "pages/apply/index",
+        "pages/list/index",
+        "pages/detail/index"
+      ]
+    },
+    {
+      "root": "subpackages/upgradeInvoice/",
+      "name": "upgradeInvoice",
+      "pages": [
+        "pages/list",
+        "pages/areaCode",
+        "pages/apply/index",
+        "pages/invoices/index",
+        "pages/query/index",
+        "pages/upgrades/index",
+        "pages/more/index"
+      ]
+    },
+    {
+      "root": "subpackages/passCode/",
+      "name": "passCode",
+      "pages": [
+        "pages/index",
+        "pages/together",
+        "pages/upload",
+        "pages/success",
+        "pages/result",
+        "pages/detail",
+        "pages/list"
+      ]
+    },
+    {
+      "root": "subpackages/reimbursement/",
+      "name": "reimbursement",
+      "pages": [
+        "pages/index"
+      ]
+    },
+    {
+      "root": "subpackages/electronicInvoice/",
+      "name": "electronicInvoice",
+      "pages": [
+        "pages/index",
+        "pages/ticketNoSearch",
+        "pages/list",
+        "pages/apply",
+        "pages/history",
+        "pages/title/list",
+        "pages/title/add",
+        "pages/title/edit"
+      ]
+    },
+    {
+      "root": "subpackages/wePhoneNo/",
+      "name": "wePhoneNo",
+      "pages": [
+        "pages/index"
+      ]
+    },
+    {
+      "root": "subpackages/flightDynamic/",
+      "name": "flightDynamic",
+      "pages": [
+        "pages/index",
+        "pages/list",
+        "pages/detail",
+        "pages/historyList",
+        "pages/boardingPassTest",
+        "pages/acTypePic",
+        "pages/flightPath",
+        "pages/moreService",
+        "pages/eBoardPage"
+      ]
+    },
+    {
+      "root": "subpackages/noticeTipsDetails/",
+      "name": "noticeTipsDetails",
+      "pages": [
+        "pages/index"
+      ]
+    },
+    {
+      "root": "subpackages/wallet/",
+      "name": "wallet",
+      "pages": [
+        "pages/index"
+      ]
+    },
+    {
+      "root": "subpackages/intercontinentalHotel/",
+      "name": "intercontinentalHotel",
+      "pages": [
+        "pages/index",
+        "pages/ffpMember"
+      ]
+    },
+    {
+      "root": "subpackages/maintainPage/",
+      "name": "maintainPage",
+      "pages": [
+        "pages/index"
+      ]
+    },
+    {
+      "root": "subpackages/common/",
+      "name": "pageFile",
+      "pages": [
+        "pageFile/index",
+        "share/index",
+        "middlePage/index",
+        "smartPage/index",
+        "thirdPartyMPPage/index",
+        "shareTimelinePage/index",
+        "confirmReceipt/index"
+      ]
+    },
+    {
+      "root": "subpackages/serviceHotline/",
+      "name": "serviceHotline",
+      "pages": [
+        "pages/index"
+      ]
+    },
+    {
+      "root": "subpackages/travelInfo/",
+      "name": "travelInfo",
+      "pages": [
+        "pages/index"
+      ]
+    },
+    {
+      "root": "subpackages/safety/",
+      "name": "safety",
+      "pages": [
+        "pages/idSafetyVerify/idSafetyVerify"
+      ]
+    },
+    {
+      "root": "subpackages/otaAir/",
+      "name": "otaAir",
+      "pages": [
+        "pages/book/index",
+        "pages/flightItem/index",
+        "pages/pending/index",
+        "pages/payResult/index"
+      ]
+    }
+  ]
+}

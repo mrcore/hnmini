@@ -1,0 +1,160 @@
+<view class="page {{showNav?'pb-specialbar':'pb-tabandspecialbar'}}" data-weui-theme="light">
+    <navbar backgroundColor="{{navBgColor}}" loading="{{navbar.loading}}" title="{{navbar.title}}" type="back" wx:if="{{showNav}}"></navbar>
+    <view class="page-loading__wrp" wx:if="{{isLoading}}">
+        <view class="page-loading__icon"></view>
+    </view>
+    <view wx:else>
+        <block wx:if="{{!initError}}">
+            <block wx:if="{{cartList.length&&!isLoading}}">
+                <view class="cart-list">
+                    <checkbox-group bindchange="onSelectProductChange">
+                        <view class="cart-item" wx:for="{{cartList}}" wx:key="index">
+                            <mp-slideview bindbuttontap="onSlideButtonTap" bindlongpress="onLongPressCartItem" buttons="{{slideButtons}}" data-index="{{index}}" disable="{{isAndroid}}" icon="{{true}}">
+                                <view bindtap="onShowCartItemActionSheet" class="weui-icon-more__wrp" data-index="{{index}}">
+                                    <view class="weui-icon-more"></view>
+                                </view>
+                                <view class="mod-round-box weui-cells_checkbox weui-flex {{item.isOffShelf?'item_disabled':''}}">
+                                    <view class="cart-item__hd">
+                                        <label for="{{index}}" wx:if="{{!item.loading}}">
+                                            <checkbox checked="{{item.checked}}" class="weui-check" disabled="{{item.disabled}}" id="{{index}}" value="{{index}}"></checkbox>
+                                            <i class="weui-icon-checked"></i>
+                                        </label>
+                                        <view class="page-loading__icon small" wx:else></view>
+                                    </view>
+                                    <view class="cart-item__bd weui-flex__item">
+                                        <view class="weui-flex">
+                                            <navigator data-idx="{{index}}" hoverClass="none" url="plugin-private://wx34345ae5855f892d/pages/productDetail/productDetail?productId={{item.productId}}" wx:if="{{!item.isOffShelf}}">
+                                                <view class="cart-item__thumb">
+                                                    <pictureDisplay positionId="8" productId="{{item.productId}}" src="{{item.thumbImg}}" width="{{64}}"></pictureDisplay>
+                                                </view>
+                                            </navigator>
+                                            <view hoverClass="none" wx:else>
+                                                <view class="cart-item__thumb">
+                                                    <pictureDisplay positionId="8" productId="{{item.productId}}" src="{{item.thumbImg}}" width="{{64}}"></pictureDisplay>
+                                                </view>
+                                            </view>
+                                            <view class="cart-item__info weui-flex__item">
+                                                <navigator class="cart-item__main" data-idx="{{index}}" hoverClass="none" url="plugin-private://wx34345ae5855f892d/pages/productDetail/productDetail?productId={{item.productId}}" wx:if="{{!item.isOffShelf}}">{{item.title}}</navigator>
+                                                <view class="cart-item__main" hoverClass="none" wx:else>{{item.title}}</view>
+                                                <view catchtap="onTapOpenSkuDialog" class="cart-item__opr weui-flex align-center" data-index="{{index}}" wx:if="{{!item.isOffShelf&&item.saleParam}}">
+                                                    <view class="cart-item__sku weui-flex__item {{item.stockNum>0?'':'sale_param_reset'}}">{{item.saleParamText}}</view>
+                                                    <view class="weui-icon-arrow-down"></view>
+                                                </view>
+                                                <block wx:if="{{item.isOffShelf}}">
+                                                    <view class="cart-item__opr weui-flex align-center" wx:if="{{item.saleParam}}">
+                                                        <view class="cart-item__sku weui-flex__item sale_param_reset">{{item.saleParamText}}</view>
+                                                    </view>
+                                                    <view class="weui-flex align-center cart-item__extra">
+                                                        <view class="weui-flex__item align-right">
+                                                            <text class="global-tips_desc">没了</text>
+                                                        </view>
+                                                    </view>
+                                                </block>
+                                                <block wx:if="{{!item.isOffShelf}}">
+                                                    <view class="weui-flex align-center cart-item__extra" wx:if="{{item.stockNum>0&&item.autoSelectSku}}">
+                                                        <view class="weui-flex__item">
+                                                            <text class="price-value_std {{item.estimatePriceText?'':'price-value_primary'}} price-value_middle">¥{{item.salePriceText}}</text>
+                                                            <text class="price-value_regular old-price" wx:if="{{item.showNormalPrice&&item.showNormalPriceText}}">¥{{item.showNormalPriceText}}</text>
+                                                        </view>
+                                                        <countCtrl bindclick="onCntClick" bindunvalidate="onProductCntUnvalidate" bindupdate="onProductCntChange" canBuySpuLimit="{{item.effectiveStockNum}}" class="{{item.isOffShelf?'disabled_cnt':''}}" count="{{item.cnt}}" ctrlBottomTip="{{item.ctrlTip}}" data-index="{{index}}" limit="{{item.stockNum}}" lockUpdateProp="{{item.locked}}" updateCountCtrlCachedValue="{{item.updateCountCtrlCachedValue}}"></countCtrl>
+                                                    </view>
+                                                    <view class="price-value_place" wx:if="{{!item.estimatePriceText&&item.ctrlTip}}"></view>
+                                                    <view class="price-value_std price-value_primary {{toggleClass?'will-change':''}}" wx:if="{{item.estimatePriceText}}">
+                                                        <span class="price-value_content">预估优惠价</span>
+                                                        <span class="price-value_text">¥{{item.estimatePriceText}}</span>
+                                                    </view>
+                                                    <view class="flash-tips_cart" wx:if="{{item.limitedDiscountProductInfo.isLimitedDiscountProduct&&item.limitedDiscountProductInfo.limitedDiscountProductView.isDuringValidTime&&item.limitedDiscountProductInfo.limitedDiscountProductView.limitedDiscountTaskView.countDownText}}">限时抢购 {{item.limitedDiscountProductInfo.limitedDiscountProductView.limitedDiscountTaskView.countDownText}}</view>
+                                                    <view class="cart-item__extra align-right" wx:if="{{!item.autoSelectSku}}">
+                                                        <text class="global-tips_warn">已选"{{item.saleParamText}}"没了，请重新选择</text>
+                                                    </view>
+                                                    <view class="cart-item__extra align-right" wx:elif="{{item.stockNum<1}}">
+                                                        <text class="global-tips_warn">库存不足</text>
+                                                    </view>
+                                                    <view class="cart-item__extra align-right" wx:elif="{{item.cnt>item.stockNum}}">
+                                                        <text class="global-tips_warn">库存仅剩{{item.stockNum}}件</text>
+                                                    </view>
+                                                </block>
+                                            </view>
+                                        </view>
+                                    </view>
+                                </view>
+                            </mp-slideview>
+                            <view bindtap="onTapDeleteCartItem" captureCatch="onTapDeleteCartItem" class="cart-item-delete" data-index="{{index}}" wx:if="{{isAndroid&&item.showDelete}}">删除</view>
+                        </view>
+                    </checkbox-group>
+                </view>
+                <view class="bottom-tips__placeholder" wx:if="{{addOnInfo}}"></view>
+                <view class="page-ft_fixed {{showNav?'the-end':''}} special-shape">
+                    <view wx:if="{{addOnInfo}}">
+                        <navigateWithData bindbeforenavigate="onTapAddOnOrder" hoverClass="none" url="plugin-private://wx34345ae5855f892d/pages/addOnOrder/addOnOrder">
+                            <view class="bottom-tips bottom-tips_access">
+                                <view class="botton-tips__main "> 再买 <text class="price-value_std">¥{{addOnInfo.discountConditionNeedPriceText}}</text> 指定商品，立减 <text class="price-value_std">¥{{addOnInfo.discountFeeText}}</text>
+                                </view>
+                                <view class="botton-tips__extra">去凑单</view>
+                                <view class="weui-icon-arrow"></view>
+                            </view>
+                        </navigateWithData>
+                    </view>
+                    <view class="page-ft__content">
+                        <view class="weui-flex__item weui-cells_checkbox">
+                            <label bindtap="onTapSelectAll" class="" for="all-check">
+                                <checkbox checked="{{selectAll}}" class="weui-check" disabled="{{!selectableCnt}}" id="all-check"></checkbox>
+                                <i class="weui-icon-checked"></i>
+                                <text class="label-tips">全选</text>
+                            </label>
+                        </view>
+                        <view class="price__wrp">
+                            <view bindtap="onTapShowChargeDetail" class="price__inner" wx:if="{{!genOrderLoading}}">
+                                <view class="price__row">
+                                    <text class="global-tips_desc">合计</text>
+                                    <text class="price-value_std price-value_primary price-value_middle">￥{{chargeDetail.productPrice}}</text>
+                                </view>
+                                <view class="price__row icon-arrow-background-color">
+                                    <text class="global-tips_desc">共{{chargeDetail.totalCnt}}件，</text>
+                                    <text class="global-tips_desc">已减</text>
+                                    <text class="price-value_std global-tips_desc">¥{{chargeDetail.shopCoupon}}</text>
+                                </view>
+                            </view>
+                            <view class="page-loading__icon small" wx:else></view>
+                        </view>
+                        <view bindtap="onTapChargeWithoutSelected" class="weui-btn_buy {{false?'weui-btn_loading':''}}" wx:if="{{!selectedCartList.length}}">
+                            <view class="btn-icon_buy">结算</view>
+                        </view>
+                        <navigateWithData bindbeforenavigate="onTapNavigator" class="weui-btn_buy {{false?'weui-btn_loading':''}}" hoverClass="none" url="plugin-private://wx34345ae5855f892d/pages/payOrder/payOrder" wx:else>
+                            <view class="btn-icon_buy">结算</view>
+                        </navigateWithData>
+                    </view>
+                </view>
+            </block>
+            <view class="empty-tips" wx:if="{{!cartList.length&&!isLoading}}">购物袋暂无商品</view>
+        </block>
+        <retry bindretry="loadShoppingCart" wx:else></retry>
+    </view>
+    <halfScreenDialog extClass="hide-ft" needScroll="{{false}}" open="{{chargeDetailDialogOpen}}">
+        <view slot="title">金额优惠明细</view>
+        <view class="half-dialog__content_meta-info" slot="content">
+            <view class="weui-flex">
+                <view class="weui-flex__item">商品总价</view>
+                <view class="price-value_std">￥{{chargeDetail.rawProductPrice}}</view>
+            </view>
+            <view class="weui-flex">
+                <view class="weui-flex__item">店铺优惠</view>
+                <view class="price-value_std">-￥{{chargeDetail.shopCoupon}}</view>
+            </view>
+            <view class="weui-flex">
+                <view class="weui-flex__item"> 合计 <view class="global-tips_desc">合计金额不含运费</view>
+                </view>
+                <view class="price-value_std">￥{{chargeDetail.productPrice}}</view>
+            </view>
+        </view>
+    </halfScreenDialog>
+    <skuDialog autoSelectSku="{{skuDialog.autoSelectSku}}" bindchange="onSelectSkuChange" bindclose="onSkuDialogClose" bindcntChange="onBuyCntChange" bindcntUnvalidate="onBuyCntUnvalidate" bindselectAll="onSelectAllSku" cnt="{{skuDialog.buyCount}}" cntLimit="{{skuDialog.buyLimit}}" defaultImg="{{skuDialog.defaultImg}}" extraInfo="{{extraInfo}}" productSkus="{{skuDialog.productSkus}}" selectedSku="{{skuDialog.selectedSku}}" skuDialogOpen="{{skuDialog.open}}">
+        <view class="page-ft__content" slot="footer">
+            <view class="weui-flex__item">
+                <view bindtap="onTapChangeSku" class="weui-btn weui-btn_primary {{skuDialog.btnSkuDisabled?'weui-btn_disabled':''}}" disabled="{{skuDialog.btnSkuDisabled}}">确定</view>
+            </view>
+        </view>
+    </skuDialog>
+</view>
+<authorizeDialog bindcloseAuth="onCloseAuthDialog" bindsetsuccess="setAuthSuccess" dialogOpen="{{authDialogOpen}}"></authorizeDialog>
+<view bindtap="onTapMask" class="mask" wx:if="{{showMask>-1}}"></view>

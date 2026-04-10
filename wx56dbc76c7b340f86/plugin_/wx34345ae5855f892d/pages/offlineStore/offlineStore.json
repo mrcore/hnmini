@@ -1,0 +1,24 @@
+{
+  "navigationBarBackgroundColor": "#EDEDED",
+  "navigationBarTextStyle": "white",
+  "navigationBarTitleText": "首页",
+  "navigationStyle": "custom",
+  "backgroundColor": "#EDEDED",
+  "backgroundColorTop": "#EDEDED",
+  "backgroundColorBottom": "#EDEDED",
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar",
+    "shopBarWithCart": "../../components/shopBarWithCart/shopBarWithCart",
+    "shelfGoodItem": "../../components/shelfGoodItem/shelfGoodItem",
+    "skuPop": "../../components/skuPop/skuPop",
+    "tabbar": "../../components/tabbar/tabbar",
+    "halfScreenDialog": "../../components/halfScreenDialog/halfScreenDialog",
+    "userCenter": "../userCenter/userCenter",
+    "orderList": "../orderList/orderList",
+    "retry": "../../components/retry/retry",
+    "shopInfoDialog": "../../components/shopInfoDialog/shopInfoDialog",
+    "recycle-view": "../../miniprogram_npm/miniprogram-recycle-view/recycle-view",
+    "recycle-item": "../../miniprogram_npm/miniprogram-recycle-view/recycle-item",
+    "couponDialog": "../../components/couponDialog/couponDialog"
+  }
+}

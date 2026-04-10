@@ -1,0 +1,14 @@
+<view class="good-item {{extClass}}">
+    <view class="good-item__hd">
+        <image class="good-item__image" mode="aspectFill" src="{{productData.thumbImg}}"></image>
+    </view>
+    <view class="good-item__bd">
+        <view class="good-item__name">{{productData.title}}</view>
+        <view class="good-item__extra weui-flex">
+            <view class="weui-flex__item">
+                <view class="price-value_primary price-value_std price-value_middle">{{productData.salePriceText}}</view>
+            </view>
+            <countCtrl bindunvalidate="onProductCntUnvalidate" bindupdate="onProductCntChange" class="{{productData.isOffShelf?'disabled_cnt':''}}" count="{{productData.cnt}}" data-index="{{index}}" extClass="brand-small" limit="{{productData.stockNum}}" lockUpdateProp="{{productData.locked}}" updateCountCtrlCachedValue="{{productData.updateCountCtrlCachedValue}}"></countCtrl>
+        </view>
+    </view>
+</view>

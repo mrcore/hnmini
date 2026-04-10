@@ -1,0 +1,4 @@
+<view class="upload_list" wx:if="{{showType==='picture'||showType==='littlePicture'}}">
+    <picture bindtap="handleClickAction" data-index="{{index}}" description="{{file.description}}" disabled="{{disabled}}" isVideo="{{file.isVideo}}" previewUrl="{{file.previewUrl||file.remoteUrl}}" size="{{showType==='picture'?'big':'little'}}" status="{{file.status}}" wx:for="{{fileList}}" wx:for-item="file" wx:key="previewUrl"></picture>
+    <addBtn bindtap="handleClickAdd" disabled="{{disabled}}" size="{{showType==='picture'?'big':'little'}}" wx:if="{{fileList.length<multiple}}"></addBtn>
+</view>

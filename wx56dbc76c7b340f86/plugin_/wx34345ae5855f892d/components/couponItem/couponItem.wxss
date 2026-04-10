@@ -1,0 +1,363 @@
+@font-face {
+    font-family: WeChatSansSS-Medium;
+    src: url(https://res.wx.qq.com/a/wx_fed/cdn_libs/res/WeChatSans/1.1.0/WeChatSansSS-Medium.ttf)
+}
+
+@font-face {
+    font-family:WeChatSansSS-Regular;src:url(https://res.wx.qq.com/a/wx_fed/cdn_libs/res/WeChatSans/1.1.0/WeChatSansSS-Regular.ttf)
+}
+
+@font-face {
+    font-family:WeChatSansStd-Light;src:url(https://res.wx.qq.com/a/wx_fed/cdn_libs/res/WeChatSans/1.1.0/WeChatSansStd-Light.ttf)
+}
+
+@font-face {
+    font-family:WeChatSansStd-Medium;src:url(https://res.wx.qq.com/a/wx_fed/cdn_libs/res/WeChatSans/1.1.0/WeChatSansStd-Medium.ttf)
+}
+
+@font-face {
+    font-family:WeChatSansStd-Regular;src:url(https://res.wx.qq.com/a/wx_fed/cdn_libs/res/WeChatSans/1.1.0/WeChatSansStd-Regular.ttf)
+}
+
+.price-value {
+    font-family: WeChatSansSS-Medium
+}
+
+.price-value_ssRegular {
+    font-family: WeChatSansSS-Regular
+}
+
+.price-value_light {
+    font-family: WeChatSansStd-Light
+}
+
+.price-value_regular {
+    font-family: WeChatSansStd-Regular
+}
+
+.price-value_std {
+    font-family: WeChatSansStd-Medium
+}
+
+.price-value_primary {
+    color: var(--weui-BRAND)
+}
+
+.price-value_large {
+    font-size: 48rpx;
+    line-height: 56rpx
+}
+
+.price-value_big {
+    font-size: 44rpx
+}
+
+.price-value_middle {
+    font-size: 34rpx
+}
+
+.old-price {
+    color: var(--weui-FG-2);
+    display: inline-block;
+    font-size: 28rpx;
+    line-height: 1;
+    margin-left: 8rpx;
+    position: relative
+}
+
+.old-price:before {
+    background-color: var(--weui-BG-2);
+    height: 3px
+}
+
+.old-price:after,.old-price:before {
+    content: "";
+    left: -2px;
+    position: absolute;
+    right: -2px;
+    top: 60%;
+    -webkit-transform: translateY(-50%) scaleY(.5);
+    transform: translateY(-50%) scaleY(.5)
+}
+
+.old-price:after {
+    background-color: var(--weui-FG-1);
+    height: 1px
+}
+
+.old-price.light {
+    color: #fff
+}
+
+.old-price.light:before {
+    background-color: hsla(0,0%,100%,.2)
+}
+
+.old-price.light:after {
+    background-color: #fff
+}
+
+.global-tips_strong {
+    color: var(--weui-FG-0)
+}
+
+.global-tips_desc {
+    color: var(--weui-FG-1)
+}
+
+.global-tips_warn {
+    color: var(--weui-RED)
+}
+
+.global-tips_theme {
+    color: var(--weui-BRAND)
+}
+
+.global-link {
+    color: var(--weui-LINK)
+}
+
+.align-center {
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center
+}
+
+.align-start {
+    -webkit-box-align: start;
+    -webkit-align-items: flex-start;
+    align-items: flex-start
+}
+
+.align-right {
+    text-align: right
+}
+
+.align-middle {
+    vertical-align: middle
+}
+
+.line-through {
+    text-decoration: line-through
+}
+
+.bolder {
+    font-weight: 600
+}
+
+.font-medium {
+    font-weight: 500
+}
+
+wx-image {
+    background-color: var(--weui-BG-1)
+}
+
+wx-image.loading-placeholder {
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='48' height='48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill-rule='evenodd' opacity='.04'%3E%3Cpath d='M17.84 0c4.01 0 7.44 3.497 7.44 7.368v4.629h6.009c1.21 0 2.222.9 2.379 2.086l.016.163.607 9.52-.007-.008c-12.711 1.929-22.416 11.235-22.617 22.443l-.003.355c0 .334.013.683.036 1.058l.026.384H2.4a2.398 2.398 0 0 1-2.4-2.4v-.076l.005-.076 1.992-31.2a2.403 2.403 0 0 1 2.231-2.243l.164-.005 6.008-.001V7.368c0-3.794 3.295-7.228 7.2-7.364zm16.725 28.054 1.111 17.392a2.4 2.4 0 0 1-2.24 2.547l-.077.004h-.078l-20.763.001c1.158-10.1 10.405-18.219 22.047-19.944zM17.84 2.88c-2.406 0-4.56 2.195-4.56 4.488v4.629h9.12V7.368c0-2.227-2.032-4.362-4.354-4.483z' fill-rule='nonzero'/%3E%3Cpath d='m46.55 22.856.069-.022c.593-.177.979-.662.979-1.236 0-.578-.386-1.063-.972-1.236l-.077-.024c-3.293-.9-3.612-4.063-3.645-4.723a1.29 1.29 0 0 0-1.306-1.217c-.7 0-1.262.524-1.308 1.25-.029.627-.348 3.79-3.624 4.686l-.084.024c-.598.177-.982.662-.982 1.24 0 .574.384 1.059.994 1.241l.053.017c3.295.9 3.614 4.063 3.645 4.72a1.292 1.292 0 0 0 1.306 1.222c.7 0 1.262-.525 1.308-1.252.031-.627.35-3.79 3.643-4.69'/%3E%3C/g%3E%3C/svg%3E");
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: 48px 48px
+}
+
+.icon-20 {
+    height: 40rpx;
+    margin-right: 8rpx;
+    width: 40rpx
+}
+
+.placeholder {
+    color: var(--weui-FG-2)
+}
+
+wx-icon {
+    vertical-align: middle
+}
+
+.empty-tips {
+    color: var(--weui-FG-2);
+    font-size: 32rpx;
+    padding: 356rpx 40rpx;
+    text-align: center
+}
+
+.empty-tips .empty-tips__text {
+    margin-bottom: 16rpx
+}
+
+.empty-tips .empty-tips__text+.weui-btn {
+    margin-top: 48rpx
+}
+
+.coupon-card {
+    -webkit-box-align: stretch;
+    -webkit-align-items: stretch;
+    align-items: stretch;
+    border-radius: 16rpx;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    overflow: hidden
+}
+
+.normal-card {
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    background-color: #fff;
+    height: 72px;
+    padding: 0 32rpx
+}
+
+.normal-card:after {
+    display: none
+}
+
+.normal-card .weui-btn {
+    min-width: 120rpx
+}
+
+.coupon-card__main {
+    -webkit-box-flex: 1;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    background-color: #fff;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex: 1;
+    flex: 1;
+    margin-right: 6px;
+    padding: 0 32rpx;
+    position: relative
+}
+
+.coupon-card__main:after {
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='6' height='72' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'%3E%3Cdefs%3E%3Cpath d='M6 0v72a3 3 0 0 0-5.995-.176L0 72V0a3 3 0 0 0 5.995.176L6 0z' id='a'/%3E%3C/defs%3E%3Cuse fill='%23FFF' xlink:href='%23a' fill-rule='evenodd'/%3E%3C/svg%3E");
+    background-position: 0;
+    background-size: 6px 72px;
+    content: "";
+    height: 72px;
+    left: 100%;
+    position: absolute;
+    top: 0;
+    width: 6px;
+    z-index: 1px
+}
+
+.coupon-card__extra {
+    -webkit-box-align: center;
+    -webkit-box-pack: center;
+    -webkit-align-items: center;
+    align-items: center;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='73' height='72' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'%3E%3Cdefs%3E%3ClinearGradient x1='52.336%25' y1='12.806%25' x2='29.167%25' y2='47.065%25' id='c'%3E%3Cstop stop-color='%23FFF' stop-opacity='0' offset='0%25'/%3E%3Cstop stop-color='%23FFF' stop-opacity='.209' offset='100%25'/%3E%3C/linearGradient%3E%3Cpath id='a' d='M.5 0h72v72H.5z'/%3E%3C/defs%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cmask id='b' fill='%23fff'%3E%3Cuse xlink:href='%23a'/%3E%3C/mask%3E%3Cpath d='M158.144-48c3.567 0 4.86.371 6.163 1.069a7.27 7.27 0 0 1 3.024 3.024c.698 1.303 1.069 2.596 1.069 6.163v147.488c0 3.567-.371 4.86-1.069 6.163a7.27 7.27 0 0 1-3.024 3.024c-1.303.698-2.596 1.069-6.163 1.069H84.4c-32.643 0-60.938-18.62-74.841-45.819a3 3 0 0 0-2.417-5.16C2.802 58.886.4 47.724.4 36S2.802 13.114 7.14 2.977A3 3 0 0 0 9.562-2.18C23.461-29.38 51.756-48 84.4-48h73.744z' fill='%23FF8969' mask='url(%23b)'/%3E%3Cpath d='M-139.688 309h-9.977c-.834-9.46-1.335-17.817-1.335-25.572C-151 125.115-15.086-6.957 163.508-34.1c.49-1.2.49-1.2.889 0 21.356 5.917 52.735 37.506 53.57 54.587 0 .234.033.501.033.735C30.83 27.005-125.005 151.322-139.688 309z' fill='url(%23c)' mask='url(%23b)'/%3E%3C/g%3E%3C/svg%3E");
+    background-position: 0;
+    background-size: auto 100%;
+    color: #fff;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    font-weight: 600;
+    height: 72px;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-left: -11px;
+    position: relative;
+    width: 72px;
+    z-index: 2px
+}
+
+.coupon-card__extra:active {
+    -webkit-filter: brightness(90%);
+    filter: brightness(90%)
+}
+
+.coupon-card__extra.disabled {
+    color: hsla(0,0%,100%,.3)
+}
+
+.coupon-card__extra.disabled:active {
+    -webkit-filter: none;
+    filter: none
+}
+
+.bg {
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='73' height='72' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'%3E%3Cdefs%3E%3ClinearGradient x1='52.336%25' y1='12.806%25' x2='29.167%25' y2='47.065%25' id='c'%3E%3Cstop stop-color='%23FFF' stop-opacity='0' offset='0%25'/%3E%3Cstop stop-color='%23FFF' stop-opacity='.209' offset='100%25'/%3E%3C/linearGradient%3E%3Cpath id='a' d='M.5 0h72v72H.5z'/%3E%3C/defs%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cmask id='b' fill='%23fff'%3E%3Cuse xlink:href='%23a'/%3E%3C/mask%3E%3Cpath d='M158.144-48c3.567 0 4.86.371 6.163 1.069a7.27 7.27 0 0 1 3.024 3.024c.698 1.303 1.069 2.596 1.069 6.163v147.488c0 3.567-.371 4.86-1.069 6.163a7.27 7.27 0 0 1-3.024 3.024c-1.303.698-2.596 1.069-6.163 1.069H84.4c-32.643 0-60.938-18.62-74.841-45.819a3 3 0 0 0-2.417-5.16C2.802 58.886.4 47.724.4 36S2.802 13.114 7.14 2.977A3 3 0 0 0 9.562-2.18C23.461-29.38 51.756-48 84.4-48h73.744z' fill='%23FF8969' mask='url(%23b)'/%3E%3Cpath d='M-139.688 309h-9.977c-.834-9.46-1.335-17.817-1.335-25.572C-151 125.115-15.086-6.957 163.508-34.1c.49-1.2.49-1.2.889 0 21.356 5.917 52.735 37.506 53.57 54.587 0 .234.033.501.033.735C30.83 27.005-125.005 151.322-139.688 309z' fill='url(%23c)' mask='url(%23b)'/%3E%3C/g%3E%3C/svg%3E")
+}
+
+.border {
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='6' height='72' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'%3E%3Cdefs%3E%3Cpath d='M6 0v72a3 3 0 0 0-5.995-.176L0 72V0a3 3 0 0 0 5.995.176L6 0z' id='a'/%3E%3C/defs%3E%3Cuse fill='%23FFF' xlink:href='%23a' fill-rule='evenodd'/%3E%3C/svg%3E")
+}
+
+.coupon-card__hd {
+    overflow: hidden;
+    padding-right: 32rpx;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100rpx
+}
+
+.coupon-card__hd .price-value {
+    -webkit-box-pack: center;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    font-size: 28rpx;
+    -webkit-justify-content: center;
+    justify-content: center
+}
+
+.coupon-card__hd .font-size-1,.coupon-card__hd .font-size-2,.coupon-card__hd .font-size-3 {
+    font-size: 52rpx
+}
+
+.coupon-card__hd .font-size-4 {
+    font-size: 40rpx
+}
+
+.coupon-card__hd .font-size-5 {
+    font-size: 36rpx
+}
+
+.coupon-card__hd .font-size-6 {
+    font-size: 30rpx
+}
+
+.coupon-card__hd .font-size-7 {
+    font-size: 26rpx
+}
+
+.coupon-card__hd .font-size-8 {
+    font-size: 22rpx
+}
+
+.coupon-card__bd {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
+    flex: 1;
+    width: 0
+}
+
+.coupon-card__ft {
+    font-size: 0;
+    margin-left: 32rpx
+}
+
+.coupon-card__desc {
+    font-size: 28rpx;
+    margin-bottom: 4rpx
+}
+
+.coupon-card__tips {
+    color: rgba(0,0,0,.3);
+    font-size: 24rpx
+}
+
+.coupon-card_simple .price-value {
+    font-size: 44rpx
+}
+
+.coupon-card_simple .coupon-card__extra {
+    width: 112rpx
+}

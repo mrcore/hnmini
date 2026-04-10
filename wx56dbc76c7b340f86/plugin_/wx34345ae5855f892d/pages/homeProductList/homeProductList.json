@@ -1,0 +1,16 @@
+{
+  "navigationBarBackgroundColor": "#EDEDED",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "订单详情",
+  "backgroundColor": "#EDEDED",
+  "navigationStyle": "custom",
+  "backgroundColorTop": "#EDEDED",
+  "backgroundColorBottom": "#EDEDED",
+  "usingComponents": {
+    "tabbar": "../../components/tabbar/tabbar",
+    "navtab": "../../components/navTab/navTab",
+    "navbar": "../../components/navigationBar/navigationBar",
+    "productList": "../../components/productList/productList",
+    "retry": "../../components/retry/retry"
+  }
+}

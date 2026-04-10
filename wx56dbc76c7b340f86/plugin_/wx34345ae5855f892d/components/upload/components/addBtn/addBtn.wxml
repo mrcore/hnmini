@@ -1,0 +1,3 @@
+<view class="weui-uploader__input add_btn {{size==='little'?'add_btn_little':''}} {{disabled?'add_btn_disabled':''}}">
+    <view class="add_btn_icon"></view>
+</view>

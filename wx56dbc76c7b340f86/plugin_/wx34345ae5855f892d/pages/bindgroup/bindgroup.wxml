@@ -1,0 +1,103 @@
+<view class="page pb-default">
+    <navbar backgroundColor="#ededed" bindtap="onTapHomeBtn" type="home">
+        <view class="shop-info" slot="left">
+            <image alt class="shop-head__img" mode="aspectFill" src="{{shopInfo.headImg}}"></image>
+            <text class="shop-head__name">{{shopInfo.name}}</text>
+        </view>
+    </navbar>
+    <view class="page__bd">
+        <block wx:if="{{!isLoading}}">
+            <view class="header-title" wx:if="{{actionType===CouponActionType.RECEIVE||actionType===CouponActionType.SHARE&&hasAuth}} ">
+                <view style="text-align:center;" wx:if="{{actionType===CouponActionType.SHARE&&hasAuth}}"> 专属福利 </view>
+                <view style="text-align:center;" wx:if="{{actionType===CouponActionType.RECEIVE}}">
+                    <view wx:if="{{personPageStatus.isFromGruop}}">
+                        <view wx:if="{{openGId&&canUseOpenData}}">
+                            <open-data openGid="{{openGId}}" type="groupName"></open-data> · 专属福利 </view>
+                        <block wx:else>本群专属福利</block>
+                    </view>
+                    <view wx:else>群成员才可领取该专属福利</view>
+                </view>
+                <view class="desc">{{notes}}</view>
+            </view>
+            <view wx:if="{{actionType===CouponActionType.SHARE&&!hasAuth}}">
+                <view class="recieve-body">
+                    <view class="info-icon"></view>
+                </view>
+                <view class="noauth">暂无权限</view>
+                <view class="noauth-desc">暂时无权限分享该专属优惠券，如需分享，请联系店长前往“店铺信息-成员管理”开通“优惠券”权限。</view>
+                <view class="btn-box">
+                    <button bindtap="onTapHomeBtn" class="weui-btn weui-btn_trasparent grey-btn">我知道了</button>
+                </view>
+            </view>
+        </block>
+        <template is="{{couponTpl.tplName}}" data="{{couponTpl:couponTpl,...personPageStatus}}" wx:if="{{actionType===CouponActionType.RECEIVE||actionType===CouponActionType.SHARE&&hasAuth}}"></template>
+    </view>
+    <block wx:if="{{actionType===CouponActionType.SHARE&&personPageStatus.canShare&&hasAuth}}">
+        <button class="weui-btn share-btn" openType="share">分享到群</button>
+        <view class="grey-text share-desc">指定可领用该优惠券的群</view>
+    </block>
+    <block wx:if="{{actionType===CouponActionType.RECEIVE}}">
+        <view class="products-recommand__title">更多商品推荐</view>
+        <commonProductList class="reach_bottom"></commonProductList>
+    </block>
+    <painter bindimgOk="getCoverImg" id="coupon-painter" info="{{couponTpl}}" showPaint="{{updatePainter}}"></painter>
+</view>
+<template name="invalidCouponTpl">
+    <view class="empty-tips">{{couponTpl.errMsg}}</view>
+</template>
+<template name="defaultCouponTpl">
+    <view class="coupon-card">
+        <view class="coverimg" wx:if="{{!isFromGruop}}"></view>
+        <view class="coupon-card__main">
+            <view class="coupon-card__title">
+                <text class="coupon-card__title-before" wx:if="{{couponTpl.couponInfo.discountType==='fee'}}">
+          立减
+        </text>
+                <text class="coupon-card__strong price-value">{{couponTpl.couponInfo.numberContent}}</text>
+                <text class="zhe-text" wx:if="{{couponTpl.couponInfo.discountType==='num'}}">折</text>
+            </view>
+            <view class="coupon-card__desc">{{couponTpl.couponInfo.discountCondition}}</view>
+            <view class="coupon-card__desc">{{couponTpl.couponInfo.validTimeText}}</view>
+            <view class="coupon-card__desc" style="margin-top:32rpx">还剩{{couponTpl.couponInfo.stockInfo.issuedNum}}张</view>
+        </view>
+        <view class="coupon-card__extra" wx:if="{{pageActionType==='1'}}">
+            <button bindtap="receiveCoupon" class="weui-btn weui-btn_trasparent" wx:if="{{couponTpl.couponInfo.checkCoupon.canReceive&&isFromGruop}}"> 领券 </button>
+            <button bindtap="goToUse" class="weui-btn weui-btn_trasparent" wx:if="{{!couponTpl.couponInfo.checkCoupon.canReceive&&isFromGruop}}"> 进店使用 </button>
+        </view>
+    </view>
+</template>
+<template name="singleProductCouponTpl">
+    <view class="coupon-card_product">
+        <view class="coupon-card_product__bd">
+            <view class="coverimg" wx:if="{{!isFromGruop}}"></view>
+            <view class="headline-info">
+                <image bindtap="onTapProduct" class="coupon-card_product__banner left" data-id="{{couponTpl.productData.productId}}" mode="aspectFill" src="{{couponTpl.productData.img}}"></image>
+                <view bindtap="onTapProduct" class="right" data-id="{{couponTpl.productData.productId}}"> {{couponTpl.productData.info.title}} </view>
+            </view>
+            <view wx:if="{{couponTpl.productData.showDiscountPrice}}">
+                <view class="coupon-card_product__meta">
+                    <view class="coupon-card_product__label">券后</view>
+                    <view class="coupon-card_product__value">
+                        <text class="price-value_std bigger">¥{{couponTpl.productData.discountPriceText}}</text>
+                        <text wx:if="{{!couponTpl.productData.onlyOnePrice}}">起</text>
+                    </view>
+                </view>
+                <view class="coupon-card_product__meta">
+                    <view class="coupon-card_product__label">原价</view>
+                    <view class="coupon-card_product__value">
+                        <text class="old-price light">¥{{couponTpl.productData.originalPriceText}}</text>
+                    </view>
+                </view>
+            </view>
+            <view wx:else>
+                <view class="price-value_regular">¥{{couponTpl.productData.originalPriceText}}</view>
+            </view>
+            <block wx:if="{{pageActionType==='1'}}">
+                <button bindtap="receiveCoupon" class="weui-btn weui-btn_trasparent product-btn" wx:if="{{couponTpl.couponInfo.checkCoupon.canReceive&&isFromGruop}}"> 领券 </button>
+                <button bindtap="goToUse" class="weui-btn weui-btn_trasparent product-btn" wx:elif="{{!couponTpl.couponInfo.checkCoupon.canReceive&&isFromGruop}}"> 进店使用 </button>
+                <view style="height:216rpx;width:100%;" wx:else></view>
+            </block>
+            <view style="height:216rpx;width:100%;" wx:else></view>
+        </view>
+    </view>
+</template>

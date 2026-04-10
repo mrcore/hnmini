@@ -1,0 +1,154 @@
+page {
+    background: #f8f8f8
+}
+
+.service-hall {
+    display: -webkit-flex;
+    display: flex;
+    padding: 104rpx 0 0rpx
+}
+
+.service-hall-left {
+    background: #fff;
+    border-radius: 0rpx 34rpx 34rpx 0rpx;
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+    height: calc(100vh - 350rpx);
+    overflow: hidden;
+    position: relative;
+    width: 187rpx
+}
+
+.service-hall-right {
+    -webkit-flex: 1;
+    flex: 1;
+    height: calc(100vh - 350rpx);
+    padding: 0 24rpx
+}
+
+.service-tab-scroll {
+    height: 100%;
+    overflow: scroll;
+    width: 100%
+}
+
+.service-tab-scroll::-webkit-scrollbar {
+    display: none
+}
+
+.hall-tab-item {
+    word-wrap: break-word;
+    -webkit-align-items: center;
+    align-items: center;
+    color: #484848;
+    display: -webkit-flex;
+    display: flex;
+    font-size: 28rpx;
+    font-weight: 400;
+    height: 108rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+    word-break: break-all
+}
+
+.hall-tab-item-active {
+    background: url(https://m.hnair.com/cms/config/wxlite/coco/static_pics/202503/P020250319511175452340.png) no-repeat 50%;
+    background-size: 188rpx 108rpx;
+    color: #1e1e1f;
+    font-size: 30rpx;
+    font-weight: 600;
+    position: relative
+}
+
+.hall-tab-item-active-icon-top {
+    height: 50rpx;
+    position: absolute;
+    right: -2rpx;
+    top: -48rpx;
+    width: 50rpx
+}
+
+.hall-tab-item-active-icon-bottom {
+    bottom: -48rpx;
+    height: 50rpx;
+    position: absolute;
+    right: -2rpx;
+    -webkit-transform: rotate(-90deg);
+    transform: rotate(-90deg);
+    width: 50rpx
+}
+
+.hall-service-banner {
+    background: #fff;
+    border-radius: 20rpx;
+    margin-top: 24rpx;
+    width: 100%
+}
+
+.hall-service-banner .banner-img {
+    height: 175rpx;
+    width: 100%
+}
+
+.hall-service-title {
+    color: #1e1e1f;
+    font-size: 30rpx;
+    font-weight: 600;
+    padding: 20rpx 0 0 20rpx
+}
+
+.hall-service-content {
+    -webkit-column-gap: 56rpx;
+    column-gap: 56rpx;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    row-gap: 70rpx
+}
+
+.hall-service-content,.hall-service-content-empty {
+    background: #fff;
+    border-radius: 20rpx;
+    margin-top: 24rpx;
+    padding: 32rpx 24rpx
+}
+
+.hall-service-content-empty {
+    color: #888;
+    font-size: 28rpx;
+    font-weight: 400;
+    text-align: center
+}
+
+.hall-service-item {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column
+}
+
+.hall-service-item-img {
+    height: 56rpx;
+    width: 56rpx
+}
+
+.hall-service-item-icon {
+    height: 28rpx;
+    width: 64rpx
+}
+
+.hall-service-item-name {
+    color: #888;
+    font-size: 24rpx;
+    font-weight: 400;
+    margin-top: 16rpx;
+    text-align: center
+}
+
+.hall-service-empty {
+    text-align: center;
+    width: 100%
+}

@@ -1,0 +1,14 @@
+{
+  "navigationBarBackgroundColor": "#EDEDED",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "",
+  "navigationStyle": "custom",
+  "backgroundColorTop": "#EDEDED",
+  "backgroundColorBottom": "#EDEDED",
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar",
+    "skuDialog": "../../components/skuDialog/skuDialog",
+    "productList": "../../components/productList/productList",
+    "commonProductList": "../../components/commonProductList/commonProductList"
+  }
+}

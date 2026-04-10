@@ -1,0 +1,41 @@
+<view class="page pb-bar">
+    <navbar backgroundColor="var(--weui-BG-2)" left="{{navbar.left}}" title="{{navbar.title}}" type="back"></navbar>
+    <view class="page__bd">
+        <view class="mod-default-box">
+            <view class="mod-box__hd">物流单号</view>
+            <view class="mod-box__bd">
+                <input bindblur="onInputChange" class="weui-input" placeholder="填写物流单号" placeholderClass="placeholder"></input>
+            </view>
+        </view>
+        <view class="mod-default-box last-child">
+            <view class="mod-box__hd">选择物流公司</view>
+            <view class="mod-box__bd">
+                <mp-searchbar bindblur="searchInputBlur" bindclear="searchKeyWorldClear" cancel="{{false}}"></mp-searchbar>
+            </view>
+        </view>
+        <view class="mod-default-box no-padding">
+            <radio-group bindchange="selectCompanyChange" class="result-list">
+                <view class="weui-cells weui-cells_radio">
+                    <label class="weui-cell weui-cell_active weui-check__label" data-item="{{item}}" for="{{idx}}" wx:for="{{filterList}}" wx:for-index="idx">
+                        <div class="weui-cell__bd">
+                            <p>{{item.deliveryName}}</p>
+                        </div>
+                        <div class="weui-cell__ft">
+                            <radio checked="" class="weui-check" id="{{idx}}" value="{{item.deliveryId}}"></radio>
+                            <i class="weui-icon-checked"></i>
+                        </div>
+                    </label>
+                </view>
+            </radio-group>
+        </view>
+    </view>
+    <view class="page-ft_fixed the-end">
+        <view class="page-ft__content">
+            <view class="weui-flex__item page-ft__tips">
+                <view></view>
+            </view>
+            <view bindtap="onTapBtnSubmit" class="weui-btn weui-btn_primary {{!canSubmit?'weui-btn_disabled':''}}">确定</view>
+        </view>
+    </view>
+</view>
+<dialog buttons="{{dialog.buttons}}" class="confirmDialog" content="{{dialog.content}}" open="{{dialog.open}}" title="{{dialog.title}}"></dialog>

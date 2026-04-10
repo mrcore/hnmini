@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "index",
+  "usingComponents": {
+    "painter": "../../../../miniprogram_npm/@tencent/wxa-painter/painter"
+  }
+}

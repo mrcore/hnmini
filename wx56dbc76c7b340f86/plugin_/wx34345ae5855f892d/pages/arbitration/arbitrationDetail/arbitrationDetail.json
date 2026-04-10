@@ -1,0 +1,13 @@
+{
+  "navigationBarBackgroundColor": "#FFF",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "退款详情",
+  "navigationStyle": "custom",
+  "backgroundColor": "#FFF",
+  "backgroundColorTop": "#FFF",
+  "backgroundColorBottom": "#FFF",
+  "usingComponents": {
+    "navbar": "../../../components/navigationBar/navigationBar",
+    "selectcellDialog": "../../../components/selectcellDialog/selectcellDialog"
+  }
+}

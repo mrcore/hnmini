@@ -1,0 +1,20 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "navigationBar": "components/navigationBar/index",
+    "dialog": "components/dialog/dialog",
+    "van-dialog": "../../../miniprogram_npm/vant-weapp/dialog/index",
+    "van-popup": "../../../miniprogram_npm/vant-weapp/popup/index",
+    "van-row": "../../../miniprogram_npm/vant-weapp/row/index",
+    "van-col": "../../../miniprogram_npm/vant-weapp/col/index",
+    "mp-html": "components/mp-html/index",
+    "comPopup": "components/comPopup/index",
+    "privacy-popup": "components/privacy/privacyPopup",
+    "risk-control": "components/riskControl/index"
+  },
+  "navigationBarBackgroundColor": "#ffffff",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#eeeeee",
+  "backgroundTextStyle": "light",
+  "enablePullDownRefresh": true
+}

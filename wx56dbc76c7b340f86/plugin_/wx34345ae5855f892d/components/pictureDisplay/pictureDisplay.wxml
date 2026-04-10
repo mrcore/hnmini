@@ -1,0 +1,1 @@
+<image bind:error="handleError" bind:load="handleLoad" class="{{className}}" lazyLoad="{{lazyLoad}}" mode="{{mode}}" src="{{pictureSrc}}" style="{{imageStyle}}" webp="{{true}}"></image>

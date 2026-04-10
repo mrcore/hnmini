@@ -1,0 +1,11 @@
+{
+  "usingComponents": {
+    "dialog": "../../../components/dialog/dialog",
+    "van-checkbox": "../../../miniprogram_npm/vant-weapp/checkbox/index",
+    "van-icon": "../../../miniprogram_npm/vant-weapp/icon/index",
+    "van-popup": "../../../miniprogram_npm/vant-weapp/popup/index",
+    "privacy-popup": "components/privacy/privacyPopup",
+    "risk-control": "components/riskControl/index"
+  },
+  "navigationBarTitleText": "实名登录"
+}

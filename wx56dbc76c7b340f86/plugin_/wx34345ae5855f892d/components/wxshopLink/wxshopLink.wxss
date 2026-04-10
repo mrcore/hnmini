@@ -1,0 +1,46 @@
+.wexin_shop_link {
+    -webkit-box-align: center;
+    -webkit-box-pack: justify;
+    -webkit-align-items: center;
+    align-items: center;
+    background-color: #f7f7f7;
+    border-radius: 8px;
+    box-sizing: border-box;
+    height: 72px;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    padding: 16px
+}
+
+.wexin_shop_link,.wexin_shop_link .left {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex
+}
+
+.wexin_shop_link .left .image {
+    border-radius: 50%;
+    height: 40px;
+    width: 40px
+}
+
+.wexin_shop_link .left .info {
+    font-weight: 400;
+    margin-left: 8px
+}
+
+.wexin_shop_link .left .info .title {
+    color: rgba(0,0,0,.9);
+    font-size: 17px
+}
+
+.wexin_shop_link .left .info .desc {
+    color: rgba(0,0,0,.5);
+    font-size: 12px;
+    font-weight: 400
+}
+
+.wexin_shop_link .arrow {
+    height: 24px;
+    width: 12px
+}

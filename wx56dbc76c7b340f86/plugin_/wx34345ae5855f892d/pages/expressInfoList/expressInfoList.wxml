@@ -1,0 +1,62 @@
+<view class="page pb-default">
+    <navbar backgroundColor="var(--weui-BG-0)" left="{{navbar.left}}" title="{{navbar.title}}" type="back"></navbar>
+    <view class="container">
+        <block wx:if="{{expressInfoList.length>0}}">
+            <navigator appId="{{info.pathInfo&&info.pathInfo.jumpAppid?info.pathInfo.jumpAppid:expressMiniprogramAppid}}" class="mod-round-box" data-idx="{{index}}" hoverStopPropagation="{{true}}" path="{{info.pathInfo&&info.pathInfo.jumpPath?info.pathInfo.jumpPath:info.jumpPath}}" target="{{info.jumpPath?'miniProgram':''}}" wx:for="{{expressInfoList}}" wx:for-item="info" wx:key="index">
+                <view class="mod-box__hd weui-flex">
+                    <view class="weui-flex__item">
+                        <view class="weui-icon-outlined-express"></view>
+                        <text>包裹{{index+1}}</text>
+                    </view>
+                    <view class="{{info.statusClass||info.stateClass}}">{{info.statusText||info.stateText}}</view>
+                </view>
+                <view class="mod-box__bd">
+                    <view class="product__list" wx:if="{{info.productList.length>1}}">
+                        <image class="product__item" mode="aspectFill" src="{{product.extInfo.thumbImg||product.picUrl}}" wx:if="{{!product.hideProduct}}" wx:for="{{info.productList}}" wx:for-index="idx" wx:for-item="product" wx:key="{{product.skuId || product.sku}}"></image>
+                        <view catchtap="onTapShowMoreProduct" class="show-more__btn" data-idx="{{index}}" wx:if="{{info.hideProductNum>0}}">
+                            <view>共{{info.productList.length}}件</view>
+                            <view class="weui-icon-arrow-down"></view>
+                        </view>
+                    </view>
+                    <view class="order-product__item" wx:if="{{info.productList.length===1}}">
+                        <view class="weui-flex">
+                            <view class="order-product__hd">
+                                <image class="order-product__thumb" mode="aspectFill" src="{{info.productList[0].extInfo.thumbImg||info.productList[0].picUrl}}"></image>
+                            </view>
+                            <view class="order-product__bd weui-flex__item">
+                                <view class="product-info__main">{{info.productList[0].extInfo.title||info.productList[0].name}}</view>
+                                <view class="product-info__extra">
+                                    <text>{{info.productList[0].saleParamText}}</text>
+                                    <text>{{info.productList[0].productCnt}}件</text>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </navigator>
+        </block>
+        <view class="empty-tips" wx:if="{{!expressInfoList.length}}">暂无数据</view>
+        <view class="mod-round-box bg-opacity item_disabled" wx:if="{{productListToDeliver.length>0}}">
+            <view class="mod-box__hd">以下商品尚未发货</view>
+            <view class="mod-box__bd">
+                <view class="product__list" wx:if="{{productListToDeliver.length>1}}">
+                    <image class="product__item" mode="aspectFill" src="{{product.extInfo.thumbImg}}" wx:for="{{productListToDeliver}}" wx:for-index="idx" wx:for-item="product" wx:key="{{product.skuId}}"></image>
+                </view>
+                <view class="order-product__item" wx:if="{{productListToDeliver.length===1}}">
+                    <view class="weui-flex">
+                        <view class="order-product__hd">
+                            <image class="order-product__thumb" mode="aspectFill" src="{{productListToDeliver[0].extInfo.thumbImg}}"></image>
+                        </view>
+                        <view class="order-product__bd weui-flex__item">
+                            <view class="product-info__main">{{productListToDeliver[0].extInfo.title}}</view>
+                            <view class="product-info__extra">
+                                <text>{{productListToDeliver[0].saleParamText}}</text>
+                                <text>{{productListToDeliver[0].productCnt}}件</text>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

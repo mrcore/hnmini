@@ -1,0 +1,6 @@
+<view class="navtab__hd" style="top: {{ios?44+statusBarHeight:48+statusBarHeight}}px">
+    <view bindtap="onTapTab" class="navtab__hd_item {{tab.id===selectedTab?'selected':''}}" data-id="{{tab.id}}" wx:for="{{tabList}}" wx:for-item="tab" wx:key="index">
+        <view class="navtab__hd_text line-clamp1"> {{tab.text}} <block wx:if="{{!!tab.count}}">{{tab.count}}</block>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,49 @@
+function formatPrice(price, msg) {
+  if (!price && price !== 0) return (msg || '暂无价格');;
+  return ((price / 100).toFixed(2))
+};
+
+function getRatingDetail(goodsInfo) {
+  return (goodsInfo.source + (goodsInfo.movieDetail.rating > 0 ? (goodsInfo.movieDetail.audienceAmountWithRating + '人评分') : '暂无评分'))
+};
+
+function getStarConfig(rating) {
+  var res = [];
+  while (rating > 0) {
+    if (rating >= 2) {
+      res.push(100)
+    } else {
+      res.push(Math.floor(rating / 2 * 100))
+    };
+    rating -= 2
+  };
+  while (res.length < 5) {
+    res.push(0)
+  };
+  return (res)
+};
+
+function getCastString(castList) {
+  return (castList.join('/'))
+};
+
+function formatBigNumber(num) {
+  if (!num) {
+    return ('0')
+  };
+  var res = [];
+  var st = num.toString();
+  var idx = st.length;
+  while (idx > 0) {
+    res.push(st.slice(Math.max(idx - 3, 0), idx));
+    idx -= 3
+  };
+  return (res.reverse().join(',').toString())
+};
+module.exports = ({
+  getRatingDetail: getRatingDetail,
+  getStarConfig: getStarConfig,
+  getCastString: getCastString,
+  formatPrice: formatPrice,
+  formatBigNumber: formatBigNumber,
+});

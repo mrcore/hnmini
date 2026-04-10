@@ -1,0 +1,32 @@
+<navigator bindtap="onTapRoom" class="live-card" url="plugin-private://wx2b03c6e691cd7370/pages/live-player-plugin?room_id={{room.id}}">
+    <view class="live-card__hd">
+        <image class="live-card__thumb" mode="aspectFill" src="{{room.coverImg}}"></image>
+    </view>
+    <view class="live-card__bd">
+        <view class="live-card__title">{{room.name}}</view>
+        <view class="live-card__products" wx:if="{{room.productNum}}">
+            <view class="live-card__product live-card__product_price">
+                <image class="image" mode="aspectFill" src="{{room.productInfo[0].img}}"></image>
+                <view class="product__price price-value_std">¥{{room.productInfo[0].price}}</view>
+            </view>
+            <view class="live-card__product live-card__product_count" wx:if="{{room.productNum>1}}">
+                <image class="image" mode="aspectFill" src="{{room.productInfo[1].img}}"></image>
+                <view class="product__count">+{{room.productNum}}</view>
+            </view>
+        </view>
+    </view>
+    <view class="live-card__ft">
+        <view class="live-card__status" wx:if="{{room.liveStatus===101||room.liveStatus===105}}">
+            <view class="live-status__main status_2"></view>
+            <view class="live-status__desc">{{room.pv}}观看</view>
+        </view>
+        <view class="live-card__status" wx:if="{{room.liveStatus===102}}">
+            <view class="live-status__main status_1">{{room.statusText}}</view>
+            <view class="live-status__desc">{{room.startTimeText}}开播</view>
+        </view>
+        <view class="live-card__status" wx:if="{{room.liveStatus===103}}">
+            <view class="live-status__main status_5">{{room.statusText}}</view>
+            <view class="live-status__desc">{{room.pv}}观看</view>
+        </view>
+    </view>
+</navigator>

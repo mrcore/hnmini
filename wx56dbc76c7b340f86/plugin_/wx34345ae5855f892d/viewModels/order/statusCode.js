@@ -1,0 +1,63 @@
+Object.defineProperty(exports, "__esModule", {
+  value: !0
+}), exports.ORIGINAL_STATUS_TEXT = exports.ORIGINAL_STATUS = exports.MULTI_PKG_STATUS = exports.MULTI_PKG_STATUS_TEXT = exports.CpsOrderStatusText = exports.ProductOffStatus = exports.STATUS_TEXT = exports.STATUS = void 0;
+var T = {
+  ORDER_STATUS_ERROR: 0,
+  ORDER_STATUS_INIT: 1,
+  ORDER_STATUS_STOCK: 2,
+  ORDER_STATUS_PRE_PAY: 3,
+  ORDER_STATUS_PENDING_PAY: 10,
+  ORDER_STATUS_PAY_SUC_WAITING_GROUP: 15,
+  ORDER_STATUS_PAY_SUC: 11,
+  ORDER_STATUS_WAITING_ACCEPT: 16,
+  ORDER_STATUS_PAY_SUC_WAITING_VERIFY: 17,
+  ORDER_STATUS_PENDING_SHIP: 20,
+  ORDER_STATUS_SHIP: 21,
+  ORDER_STATUS_PENDING_RECEIVED: 30,
+  ORDER_STATUS_PENDING_SHIP_PENDING_RECEIVED: 40,
+  ORDER_STATUS_COMPLETE: 100,
+  ORDER_STATUS_AUTO_CANCEL: 181,
+  ORDER_STATUS_OVERSOLD_CANCEL: 190,
+  ORDER_STATUS_AFTER_SALE_CANCEL: 200,
+  ORDER_STATUS_CANCEL: 250,
+  ORDER_STATUS_DEL: 251,
+  ORDER_STATUS_EVALUATION: 300,
+  ORDER_STATUS_AFTER_SALE: 500
+};
+exports.STATUS = T;
+var _ = {
+  MULTI_PKG_STATUS_PENDING: 1,
+  MULTI_PKG_STATUS_DONE: 2
+};
+exports.MULTI_PKG_STATUS = _;
+var S = {
+  ORDER_STATUS_SHIP: 21
+};
+exports.ORIGINAL_STATUS = S;
+var R = [];
+exports.STATUS_TEXT = R, R[T.ORDER_STATUS_ERROR] = "状态出错", R[T.ORDER_STATUS_INIT] = "订单初始化", R[T.ORDER_STATUS_STOCK] = "扣库存", R[T.ORDER_STATUS_PRE_PAY] = "预付款", R[T.ORDER_STATUS_PAY_SUC] = "支付成功", R[T.ORDER_STATUS_SHIP] = "发货", R[T.ORDER_STATUS_EVALUATION] = "待评价", R[T.ORDER_STATUS_COMPLETE] = "已完成", R[T.ORDER_STATUS_PENDING_PAY] = "待付款", R[T.ORDER_STATUS_PENDING_SHIP] = "待发货", R[T.ORDER_STATUS_PENDING_RECEIVED] = "商家已发货", R[T.ORDER_STATUS_AFTER_SALE] = "售后", R[T.ORDER_STATUS_CANCEL] = "已取消", R[T.ORDER_STATUS_DEL] = "已删除", R[T.ORDER_STATUS_AUTO_CANCEL] = "已取消", R[T.ORDER_STATUS_AFTER_SALE_CANCEL] = "已取消", R[T.ORDER_STATUS_PAY_SUC_WAITING_GROUP] = "待成团", R[T.ORDER_STATUS_WAITING_ACCEPT] = "待商家接单", R[T.ORDER_STATUS_PAY_SUC_WAITING_VERIFY] = "待使用", R[T.ORDER_STATUS_OVERSOLD_CANCEL] = "已取消";
+var A = [];
+exports.MULTI_PKG_STATUS_TEXT = A, A[_.MULTI_PKG_STATUS_PENDING] = "部分发货";
+var E = [];
+exports.ORIGINAL_STATUS_TEXT = E, E[S.ORDER_STATUS_SHIP] = "部分发货";
+exports.ProductOffStatus = {
+  PRODUCT_STATUS_OFF: 11,
+  PRODUCT_STATUS_SALE_OUT_OFF: 12,
+  PRODUCT_STATUS_VIOLATION_OFF: 13,
+  PRODUCT_SKU_STATUS_DELETE: 21
+};
+var U = 0,
+  O = 1,
+  D = 2,
+  I = 3,
+  P = 4,
+  N = 5,
+  C = 6,
+  L = 7,
+  r = 8,
+  t = 10,
+  e = 11,
+  G = 25,
+  s = 20,
+  o = [];
+exports.CpsOrderStatusText = o, o[U] = "待付款", o[O] = "待商家发货", o[D] = "商家已发货", o[I] = "已完成", o[t] = "已完成", o[e] = "已完成", o[N] = "超时未付款", o[C] = "退款中", o[P] = "已退款", o[r] = "订单取消", o[L] = "退款取消", o[G] = "已完成", o[s] = "已完成";

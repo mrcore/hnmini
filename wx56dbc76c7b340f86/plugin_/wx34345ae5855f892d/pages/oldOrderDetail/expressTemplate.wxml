@@ -1,0 +1,202 @@
+<template name="expressTemplate">
+    <block wx:if="{{!orderDetail.instantFastMailInfo}}">
+        <view class="page-area__title"> {{orderDetail.shippingMethod===2?'自提信息':orderDetail.shippingMethod===1?'配送信息':'物流信息'}} </view>
+        <view class="page-area__wrp weui-cells">
+            <view bind:tap="onGoWxaOrderDetail" class="weui-cell weui-cell__iconDesc page-area__cell" hoverClass="none" wx:if="{{orderDetail.shippingMethod===2&&realAppid==='wx77af438b3505c00e'}}">
+                <view class="weui-cell__bd weui-flex">
+                    <view class="weui-cell__icon weui-icon-outlined-location"></view>
+                    <view class="weui-flex__item">
+                        <view class="weui-cell__info">
+                            <view class="weui-cell__info-main">前往商家小程序查看自提点</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="weui-cell__ft"></view>
+            </view>
+            <block wx:if="{{orderDetail.shippingMethod===2&&retailerAddressInfo.addressInfo}}">
+                <view bind:tap="onTapShowPickupCode" class="weui-cell {{orderDetail.status===30?'weui-cell_access':''}} weui-cell__iconDesc page-area__cell" hoverClass="none" wx:if="{{orderDetail.orderInfo&&orderDetail.orderInfo.pickupCodeInfo&&orderDetail.orderType!==1}}">
+                    <view class="weui-cell__bd weui-flex">
+                        <view class="weui-cell__icon order_address__info_icon"></view>
+                        <view class="weui-flex__item">
+                            <view class="weui-cell__info">
+                                <view class="weui-cell__info-main">
+                                    <text>提货码 <text class="pickup-code__text {{orderDetail.status>30?'text-line':''}}">{{orderDetail.orderInfo.pickupCodeInfo.pickupCode}}</text>
+                                    </text>
+                                </view>
+                                <view class="weui-cell__info-extra">
+                                    <view>自提时间 {{orderDetail.offlinePickupTime}}</view>
+                                    <view>预留电话 {{orderDetail.addressText.telNumber}}</view>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="weui-icon-outlined-qrcode pickup-code-access__icon" wx:if="{{orderDetail.status===30}}"></view>
+                        <view class="placeholder" wx:if="{{orderDetail.status===100}}">已提货</view>
+                        <view class="placeholder" wx:if="{{orderDetail.status===200}}">已失效</view>
+                    </view>
+                    <view class="weui-cell__ft"></view>
+                </view>
+                <view bind:tap="onRetailerAddressTap" class="weui-cell weui-cell__iconDesc weui-cell_access page-area__cell" hoverClass="none" wx:if="{{retailerAddressInfo.addressInfo}}">
+                    <view class="weui-cell__bd weui-flex">
+                        <view class="weui-cell__icon weui-icon-outlined-store"></view>
+                        <view class="weui-flex__item">
+                            <view class="weui-cell__info">
+                                <view class="weui-cell__info-main">
+                                    <text>自提地址</text>
+                                </view>
+                                <view class="weui-cell__info-extra"> {{retailerAddressInfo.addressInfo.provinceName}}{{retailerAddressInfo.addressInfo.cityName}}{{retailerAddressInfo.addressInfo.countyName}}{{retailerAddressInfo.addressInfo.detailInfo||retailerAddressInfo.addressInfo.detail}}{{retailerAddressInfo.addressInfo.houseNumber||''}} </view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="weui-cell__ft"></view>
+                </view>
+            </block>
+            <view class="weui-cell weui-cell__iconDesc page-area__cell" hoverClass="none" wx:if="{{orderDetail.isWestore&&!hasExpressInfo}}">
+                <view class="weui-cell__bd weui-flex">
+                    <view class="weui-cell__icon weui-icon-outlined-express"></view>
+                    <view class="weui-flex__item">
+                        <view class="weui-cell__info">
+                            <view class="weui-cell__info-main">请前往门店自提</view>
+                            <view class="weui-cell__info-extra"> 商家已经完成备货，请前往TIT创意园B4-Westore完成取货，可提前通过客服联系商家。 </view>
+                        </view>
+                    </view>
+                </view>
+                <view class="weui-cell__ft"></view>
+            </view>
+            <view class="weui-cell weui-cell__iconDesc page-area__cell" hoverClass="none" wx:if="{{orderDetail.shippingMethod!==2&&hasExpressInfo&&expressType===3&&orderDetail.multiPkgStatus===0}}">
+                <view class="weui-cell__bd weui-flex">
+                    <view class="weui-cell__icon weui-icon-outlined-express"></view>
+                    <view class="weui-flex__item">
+                        <view class="weui-cell__info">
+                            <view class="weui-cell__info-main">该订单无需物流</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="weui-cell__ft"></view>
+            </view>
+            <block wx:if="{{orderDetail.shippingMethod!==2&&hasExpressInfo&&expressType!==3||orderDetail.multiPkgStatus>0}}">
+                <view class="weui-cell weui-cell__iconDesc page-area__cell" wx:if="{{isLoadingExpressInfo}}">
+                    <view class="weui-cell__bd weui-flex">
+                        <view class="weui-cell__icon weui-icon-outlined-express"></view>
+                        <view class="weui-flex__item">
+                            <view class="weui-cell__info">
+                                <view class="weui-loading"></view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="weui-cell__ft"></view>
+                </view>
+                <block wx:else>
+                    <view class="weui-cell weui-cell__iconDesc page-area__cell" wx:if="{{loadExpressInfoError}}">
+                        <view class="weui-cell__bd weui-flex">
+                            <view class="weui-cell__icon weui-icon-outlined-express"></view>
+                            <view class="weui-flex__item">
+                                <view class="weui-cell__info">
+                                    <text class="global-tips_desc">加载失败</text>
+                                    <text catchtap="onTapReloadExpressInfo" class="global-link">
+                                        重新加载
+                                    </text>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="weui-cell__ft"></view>
+                    </view>
+                    <block wx:else>
+                        <view class="weui-cell weui-cell__iconDesc page-area__cell" hoverClass="none" wx:if="{{orderDetail.shippingMethod===1}}">
+                            <view class="weui-cell__bd weui-flex">
+                                <view class="weui-cell__icon weui-icon-outlined-express"></view>
+                                <view bind:tap="onGoWxaOrderDetail" class="weui-flex__item" wx:if="{{realAppid==='wx77af438b3505c00e'}}">
+                                    <view class="weui-cell__info">
+                                        <view class="weui-cell__info-main">前往商家小程序查看配送详情</view>
+                                    </view>
+                                </view>
+                                <view class="weui-flex__item" wx:else>
+                                    <view class="weui-cell__info">
+                                        <view class="weui-cell__info-main"> 商家自送 </view>
+                                        <view class="weui-cell__info-extra">预计送达时间为 {{orderDetail.offlineDeliveryTime}}</view>
+                                    </view>
+                                </view>
+                            </view>
+                            <view class="weui-cell__ft"></view>
+                        </view>
+                        <block wx:if="{{orderDetail.shippingMethod===0||orderDetail.multiPkgStatus>0}}">
+                            <navigator appId="{{!expressInfoSummary.invalidDelivery?expressMiniprogramAppid:''}}" class="weui-cell weui-cell__iconDesc weui-cell_access page-area__cell" hoverClass="none" path="{{expressInfoSummary.jumpPath}}" target="miniProgram" wx:if="{{expressInfoSummary.navi}}">
+                                <view class="weui-cell__bd weui-flex">
+                                    <view class="weui-cell__icon weui-icon-outlined-express"></view>
+                                    <view class="weui-flex__item">
+                                        <view class="weui-cell__info">
+                                            <view class="weui-cell__info-main"> {{expressInfoSummary.title}} </view>
+                                            <view class="weui-cell__info-extra" wx:for="{{expressInfoSummary.content}}" wx:for-item="content" wx:key="*this"> {{content}} </view>
+                                        </view>
+                                    </view>
+                                </view>
+                                <view class="weui-cell__ft" wx:if="{{!expressInfoSummary.invalidDelivery}}"></view>
+                            </navigator>
+                            <view bindtap="onTapExpressInfo" class="weui-cell weui-cell__iconDesc page-area__cell {{expressInfoSummary.hasDetail?'weui-cell_access':''}}" hoverClass="none" wx:if="{{!expressInfoSummary.navi&&expressInfoSummary.title}}">
+                                <view class="weui-cell__bd weui-flex">
+                                    <view class="weui-cell__icon weui-icon-outlined-express"></view>
+                                    <view class="weui-flex__item">
+                                        <view class="weui-cell__info">
+                                            <view class="weui-cell__info-main"> {{expressInfoSummary.title}} </view>
+                                            <view class="weui-cell__info-extra" wx:for="{{expressInfoSummary.content}}" wx:for-item="content" wx:key="*this"> {{content}} </view>
+                                        </view>
+                                    </view>
+                                </view>
+                                <view class="weui-cell__ft"></view>
+                            </view>
+                        </block>
+                    </block>
+                </block>
+            </block>
+            <view class="weui-cell weui-cell__iconDesc page-area__cell" wx:if="{{!orderDetail.isWestore&&orderDetail.shippingMethod!==2}}">
+                <view class="weui-cell__bd weui-flex">
+                    <view class="weui-cell__icon weui-icon-outlined-location"></view>
+                    <view class="weui-flex__item">
+                        <view class="weui-cell__info">
+                            <view class="weui-cell__info-main">
+                                <text>{{orderDetail.addressText.userName}}</text>
+                                <text>{{orderDetail.addressText.telNumber}}</text>
+                            </view>
+                            <view class="weui-cell__info-extra"> {{orderDetail.addressText.detail||'-'}} </view>
+                        </view>
+                    </view>
+                </view>
+                <view class="weui-cell__ft"></view>
+            </view>
+        </view>
+    </block>
+    <view class="order_address" wx:else>
+        <view class="order_address__hd">{{orderDetail.fastMailInfoSummary.header}}</view>
+        <view class="order_address__wrp">
+            <view class="order_address__info" wx:if="{{orderDetail.fastMailInfoSummary.title}}">
+                <view class="order_address__info_icon"></view>
+                <view class="order_address__right_wrp bottom_line">
+                    <view class="order_address__right">
+                        <view class="order_address__info_desc_title word-wrap"> {{orderDetail.fastMailInfoSummary.title}} </view>
+                        <view class="order_address__info_desc_content line-clamp2 word-wrap" wx:for="{{orderDetail.fastMailInfoSummary.content}}" wx:for-item="content" wx:key="*this"> {{content}} </view>
+                    </view>
+                    <view bindtap="onClickDeliveryDetail" class="order_address_icon_wrp" wx:if="{{orderDetail.fastMailInfoSummary.hasDetail}}">
+                        <view class="order_address_qr_icon" wx:if="{{orderDetail.fastMailInfoSummary.showCodeIcon}}"></view>
+                        <view class="order_address_link_icon" wx:if="{{!!orderDetail.fastMailInfoSummary&&orderDetail.fastMailInfoSummary.hasDetail}}"></view>
+                    </view>
+                </view>
+            </view>
+            <view class="order_address__info" wx:if="{{!orderDetail.fastMailInfoSummary.showShopLocation}}">
+                <view class="order_address__locat_icon"></view>
+                <view class="order_address__locat_right">
+                    <view class="order_address__info_desc_title word-wrap"> {{orderDetail.receiverName||'-'}} {{orderDetail.receiverPhoneNumber}} </view>
+                    <view class="order_address__info_desc_content word-wrap"> {{orderDetail.receiverAddress||'-'}} </view>
+                </view>
+            </view>
+            <view class="order_address__info" wx:else>
+                <view class="order_address__locat_icon"></view>
+                <view class="order_address__locat_right-wrp">
+                    <view class="order_address__locat_right">
+                        <view class="order_address__info_desc_title word-wrap"> {{orderDetail.storeName||'-'}} </view>
+                        <view class="order_address__info_desc_content word-wrap"> {{orderDetail.storeAddress}} </view>
+                    </view>
+                    <view bindtap="onClickOpenPosition" class="order_address_link_icon" wx:if="{{orderDetail.latitude&&orderDetail.longitude}}"></view>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>1.Element/Loading/Dark</title>
+    <defs>
+        <filter id="filter-1">
+            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 1.000000 0 0 0 0 1.000000 0 0 0 0 1.000000 0 0 0 0.500000 0"></feColorMatrix>
+        </filter>
+        <linearGradient x1="0%" y1="35.0709682%" x2="0%" y2="91.1521799%" id="linearGradient-2">
+            <stop stop-color="#EDEDED" stop-opacity="0" offset="0%"></stop>
+            <stop stop-color="#EDEDED" stop-opacity="0.3" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="94.2283611%" y1="9.28402647%" x2="94.2283611%" y2="91.0778636%" id="linearGradient-3">
+            <stop stop-color="#EDEDED" offset="0%"></stop>
+            <stop stop-color="#EDEDED" stop-opacity="0.3" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编辑期间加载" transform="translate(-171.000000, -248.000000)">
+            <g id="编组-4" transform="translate(0.000000, 96.000000)">
+                <g id="编组-3" transform="translate(145.000000, 152.000000)">
+                    <g id="Loading颜色" transform="translate(26.000000, 0.000000)" filter="url(#filter-1)">
+                        <g>
+                            <path d="M16,0 C24.836556,0 32,7.163444 32,16 C32,24.836556 24.836556,32 16,32 L16,29.2 C23.2901587,29.2 29.2,23.2901587 29.2,16 C29.2,8.7098413 23.2901587,2.8 16,2.8 L16,0 Z" id="路径" fill="url(#linearGradient-2)"></path>
+                            <path d="M16.2,4.156675e-13 C16.9731986,4.156675e-13 17.6,0.62680135 17.6,1.4 C17.6,2.17319865 16.9731986,2.8 16.2,2.8 C16.1321212,2.8 16.0653706,2.79516923 16.0000734,2.78583272 L16,2.8 C8.7098413,2.8 2.8,8.7098413 2.8,16 C2.8,23.2901587 8.7098413,29.2 16,29.2 L16,32 C7.163444,32 0,24.836556 0,16 C0,7.163444 7.163444,0 16,0 L16.0000734,0.0141672804 C16.0653706,0.00483077345 16.1321212,4.156675e-13 16.2,4.156675e-13 Z" id="形状结合" fill="url(#linearGradient-3)"></path>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,25 @@
+.top-wrap {
+    -webkit-box-align: center;
+    -webkit-box-pack: center;
+    -webkit-align-items: center;
+    align-items: center;
+    background-color: #fff;
+    border: 1px solid rgba(0,0,0,.05);
+    border-radius: 12rpx;
+    box-shadow: 0 4rpx 8rpx 0 rgba(0,0,0,.04);
+    box-sizing: border-box;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    height: 80rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    width: 80rpx;
+    z-index: 99999
+}
+
+.top-wrap .top-img {
+    background-color: transparent;
+    height: 48rpx;
+    width: 48rpx
+}

@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "listObserve": "components/listObserve",
+    "privacy-popup": "components/privacy/privacyPopup",
+    "risk-control": "components/riskControl/index"
+  },
+  "navigationBarTitleText": "机场列表"
+}

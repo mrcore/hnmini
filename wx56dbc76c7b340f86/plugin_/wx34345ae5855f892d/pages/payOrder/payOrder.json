@@ -1,0 +1,20 @@
+{
+  "navigationBarBackgroundColor": "#EDEDED",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "填写订单",
+  "navigationStyle": "custom",
+  "backgroundColor": "#EDEDED",
+  "backgroundColorTop": "#EDEDED",
+  "backgroundColorBottom": "#EDEDED",
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar",
+    "dialog": "../../components/dialog/dialog",
+    "countCtrl": "../../components/countCtrl/countCtrl",
+    "authorizeDialog": "../../components/authorizeDialog/authorizeDialog",
+    "halfScreenDialog": "../../components/halfScreenDialog/halfScreenDialog",
+    "chooseTimeDialog": "../../components/chooseTimeDialog/chooseTimeDialog",
+    "chooseDateDialog": "../../components/chooseDateDialog/chooseDateDialog",
+    "pictureDisplay": "../../components/pictureDisplay/pictureDisplay",
+    "pickUpAddressDialog": "../../components/pickUpAddressDialog/pickUpAddressDialog"
+  }
+}

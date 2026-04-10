@@ -1,0 +1,17 @@
+
+<wxs module="VisibleHelper">
+function IsVisibleLimitedDiscountProduct(productData) {
+  return (productData.isLimitedDiscountProduct && productData.limitedDiscountProductVM && productData.limitedDiscountProductView && productData.limitedDiscountProductView.showLimitedDiscountStyle && productData.limitedDiscountProductView.isDuringValidTime)
+};
+
+function IsVisibleGroupBuyProducts(productData) {
+  if (productData.isGroupBuyProduct && productData.groupPurchaseBaseVM) {
+    return (productData.info && productData.info.groupbuyInfo && productData.info.groupbuyInfo.status === 1)
+  };
+  return (false)
+};
+module.exports = ({
+  IsVisibleLimitedDiscountProduct: IsVisibleLimitedDiscountProduct,
+  IsVisibleGroupBuyProducts: IsVisibleGroupBuyProducts,
+});
+</wxs>

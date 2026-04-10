@@ -1,0 +1,4 @@
+<view bindtap="onTapRetry" class="retry-box" style="height: {{height}}rpx">
+    <view class="retry-icon"></view>
+    <view class="retry-tips">{{wording}}</view>
+</view>

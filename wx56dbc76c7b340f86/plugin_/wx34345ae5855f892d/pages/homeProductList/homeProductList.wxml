@@ -1,0 +1,14 @@
+<block wx:if="{{show}}">
+    <block wx:if="{{!initError}}">
+        <view class="filter-wrap" style="top:{{-2}}rpx">
+            <navtab bindselect="onSelectTab" selected="{{currentTab}}" tabs="{{navtab}}" wx:if="{{showFilterTab}}"></navtab>
+        </view>
+        <view class="home-product__list">
+            <productList bind:itemImpr="onItemImpr" bind:passProductListTop="passProductListTop" bindtapProduct="onTapProduct" extClass="{{productListExtClass}}" loading="{{isLoadingTop}}" pageName="{{sortTypeString}}" positionId="1" products="{{products}}" showLimitedDiscount="{{true}}"></productList>
+        </view>
+        <view class="weui-loading__wrp" wx:if="{{isLoadingNext}}">
+            <view class="weui-loading"></view>
+        </view>
+    </block>
+    <retry bindretry="loadFirstPageProductList" wx:else></retry>
+</block>

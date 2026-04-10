@@ -1,0 +1,106 @@
+<view class="{{currentTab==='0'?'pageHome':'pageUser'}} {{shopBarWithCartOpen?'':''}}">
+    <view style="display:{{currentTab!=='0'?'none':'block'}}">
+        <block wx:if="{{!initError}}">
+            <navbar backgroundColor="{{navBgColor}}" class="home-navbar" type="slot">
+                <view bind:tap="onTapShowStoreInfo" class="shop-info {{scrollClass}} {{payScoreAuth&&currentTab==='0'?'payscore':''}}" slot="left">
+                    <image alt class="shop-head__img" mode="aspectFill" src="{{shopInfo.headImg}}"></image>
+                    <view class="shop-head__name__wrp">
+                        <view class="shop-head__name" style="color: {{navTextColor}};transition: color 0.03s;">{{shopInfo.name}}</view>
+                        <view class="shop-head-nav__payscore" wx:if="{{payScoreAuth}}">
+                            <view class="shop-head__payscore">
+                                <view class="icon__payscore"></view>
+                                <text style="color: {{navTextColor}};transition: color 0.03s;">店长支付分</text>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <view class="shop-navbar__wrp" slot="right" wx:if="{{currentTab==='0'||currentTab==='1'}}">
+                    <navigator hoverClass="tap-highlight" url="plugin-private://wx34345ae5855f892d/pages/searchProduct/searchProduct">
+                        <view class="weui-icon-search" style="color: {{navTextColor}}"></view>
+                    </navigator>
+                    <view bind:tap="onTapUsrCenter" class="tab-icon_me" hoverClass="tap-highlight" style="height:24px; margin-left:12px"></view>
+                </view>
+            </navbar>
+            <view bind:tap="onTapShowStoreInfo" class="shop-tips-wrp" wx:if="{{announcement&&checkResult!==1}}">
+                <view class="shop-tips" id="shopTips">{{announcementTxt}}</view>
+                <view class="icon-arrow" wx:if="{{announceLen>49}}"></view>
+            </view>
+            <view bindtap="receiveCoupon" class="coupons__row" id="coupons" wx:if="{{coupons&&coupons.length}}">
+                <view class="coupons__tag" data-coupen="{{coupon}}" wx:if="{{index<3}}" wx:for="{{coupons}}" wx:for-item="coupon" wx:key="index">{{coupon.shortDesc||item.detailDesc}}</view>
+                <view bindtap="onTapShowAllCoupons" class="coupons__tag" style="margin-left: auto;text-overflow: unset;" wx:if="{{coupons.length>3}}">
+                    <text>... </text>
+                    <i class="weui-icon-arrow"></i>
+                </view>
+            </view>
+            <view class="banners" style="width:750rpx;height:214rpx;" wx:if="{{banners.length}}">
+                <swiper autoplay="{{true}}" bindchange="onHeadSwiperChange" class="product-swiper" indicatorDot="{{true}}" style="width:750rpx;height:214rpx;">
+                    <swiper-item bindtap="reportClick" itemId="{{index}}" wx:for="{{banners}}" wx:key="bannerId">
+                        <image bind:tap="handleTapBanner" class="banner-img" data-banner="{{item}}" data-src="{{item.pic}}" mode="widthFix" src="{{item.pic}}" style="width:718rpx;height:214rpx"></image>
+                    </swiper-item>
+                </swiper>
+            </view>
+            <scroll-view bounces="{{false}}" class="page__bd" enhanced="{{true}}" id="mainContainer" showScrollbar="{{false}}">
+                <view class="shelf-area" style="height: {{contentHeight}}px;">
+                    <scroll-view bounces="{{false}}" class="group-area {{isShowBuyBar?'pb-tabandspecialbar':'pb-tab'}}" enableBackToTop="false" enhanced="{{true}}" scrollY="{{true}}" showScrollbar="{{false}}" style="width:{{menuWidth}}px; height: {{contentHeight}}px;">
+                        <block wx:if="{{rootCategorys.length}}">
+                            <view bindtap="onTapCategoryItem" class="group-name {{['selected-before','selected','selected-after'][rootIdx-rootCategorysActiveIndex+1]||''}}" data-catid="{{rootCategory.catId}}" style="width:{{menuWidth}}px;" wx:for="{{rootCategorys}}" wx:for-index="rootIdx" wx:for-item="rootCategory" wx:key="rootIdx">
+                                <text class="text-line-wrp" decode="false" space="false" userSelect="false">{{categorys[0][rootCategory.catId].name}}</text>
+                            </view>
+                        </block>
+                        <view bindtap="onTapAll" class="group-name {{allCategorys.selected?'selected':''}}">全部</view>
+                    </scroll-view>
+                    <view class="good-area" style="width:{{contentWidth}}px; height: {{contentHeight}}px;">
+                        <scroll-view bounces="{{false}}" class="cat-name-wrp" enhanced="{{true}}" scrollLeft="{{targetScrollLeft}}" scrollWithAnimation="{{true}}" scrollX="{{true}}" showScrollbar="{{false}}" style="width:{{contentWidth}}px;" wx:if="{{currentCatL2Names.length>0}}">
+                            <view bind:tap="onTapCatL2" class="cat-name-list">
+                                <view class="cat-name-item {{item.catId===currentCatL2.catId?'cat-selected':''}} {{idx===currentCatL2Names.length-1?'last-margin':''}}" data-id="{{item.catId}}" id="{{'cat'+item.catId}}" wx:for="{{currentCatL2Names}}" wx:for-index="idx" wx:key="catId">{{item.name}}</view>
+                            </view>
+                        </scroll-view>
+                        <view bind:tap="onTapOpenAllCatL2" class="open-btn" wx:if="{{currentCatL2Names.length>3}}">
+                            <view class="weui-icon-arrow"></view>
+                        </view>
+                        <view class="open" wx:if="{{isShowAllCateL2&&currentCatL2Names.length}}">
+                            <view bind:tap="onTapCatL2" class="cat-name-list">
+                                <view class="cat-name-item {{item.catId===currentCatL2.catId?'cat-selected':''}}" data-id="{{item.catId}}" id="{{'cat'+item.catId}}" wx:for="{{currentCatL2Names}}" wx:for-index="idx">{{item.name}}</view>
+                            </view>
+                            <view bind:tap="onTapCloseAllCatL2" class="close-btn">
+                                <view class="weui-icon-arrow"></view>
+                            </view>
+                        </view>
+                        <recycle-view batch="{{batchSetRecycleData}}" bindscroll="onScroll" bindscrolltolower="onScrollToLower" height="{{contentHeight}}" id="recycleId" lowerThreshold="{{300}}" scrollTop="{{targetScrollTop}}" scrollWithAnimation="{{true}}" width="{{recycleViewWidth}}">
+                            <recycle-item wx:for="{{recycleList}}" wx:for-index="idx" wx:key="uuid">
+                                <view class="title-margin {{idx===0&&isFirstShowCat2?'title-margin-first':''}} 'cat-title'" style="{{titleHeightStyle}}" wx:if="{{item.type==='category'}}">{{categoryMap[item.categoryId]?categoryMap[item.categoryId].name:''}}</view>
+                                <block wx:else>
+                                    <shelfGoodItem bindopenSkuPop="onOpenSkuPop" bindupdate="onUpdateProductInCart" buyListLen="{{buyListLen}}" data-id="{{item.productId}}" productData="{{productMap[item.productId].vm}}" style="{{itemHeightStyle}}" wx:if="{{item.productId&&productMap[item.productId]&&productMap[item.productId].vm}}"></shelfGoodItem>
+                                    <view style="{{itemHeightStyle}}" wx:else>
+                                        <view class="placeholder-item">
+                                            <view class="left-img"></view>
+                                            <view class="right-wrp">
+                                                <view class="placeholder-txt"></view>
+                                                <view class="placeholder-txt"></view>
+                                            </view>
+                                        </view>
+                                    </view>
+                                </block>
+                            </recycle-item>
+                            <view slot="after">
+                                <view style="height:{{shopBarHeight}}px; display: block;"></view>
+                            </view>
+                        </recycle-view>
+                    </view>
+                </view>
+            </scroll-view>
+        </block>
+        <retry bindretry="reLoading" wording="{{'重新加载'}}" wx:else></retry>
+    </view>
+    <orderList isComponent="{{true}}" wx:if="{{currentTab==='1'}}"></orderList>
+    <block wx:if="{{currentTab==='2'}}">
+        <navbar backgroundColor="{{offlineStoreInfo.showBgColor?'transparent':'#EDEDED'}}" bind:back="onTapBackToHome" title="" type="back"></navbar>
+        <userCenter headImg="{{userInfo.headImg}}" isOffline="{{true}}" nickName="{{userInfo.nickName}}" offlineStoreInfo="{{offlineStoreInfo}}"></userCenter>
+    </block>
+</view>
+<block wx:if="{{!initError}}">
+    <shopBarWithCart bindupdate="onCartListUpdate" id="shopBarWithCart" maxShopCartHeight="{{maxShopCartHeight}}" ratio="{{ratio}}" wx:if="{{currentTab==='0'}}"></shopBarWithCart>
+    <shopInfoDialog announcement="{{billboardsInfo.announcement}}" checkResult="{{billboardsInfo.checkResult}}" offlineStoreInfo="{{offlineStoreInfo}}" offlineTemplate="{{offlineTemplate}}" payScoreAuth="{{payScoreAuth}}" payscorePath="{{payscorePath}}" shopInfo="{{shopInfo}}" showStoreInfo="{{showStoreInfo}}" wx:if="{{showStoreInfo}}"></shopInfoDialog>
+    <skuPop addShoppingCartButtonType="1" bindchange="onSkuDialogChange" bindclose="onSkuDialogClose" bindreload="onSkuPopLoadProduct" bindupdate="onSkuDialogUpdate" limitedDiscountSkus="{{sku.limitedDiscountSkus}}" productId="{{sku.productId}}" productSkus="{{sku.productSkus}}" selectedSku="{{sku.selectedSku}}" show="{{sku.skuPopOpen}}" title="{{sku.title}}"></skuPop>
+    <couponDialog bindupdate="updateCouponReviceStatus" coupons="{{coupons}}" dialogOpen="{{openCouponDialog}}" ignoreSafeArea="true"></couponDialog>
+</block>

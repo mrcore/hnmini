@@ -1,0 +1,28 @@
+<view wx:if="{{!loading}}">
+    <block wx:if="{{!initError}}">
+        <view class="container pb-tab" wx:if="{{!loading}}">
+            <view class="cate-list" wx:if="{{categorysOrder.length}}">
+                <view class="mod-round-box no-padding {{rootCategory.children?'has_child':''}}" wx:for="{{categorysOrder[0]}}" wx:for-index="RootIdx" wx:for-item="rootCategory" wx:key="RootIdx">
+                    <navigator class="weui-cell weui-cell_access weui-cell_larger" hoverClass="bg-highlight" url="plugin-private://wx34345ae5855f892d/pages/categoryProductList/categoryProductList?productId={{categorys[0][rootCategory.catId].productId}}&categoryName={{categorys[0][rootCategory.catId].name}}" wx:if="{{categorys[0][rootCategory.catId].isLeaf}}">
+                        <view class="weui-cell__bd">{{categorys[0][rootCategory.catId].name}}</view>
+                        <view class="weui-cell__ft"></view>
+                    </navigator>
+                    <block wx:else>
+                        <navigator class="weui-cell weui-cell_access weui-cell_larger" hoverClass="bg-highlight" url="plugin-private://wx34345ae5855f892d/pages/categoryProductList/categoryProductList?productId={{categorys[0][rootCategory.catId].productId}}&categoryName={{categorys[0][rootCategory.catId].name}}">
+                            <view class="weui-cell__bd">{{categorys[0][rootCategory.catId].name}}</view>
+                            <view class="weui-cell__ft"></view>
+                        </navigator>
+                        <view class="weui-grid">
+                            <navigator bindtap="onTapLevel2" class="weui-grid__item" hoverClass="tap-highlight" url="plugin-private://wx34345ae5855f892d/pages/categoryProductList/categoryProductList?productId={{categorys[1][childId].productId}}&categoryName={{categorys[1][childId].name}}" wx:for="{{categorys[0][rootCategory.catId].children}}" wx:for-index="childIdx" wx:for-item="childId" wx:key="childIdx">{{categorys[1][childId].name}}</navigator>
+                        </view>
+                    </block>
+                </view>
+            </view>
+            <view class="empty-tips" wx:else>暂无分类</view>
+        </view>
+    </block>
+    <retry bindretry="loadCategory" wx:else></retry>
+</view>
+<view class="page-loading__wrp" wx:else>
+    <view class="page-loading__icon"></view>
+</view>

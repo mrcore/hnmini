@@ -1,0 +1,21 @@
+.line-clamp,.text {
+    font-size: 14px;
+    left: -999px;
+    position: absolute;
+    top: -999px
+}
+
+.line-clamp {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-all
+}
+
+.canvas {
+    left: -999px;
+    position: absolute;
+    top: -999px
+}

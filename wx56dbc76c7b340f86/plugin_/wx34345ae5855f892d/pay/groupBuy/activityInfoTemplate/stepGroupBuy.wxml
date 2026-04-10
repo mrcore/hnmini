@@ -1,0 +1,19 @@
+<template name="stepGroupBuy">
+    <view class="flex-list">
+        <view class="label">{{discountType===1?'团购价格':'团购折扣'}}</view>
+        <view class="list">
+            <view class="flex-price" wx:for="{{stepList}}">
+                <view class="{{item.stepDiscountDesc.length+item.stepPriceDesc.length>8?' fixed_max_width':'fixed_min_width'}}" id="stepBox">
+                    <view class="discount_width" wx:if="{{item.stepDiscountDesc}}">{{item.stepDiscountDesc}}</view>
+                    <text class="price-value_std">{{item.stepPriceDesc}}</text>
+                </view>
+                <text class="price_piont">·</text>
+                <view class="person">
+                    <text>{{item.stepQuotaDesc}}</text>
+                    <text class="price-value_std" wx:if="{{item.stepType===3}}">{{item.stepQuotaPrice}}</text>
+                    <text wx:if="{{item.stepLevel===1}}">(最低成团)</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>

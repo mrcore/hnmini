@@ -1,0 +1,18 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "van-popup": "../../miniprogram_npm/vant-weapp/popup/index",
+    "van-notice-bar": "../../miniprogram_npm/vant-weapp/notice-bar/index",
+    "navigationBar": "components/navigationBar/index",
+    "van-checkbox": "../../miniprogram_npm/vant-weapp/checkbox/index",
+    "hna-button": "components/hnaButton/hnaButton",
+    "dialog": "components/dialog/dialog",
+    "head-group": "../common/headGroup/index",
+    "van-dialog": "../../miniprogram_npm/vant-weapp/dialog/index",
+    "privacy-popup": "components/privacy/privacyPopup",
+    "risk-control": "components/riskControl/index"
+  },
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#fafafa",
+  "onReachBottomDistance": 150
+}

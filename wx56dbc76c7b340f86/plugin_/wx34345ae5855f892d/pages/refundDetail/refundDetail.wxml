@@ -1,0 +1,212 @@
+<view class="page {{showBottomBar?'pb-bar':'pb-default'}}">
+    <navbar backgroundColor="#FFF" bind:onTapHomeBtn="onTapHomeBtn" delta="{{navbar.delta}}" loading="{{navbar.loading}}" title="{{navbar.title}}" type="{{showHomeIcon?'home':'back'}}"></navbar>
+    <view class="page__hd">
+        <view class="order-status__wrp">
+            <view class="order-status__main" wx:if="{{isOfflineRefund}}"> {{'线下退款'}} </view>
+            <view class="order-status__main" wx:else> {{detailInfo.complaintOrderId?detailInfo.newStatusTxt:detailInfo.statusText||detailInfo.statusTextInList}} </view>
+            <block wx:if="{{!detailInfo.complaintOrderId}}">
+                <view class="order-status__desc" wx:if="{{detailInfo.statusLeftSeconds>0}}">
+                    <view class="weui-icon-time"></view>
+                    <text>倒计时：{{countdownText}}</text>
+                </view>
+            </block>
+            <block wx:else>
+                <view class="order-status__desc" wx:if="{{detailInfo.complaintLeftSeconds>0&&detailInfo.newStatus>99&&detailInfo.newStatus!==116&&!(detailInfo.status===13||detailInfo.status===14)}}">
+                    <view class="weui-icon-time"></view>
+                    <text>倒计时：{{countdownText}}</text>
+                </view>
+            </block>
+            <view class="order-status__desc" wx:if="{{isGenByPlatform}}">
+                <text>(当前售后由平台代用户发起)</text>
+            </view>
+            <view bindtap="onTapEditExpressInfo" class="order-status__opr weui-btn weui-btn_default weui-btn_mini" wx:if="{{!detailInfo.complaintOrderId&&detailInfo.status===6}}"> 填写物流单号 </view>
+            <view class="order-status-group" wx:if="{{detailInfo.complaintOrderId&&detailInfo.newStatusBtns.length}}">
+                <view bindtap="onTapOpComplaint" class="order-status__opr weui-btn weui-btn_default weui-btn_mini" data-type="{{item}}" wx:for="{{detailInfo.newStatusBtns}}"> {{item}} </view>
+            </view>
+            <block wx:else>
+                <view class="order-status-group" wx:if="{{detailInfo.newStatus===17&&detailInfo.newStatusBtns.length}}">
+                    <view bindtap="onTapOpComplaint" class="order-status__opr weui-btn weui-btn_default weui-btn_mini" data-type="{{item}}" wx:for="{{detailInfo.newStatusBtns}}"> {{item}} </view>
+                </view>
+            </block>
+        </view>
+    </view>
+    <view class="page__bd">
+        <block wx:if="{{detailInfo.status===1}}">
+            <view class="page-area__title">取消原因</view>
+            <view class="page-area__wrp page-area__gap">
+                <view>因你撤销退款申请，交易将正常进行。</view>
+                <view class="global-tips_desc" wx:if="{{detailInfo.details.cancelTime}}"> {{detailInfo.cancelTimeText}} </view>
+            </view>
+        </block>
+        <block wx:if="{{!detailInfo.complaintOrderId&&(detailInfo.status===4||detailInfo.status===5)}}">
+            <view class="page-area__title">拒绝原因</view>
+            <view class="page-area__wrp page-area__gap">
+                <view>{{detailInfo.merchantUploadInfo.rejectReason}}</view>
+                <view class="global-tips_desc">{{detailInfo.updateTimeText}}</view>
+            </view>
+        </block>
+        <block wx:if="{{detailInfo.complaintOrderId&&complaintInfo.complaintHistory}}">
+            <view class="arbitration__title">协商历史</view>
+            <view bindtap="onTapArbitrationHistory" class="page-area__wrp page-area__gapbg">
+                <view class="left-content">
+                    <view class="title">{{complaintInfo.complaintHistory[0].itemTypeTxt}}</view>
+                    <view class="desc">{{complaintInfo.complaintHistory[0].content}}</view>
+                    <view class="time-txt">{{complaintInfo.complaintHistory[0].timeTxt}}</view>
+                </view>
+                <view class="right-content"></view>
+            </view>
+        </block>
+        <block wx:if="{{!(detailInfo.complaintOrderId&&complaintInfo.complaintHistory)&&refundHistory&&refundHistory.length}}">
+            <view class="arbitration__title">协商历史</view>
+            <view bindtap="onTapArbitrationHistory" class="page-area__wrp page-area__gapbg">
+                <view class="left-content">
+                    <view class="title">{{refundHistory[0].title}}</view>
+                    <view class="time-txt">{{refundHistory[0].tips}}</view>
+                </view>
+                <view class="right-content"></view>
+            </view>
+        </block>
+        <block wx:if="{{detailInfo.status===8}}">
+            <view class="page-area__title">退货物流</view>
+            <view class="page-area__wrp order-info__base">
+                <view class="order-info__meta weui-flex">
+                    <view class="meta-info__label global-tips_desc">物流公司</view>
+                    <view class="weui-flex__item">{{detailInfo.returnInfo.deliveryName}}</view>
+                </view>
+                <view class="order-info__meta weui-flex">
+                    <view class="meta-info__label global-tips_desc">物流单号</view>
+                    <view class="weui-flex__item">{{detailInfo.returnInfo.waybillId}}</view>
+                </view>
+                <view class="page-area__gap" wx:if="{{expressInfo&&!loadExpressInfoError}}">
+                    <navigator appId="{{expressMiniprogramAppid}}" class="mod-panel__inner" path="{{expressInfo.jumpPath}}" target="miniProgram">
+                        <view class="weui-cell weui-cell_access">
+                            <view class="weui-cell__bd">
+                                <view class="express-info__status">{{expressInfo.statusText}}</view>
+                                <view class="express-info__main">{{expressInfo.detailInfo}}</view>
+                                <view class="express-info__desc">{{expressInfo.updateTimeText}}</view>
+                            </view>
+                            <view class="weui-cell__ft"></view>
+                        </view>
+                    </navigator>
+                </view>
+                <view class="page-area__gap" wx:if="{{loadExpressInfoError}}">
+                    <view class="mod-panel__inner">
+                        <view class="weui-cell weui-cell_access">
+                            <view class="weui-cell__bd">
+                                <view class="express-info__status">获取物流信息失败</view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </block>
+        <block wx:if="{{detailInfo.status===6||detailInfo.status===8}}">
+            <view class="page-area__title"> 商家退货信息 <view bindtap="copyAddress" class="page-area__copy">复制</view>
+            </view>
+            <view class="page-area__wrp order-info__base">
+                <view class="order-info__meta" wx:if="{{loadingAddressInfo}}">
+                    <view class="weui-loading"></view>
+                </view>
+                <view class="order-info__meta" wx:if="{{getAddressError&&!loadingAddressInfo}}">
+                    <view class="global-tips_desc">获取商家收货地址信息失败</view>
+                </view>
+                <view class="order-info__meta weui-flex" wx:if="{{!getAddressError&&!loadingAddressInfo}}">
+                    <view class="meta-info__label global-tips_desc">收件人</view>
+                    <view class="weui-flex__item">
+                        <text>{{addressText.userName}}</text>
+                        <text>{{addressText.telNumber}}</text>
+                    </view>
+                </view>
+                <view class="order-info__meta weui-flex" wx:if="{{!getAddressError&&!loadingAddressInfo}}">
+                    <view class="meta-info__label global-tips_desc">收货地址</view>
+                    <view class="weui-flex__item">{{addressText.detail}}</view>
+                </view>
+            </view>
+        </block>
+        <view class="page-area__title">售后信息</view>
+        <view class="page-area__wrp">
+            <view class="order-product__list">
+                <view class="order-product__item" wx:if="{{detailInfo.refundProductInfo}}">
+                    <view class="weui-flex">
+                        <view class="order-product__hd">
+                            <view class="order-product__thumb">
+                                <pictureDisplay positionId="13" productId="{{detailInfo.refundProductInfo.productId}}" src="{{detailInfo.refundProductInfo.extInfo.thumbImg}}" width="{{64}}"></pictureDisplay>
+                            </view>
+                        </view>
+                        <view class="order-product__bd weui-flex__item">
+                            <view class="product-info__main">
+                                <text class="group-purchase__icon" wx:if="{{detailInfo.refundProductInfo.groupbuyId}}">
+                  拼
+                </text> {{detailInfo.refundProductInfo.extInfo.title}} </view>
+                            <view class="product-info__extra"> {{detailInfo.refundProductInfo.saleParamText}} </view>
+                        </view>
+                        <view class="order-product__ft">
+                            <view class="price-value_std"> ¥{{detailInfo.refundProductInfo.productPriceText}} </view>
+                            <view class="product-info__sub">x{{detailInfo.details.num}}</view>
+                        </view>
+                    </view>
+                    <view class="order-product__status">
+                        <view class="align-middle">退款金额</view>
+                        <view class="price-value_std price-value_big align-middle"> ¥{{detailInfo.amountText}} </view>
+                    </view>
+                </view>
+            </view>
+            <view class="order-info__base">
+                <view class="order-info__meta weui-flex">
+                    <view class="meta-info__label global-tips_desc">退款原因</view>
+                    <view class="weui-flex__item">{{detailInfo.reasonText}}</view>
+                </view>
+                <view class="order-info__meta weui-flex" wx:if="{{detailInfo.details.desc}}">
+                    <view class="meta-info__label global-tips_desc">具体描述</view>
+                    <view class="weui-flex__item">
+                        <view>{{detailInfo.details.desc||'-'}}</view>
+                        <view class="refund-desc__images">
+                            <pictureDisplay bindtap="onTapPic" class="refund-desc__image" data-url="{{item.url}}" positionId="14" src="{{item.ticketUrl}}" width="{{64}}" wx:for="{{detailInfo.details.proveImgs}}"></pictureDisplay>
+                        </view>
+                    </view>
+                </view>
+                <view class="order-info__meta weui-flex" wx:if="{{detailInfo.details.telNumber}}">
+                    <view class="meta-info__label global-tips_desc">联系电话</view>
+                    <view class="weui-flex__item">{{detailInfo.details.telNumber}}</view>
+                </view>
+                <view class="order-info__meta weui-flex">
+                    <view class="meta-info__label global-tips_desc">退款类型</view>
+                    <view class="weui-flex__item">{{detailInfo.refundType}}</view>
+                </view>
+                <view class="order-info__meta weui-flex">
+                    <view class="meta-info__label global-tips_desc">售后单号</view>
+                    <view class="weui-flex__item">
+                        <text selectable="{{true}}">{{detailInfo.orderId}}</text>
+                    </view>
+                </view>
+                <view class="order-info__meta weui-flex">
+                    <view class="meta-info__label global-tips_desc">申请时间</view>
+                    <view class="weui-flex__item">{{detailInfo.createTimeText}}</view>
+                </view>
+            </view>
+            <view class="weui-flex grid-opr__wrp">
+                <view bindtap="onTapContact" class="weui-flex__item grid-opr__item global-link">
+                    <view class="weui-icon-message grid-opr__icon"></view> 联系卖家 </view>
+            </view>
+        </view>
+    </view>
+    <view class="page-ft_fixed the-end" wx:if="{{showBottomBar}}">
+        <view class="page-ft__content">
+            <view class="weui-flex__item">
+                <view class="actionsheet-pop actionsheet-pop_down-left" wx:if="{{detailInfo.allowOperateBtns.delete}}">
+                    <view bindtap="onTapPopTarget" class="actionsheet-pop__target">
+                        <view class="weui-icon-outlined-more"></view>
+                    </view>
+                    <view class="actionsheet-pop__list" wx:if="{{showPopList}}">
+                        <view bindtap="onTapBtnDelete" class="actionsheet-pop__item" wx:if="{{detailInfo.allowOperateBtns.delete}}"> 删除退款单 </view>
+                    </view>
+                </view>
+            </view>
+            <view bindtap="onTapArbitrationBtn" class="weui-btn weui-btn_default" wx:if="{{complaintInfo.allowComplaintType&&detailInfo.newStatus!==17}}"> 客服介入 </view>
+            <view bindtap="onTapCancelBtn" class="weui-btn weui-btn_default" wx:if="{{detailInfo.allowOperateBtns.cancel}}"> 撤销申请 </view>
+            <view bindtap="onTapModifyBtn" class="weui-btn weui-btn_primary" wx:if="{{detailInfo.allowOperateBtns.modify}}"> 修改申请 </view>
+        </view>
+    </view>
+</view>
+<selectcellDialog bindupdate="selectRefundType" dialogOpen="{{refundTypeDialog.open}}" list="{{refundTypeDialog.list}}" title="{{refundTypeDialog.title}}" type="hiddenCheck"></selectcellDialog>
+<selectcellDialog bindupdate="selectProductStatus" dialogOpen="{{productStatusDialog.open}}" list="{{productStatusDialog.list}}" title="{{productStatusDialog.title}}" type="hiddenCheck"></selectcellDialog>

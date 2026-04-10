@@ -1,0 +1,14 @@
+<view class="group-purchase__bd" wx:if="{{list&&list.length}}">
+    <view class="group-container">
+        <view class="group-purchase__list">
+            <view bindtap="onTapGroupBuy" class="group-purchase__item weui-flex align-center" data-gid="{{groupbuyId}}" data-type="3" data-uid="{{item.userGroupbuyId}}" wx:for="{{list}}" wx:key="index">
+                <view class="weui-flex__item weui-flex align-center">
+                    <image class="user-avatar" src="{{user.headimgUrl}}" wx:for="{{item.userList}}" wx:for-item="user"></image>
+                    <view class="group-purchase__tips">差{{item.leftUserCount}}人成团</view>
+                </view>
+                <view class="group-purchase__desc-tips">{{item.countDownText}}</view>
+                <view class="weui-btn weui-btn_mini weui-btn_default"> 拼团 </view>
+            </view>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "score-star": "../../../components/scoreStar/scoreStar",
+    "pictureDisplay": "../../../components/pictureDisplay/pictureDisplay"
+  }
+}

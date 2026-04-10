@@ -1,0 +1,194 @@
+.calandar {
+    color: #444d54;
+    height: 100%;
+    overflow: hidden
+}
+
+.calandar-trip-type {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    height: 120rpx;
+    -webkit-justify-content: space-around;
+    justify-content: space-around
+}
+
+.calandar-trip-type-item {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    height: 100%;
+    -webkit-justify-content: space-evenly;
+    justify-content: space-evenly;
+    padding: 0 30rpx;
+    text-align: center
+}
+
+.calandar-trip-type-item-go-active {
+    border-bottom: 6rpx inset #e1514c
+}
+
+.calandar-trip-type-item-back-active {
+    border-bottom: 6rpx inset #d7b97d
+}
+
+.calandar-trip-type-item-title {
+    font-size: 32rpx
+}
+
+.calandar-trip-type-item-date {
+    font-size: 24rpx
+}
+
+.calandar-trip-type-item-go-date-active {
+    color: #e1514c
+}
+
+.calandar-trip-type-item-back-date-active {
+    color: #d7b97d
+}
+
+.calandar-content {
+    position: relative
+}
+
+.calandar-week {
+    -webkit-align-items: center;
+    align-items: center;
+    background-color: #fafafa;
+    border-bottom: 2rpx solid #ededed;
+    border-top: 2rpx solid #ededed;
+    display: -webkit-flex;
+    display: flex;
+    height: 80rpx;
+    -webkit-justify-content: space-evenly;
+    justify-content: space-evenly;
+    position: absolute;
+    width: 100%;
+    z-index: 100
+}
+
+.calandar-week-item {
+    -webkit-flex-grow: 1;
+    flex-grow: 1;
+    font-size: 24rpx;
+    text-align: center;
+    width: 107rpx
+}
+
+.calandar-list {
+    position: relative
+}
+
+.calandar-list-item {
+    margin-top: 80rpx;
+    position: absolute;
+    width: 100%
+}
+
+.calandar-list-item-month-header {
+    -webkit-align-items: center;
+    align-items: center;
+    border-bottom: 2rpx solid #ededed;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    padding: 16rpx 36rpx
+}
+
+.calandar-list-item-month-header-title {
+    font-size: 32rpx
+}
+
+.calandar-list-item-month-header-title>.month {
+    font-size: 48rpx
+}
+
+.calandar-list-item-month-header-lowest {
+    color: #e1514c;
+    font-size: 28rpx
+}
+
+.calandar-list-item-month-days {
+    border-bottom: 2rpx inset #ededed;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap
+}
+
+.calandar-list-item-month-day {
+    border-bottom: 2rpx dashed #ededed;
+    -webkit-flex-grow: 1;
+    flex-grow: 1;
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+    padding-top: 8rpx;
+    text-align: center;
+    width: 107rpx
+}
+
+.calandar-list-item-month-day-selected {
+    padding-left: 4rpx;
+    padding-right: 4rpx
+}
+
+.calandar-list-item-month-day-same-selected {
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPjxkZWZzPjxyZWN0IGlkPSJhIiB4PSIwIiB5PSIwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSIyIi8+PC9kZWZzPjxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+PG1hc2sgaWQ9ImIiIGZpbGw9IiNmZmYiPjx1c2UgeGxpbms6aHJlZj0iI2EiLz48L21hc2s+PHVzZSBmaWxsPSIjRTE1MTRDIiB4bGluazpocmVmPSIjYSIvPjxwYXRoIGZpbGw9IiNEN0I5N0QiIG1hc2s9InVybCgjYikiIGQ9Ik00MCAwdjQwSDB6Ii8+PC9nPjwvc3ZnPg==");
+    background-position: 50%;
+    background-repeat: no-repeat;
+    color: #fff
+}
+
+.calandar-list-item-month-day-disabled {
+    color: #c5c2c2!important
+}
+
+.calandar-list-item-month-day-month-lowest {
+    border-bottom: 2rpx solid #e1514c
+}
+
+.calandar-list-item-month-day-date {
+    font-size: 32rpx;
+    line-height: 82rpx
+}
+
+.calandar-list-item-month-day-holiday {
+    font-size: 28rpx;
+    line-height: 82rpx
+}
+
+.calandar-list-item-month-day-go-date-selected {
+    background-color: #df4a4d;
+    border-radius: 8rpx;
+    color: #fff
+}
+
+.calandar-list-item-month-day-back-date-selected {
+    background-color: #d7b97d;
+    border-radius: 8rpx;
+    color: #fff
+}
+
+.calandar-list-item-month-day-date-selected-duration {
+    background-color: #efefef
+}
+
+.calandar-list-item-month-day-price {
+    font-size: 20rpx;
+    min-height: 28rpx
+}
+
+.calandar-list-item-ok-btn {
+    background-color: #e1514c;
+    bottom: 0;
+    color: #fff;
+    font-size: 32rpx;
+    line-height: 80rpx;
+    position: absolute;
+    text-align: center;
+    width: 100%
+}

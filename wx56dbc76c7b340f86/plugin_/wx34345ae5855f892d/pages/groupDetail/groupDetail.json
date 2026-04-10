@@ -1,0 +1,10 @@
+{
+  "navigationStyle": "custom",
+  "backgroundColor": "#EDEDED",
+  "backgroundColorTop": "#EDEDED",
+  "backgroundColorBottom": "#EDEDED",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar"
+  }
+}

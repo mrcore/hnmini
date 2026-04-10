@@ -1,0 +1,25 @@
+<view class="{{hide?'hide_goods':'goods_content'}}">
+    <view class="header">
+        <image binderror="" bindload="" bindtap="closeDialog" class="arrow_left" lazyLoad="false" mode="aspectFit|aspectFill|widthFix" src=""></image>
+        <view class="title">本单商品</view>
+    </view>
+    <view class="title-box">
+        <view class="left">
+            <image class="avatar" src="{{shopInfo.headImg}}"></image>
+            <view class="title">{{shopInfo.name}}</view>
+        </view>
+        <view class="right">共{{productCnts}}件</view>
+    </view>
+    <view class="list-box">
+        <view class="content-box" wx:for="{{products}}">
+            <image class="product-avatar" mode="aspectFill" src="{{item.headImg}}"></image>
+            <view class="detail">
+                <view class="detail-title">{{item.title}}</view>
+                <view class="detail-tips-box">
+                    <view class="detail-tips">数量:{{item.productCnt}}</view>
+                    <view class="detail-tips">{{item.attrDesc}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,16 @@
+{
+  "navigationBarBackgroundColor": "#EDEDED",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "商品列表",
+  "navigationStyle": "custom",
+  "backgroundColor": "#EDEDED",
+  "backgroundColorTop": "#EDEDED",
+  "backgroundColorBottom": "#EDEDED",
+  "onReachBottomDistance": 600,
+  "usingComponents": {
+    "productList": "../../components/productList/productList",
+    "navbar": "../../components/navigationBar/navigationBar",
+    "retry": "../../components/retry/retry",
+    "backToTop": "../../components/backToTop/backToTop"
+  }
+}

@@ -1,0 +1,19 @@
+.coupons {
+    font-size: 0;
+    height: 40rpx;
+    margin-bottom: 12rpx;
+    overflow: hidden;
+    width: 100%
+}
+
+.coupons .coupons__tag {
+    background-color: var(--weui-TAG-BACKGROUND-ORANGE);
+    border-radius: 8rpx;
+    color: var(--weui-BRAND);
+    display: inline-block;
+    font-family: WeChatSansStd-Regular;
+    font-size: 24rpx;
+    line-height: 40rpx;
+    margin-right: 8rpx;
+    padding: 0 12rpx
+}

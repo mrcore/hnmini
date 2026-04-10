@@ -1,0 +1,7 @@
+.coupon-dialog__inner {
+    padding: 24rpx
+}
+
+.coupon-dialog__item {
+    margin-bottom: 24rpx
+}

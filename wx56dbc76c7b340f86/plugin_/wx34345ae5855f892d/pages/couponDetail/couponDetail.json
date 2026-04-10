@@ -1,0 +1,14 @@
+{
+  "navigationBarBackgroundColor": "#EDEDED",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "",
+  "navigationStyle": "custom",
+  "backgroundColorTop": "#EDEDED",
+  "backgroundColorBottom": "#EDEDED",
+  "usingComponents": {
+    "navbar": "../../components/navigationBar/navigationBar",
+    "couponProductList": "../../components/couponProductList/couponProductList",
+    "commonProductList": "../../components/commonProductList/commonProductList",
+    "retry": "../../components/retry/retry"
+  }
+}

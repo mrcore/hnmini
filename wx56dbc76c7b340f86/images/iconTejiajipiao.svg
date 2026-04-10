@@ -1,0 +1,49 @@
+<svg width="38" height="38" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+        <linearGradient x1="100%" y1="50%" x2="0%" y2="50%" id="a">
+            <stop stop-color="#F28983" offset="0%"/>
+            <stop stop-color="#E1514C" offset="100%"/>
+        </linearGradient>
+        <linearGradient x1="0%" y1="50%" x2="100%" y2="50%" id="b">
+            <stop stop-color="#F5E5B5" offset="0%"/>
+            <stop stop-color="#E8C77E" offset="100%"/>
+        </linearGradient>
+        <linearGradient x1="0%" y1="50%" x2="100%" y2="50%" id="d">
+            <stop stop-color="#F28983" offset="0%"/>
+            <stop stop-color="#E1514C" offset="100%"/>
+        </linearGradient>
+        <path d="M21.733 0a2 2 0 0 1 2 2v5.902a2 2 0 0 1-2 2h-16.9a2 2 0 0 1-1.505-.682L.746 6.268a2 2 0 0 1 0-2.634L3.328.683A2 2 0 0 1 4.833 0h16.9zM4.545 3.095a1.857 1.857 0 1 0 0 3.713 1.857 1.857 0 0 0 0-3.713z" id="c"/>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <g transform="rotate(-8 139.673 -50.959)">
+            <rect fill="url(#a)" width="26.11" height="15.335" rx="2"/>
+            <g transform="translate(21.086 .639)" fill="#FFF">
+                <circle cx=".639" cy=".639" r="1"/>
+                <circle cx=".639" cy="3.195" r="1"/>
+                <circle cx=".639" cy="5.751" r="1"/>
+                <circle cx=".639" cy="8.307" r="1"/>
+                <circle cx=".639" cy="10.862" r="1"/>
+                <circle cx=".639" cy="13.418" r="1"/>
+            </g>
+        </g>
+        <g transform="translate(2.048 12.714)">
+            <rect fill="url(#b)" width="26.11" height="15.335" rx="2"/>
+            <g transform="translate(21.086 .639)" fill="#FFF">
+                <circle cx=".639" cy=".639" r="1"/>
+                <circle cx=".639" cy="3.195" r="1"/>
+                <circle cx=".639" cy="5.751" r="1"/>
+                <circle cx=".639" cy="8.307" r="1"/>
+                <circle cx=".639" cy="10.862" r="1"/>
+                <circle cx=".639" cy="13.418" r="1"/>
+            </g>
+            <path d="M11.79 7.347 6.118 5.365l-.954.433L9.69 8.3l2.1-.953zm2.922-.385L7.25 10.285l-2.242-.663-.955.433L6.97 11.98l9.954-4.432c-.293-.539-1.664-.834-2.212-.586z" fill="#FFF"/>
+        </g>
+        <g transform="rotate(-16 35.788 -34.745)">
+            <mask id="e" fill="#fff">
+                <use xlink:href="#c"/>
+            </mask>
+            <use fill="url(#d)" xlink:href="#c"/>
+            <path d="m20.638-1.857 5.521 13.616h-2.475L18.162-1.857h2.476zm-5.57 0 5.52 13.616h-2.475L12.59-1.857h2.476zm-6.19 0 5.521 13.616h-2.476L6.402-1.857h2.475z" fill-opacity=".3" fill="#FFF" mask="url(#e)"/>
+        </g>
+    </g>
+</svg>
